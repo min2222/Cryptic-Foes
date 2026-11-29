@@ -19,14 +19,14 @@ public class CrypticEntities
 {
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, CrypticFoes.MODID);
 	
+	public static final RegistryObject<EntityType<CameraShakeEntity>> CAMERA_SHAKE = registerEntity("camera_shake", EntityType.Builder.<CameraShakeEntity>of(CameraShakeEntity::new, MobCategory.MISC).sized(0.0F, 0.0F));
+
 	public static final RegistryObject<EntityType<HowlerEntity>> HOWLER = registerEntity("howler", createBuilder(HowlerEntity::new, MobCategory.MONSTER).sized(0.75F, 2.625F));
 	public static final RegistryObject<EntityType<BumpyEntity>> BUMPY = registerEntity("bumpy", createBuilder(BumpyEntity::new, MobCategory.CREATURE).sized(1.0F, 1.3125F));
 	
 	public static final RegistryObject<EntityType<HowlerScreamEntity>> HOWLER_SCREAM = registerEntity("howler_scream", createBuilder(HowlerScreamEntity::new, MobCategory.MISC).sized(0.5F, 0.5F));
 	public static final RegistryObject<EntityType<BallEntity>> BALL = registerEntity("ball", createBuilder(BallEntity::new, MobCategory.MISC).sized(0.625F, 0.625F));
 
-	public static final RegistryObject<EntityType<CameraShakeEntity>> CAMERA_SHAKE = registerEntity("camera_shake", EntityType.Builder.<CameraShakeEntity>of(CameraShakeEntity::new, MobCategory.MISC).sized(0.0F, 0.0F));
-	
 	public static <T extends Entity> EntityType.Builder<T> createBuilder(EntityType.EntityFactory<T> factory, MobCategory category)
 	{
 		return EntityType.Builder.<T>of(factory, category);

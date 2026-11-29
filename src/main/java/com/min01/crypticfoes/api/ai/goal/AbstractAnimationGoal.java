@@ -8,8 +8,9 @@ import net.minecraft.world.entity.ai.goal.Goal;
 
 public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends Goal
 {
+	protected int duration;
 	protected int delay;
-	protected int cooldown;
+	protected int interval;
 	
 	protected final T mob;
 	
@@ -21,6 +22,10 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     @Override
     public boolean canUse() 
     {
+    	if(!this.mob.canUse())
+    	{
+    		return false;
+    	}
     	LivingEntity target = this.mob.getTarget();
     	if(target != null && target.isAlive()) 
     	{
@@ -28,27 +33,32 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
     		{
     			return false;
     		}
-			return this.mob.tickCount >= this.cooldown;
+			return this.mob.tickCount >= this.interval;
     	}
 		return false;
     }
-    
+
     @Override
     public boolean canContinueToUse() 
     {
-    	return this.mob.isAnimationPlaying();
+    	if(!this.mob.canUse() || this.mob.tickCount < this.interval)
+    	{
+    		return false;
+    	}
+    	if(this.mob.getTarget() == null || !this.mob.getTarget().isAlive() || !this.mob.isAlive())
+    	{
+    		return false;
+    	}
+    	return this.mob.isAnimationPlaying() && this.duration-- > 0;
     }
     
     @Override
     public void start()
     {
-    	this.mob.setAggressive(true);
-    	this.mob.setAnimationTick(this.getDuration());
+    	this.duration = this.adjustedTickDelay(this.getDuration());
     	this.delay = this.adjustedTickDelay(this.getDelay());
-    	if(this.mob.canMove())
-    	{
-        	this.mob.getNavigation().stop();
-    	}
+    	this.mob.setAnimationTick(this.getDuration());
+    	this.stopNavigation();
     }
 	
     @Override
@@ -63,21 +73,46 @@ public abstract class AbstractAnimationGoal<T extends Mob & IAnimatable> extends
 	@Override
 	public void stop()
 	{
-		this.mob.setAggressive(false);
-    	this.cooldown = this.mob.tickCount + this.getInterval();
+    	this.interval = this.mob.tickCount + this.getInterval();
 	}
 	
     public void run()
     {
     	
     }
+    
+    public void stopNavigation()
+    {
+    	this.mob.getNavigation().stop();
+    }
+    
+    public void resetDelay(int delay)
+    {
+    	this.delay = this.adjustedTickDelay(delay);
+    }
+
+    public int getDuration()
+    {
+    	return 20;
+    }
 
     public int getDelay()
     {
     	return 20;
     }
-    
-    public abstract int getDuration();
 
-    public abstract int getInterval();
+    public int getInterval()
+    {
+    	return 20;
+    }
+    
+    public int getPassedTick()
+    {
+    	return this.getDuration() - this.mob.getAnimationTick();
+    }
+    
+    public int convertToTick(float seconds)
+    {
+    	return this.mob.convertToTick(seconds);
+    }
 }

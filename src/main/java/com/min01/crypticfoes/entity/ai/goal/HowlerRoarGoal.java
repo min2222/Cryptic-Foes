@@ -48,13 +48,6 @@ public class HowlerRoarGoal extends AbstractAnimationGoal<HowlerEntity>
 	}
 	
 	@Override
-	public void stop() 
-	{
-		super.stop();
-		this.mob.setAnimationState(0);
-	}
-
-	@Override
 	public int getDuration()
 	{
 		return 93;

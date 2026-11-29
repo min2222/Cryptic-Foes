@@ -1,14 +1,13 @@
 package com.min01.crypticfoes.util;
 
+import java.util.Iterator;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import org.joml.Math;
-import org.joml.Vector3d;
 
 import com.google.common.base.Predicate;
-import com.min01.crypticfoes.api.util.PositionTypes;
 import com.min01.crypticfoes.mixin.LevelInvoker;
 
 import net.minecraft.advancements.Advancement;
@@ -16,8 +15,11 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -28,15 +30,17 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -80,12 +84,112 @@ public class CrypticUtil
 		});
 		ctx.setPacketHandled(true);
 	}
+    
+	//basic traveling for swimming & flying mobs;
+    public static void travel(Mob mob, Vec3 pTravelVector, float speedModifier)
+    {
+    	if(mob.isEffectiveAi())
+    	{
+    		mob.moveRelative(speedModifier, pTravelVector);
+    		mob.move(MoverType.SELF, mob.getDeltaMovement());
+    		mob.setDeltaMovement(mob.getDeltaMovement().scale(0.9F));
+    	}
+    	//includeHeight is true;
+    	mob.calculateEntityAnimation(true);
+    }
+    
+	//copied from WaterAnimal;
+	public static void handleAirSupply(Mob mob, int airSupply) 
+	{
+		if(mob.isAlive() && !mob.isInWaterOrBubble())
+		{
+			mob.setAirSupply(airSupply - 1);
+			if(mob.getAirSupply() == -20)
+			{
+				mob.setAirSupply(0);
+				mob.hurt(mob.damageSources().drown(), 2.0F);
+			}
+		} 
+		else 
+		{
+			mob.setAirSupply(mob.getMaxAirSupply());
+		}
+	}
+	
+	public static void spawnDebugParticle(Level level, AABB aabb)
+	{
+		spawnDebugParticle(level, aabb, ParticleTypes.FLAME);
+	}
+
+	//for visualize attack AABB;
+	public static void spawnDebugParticle(Level level, AABB aabb, ParticleOptions particle)
+	{
+		if(level instanceof ServerLevel serverLevel)
+		{
+			for(double x = aabb.minX; x < aabb.maxX; x++)
+			{
+				for(double y = aabb.minY; y < aabb.maxY; y++)
+				{
+					for(double z = aabb.minZ; z < aabb.maxZ; z++)
+					{
+						serverLevel.sendParticles(particle, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+					}
+				}
+			}
+		}
+	}
+	
+	public static void syncBodyToHead(LivingEntity entity)
+	{
+		entity.yBodyRot = entity.yHeadRot;
+	}
+
+	//originally Entity#getBlockPosBelowThatAffectsMyMovement, but it's protected;
+	public static double getSpeedToward(Entity entity, Vec3 start, Vec3 end)
+	{
+		return getSpeedToward(entity, entity.blockPosition().below(), start, end);
+	}
+	
+	public static double getSpeedToward(Entity entity, BlockPos belowPos, Vec3 start, Vec3 end)
+	{
+		float friction = entity.level.getBlockState(belowPos).getFriction(entity.level, belowPos, entity);
+		//default friction if not on ground;
+		return getSpeedToward(start, end, !entity.onGround() ? 0.6F : friction);
+	}
+
+	public static double getSpeedToward(Vec3 start, Vec3 end, float friction)
+	{
+		//0.91F = fixed value inside LivingEntity#travel;
+		Vec3 dir = end.subtract(start);
+		return dir.horizontalDistance() * (1 - friction * 0.91F);
+	}
+	
+	public static Vec3 getVectorToward(Vec3 start, Vec3 end, double speed)
+	{
+		return end.subtract(start).normalize().scale(speed);
+	}
+	
+	public static boolean isArmorFullset(Player player, Predicate<ArmorItem> predicate)
+	{
+		Iterator<ItemStack> iterator = player.getArmorSlots().iterator();
+		int i = 0;
+		while(iterator.hasNext())
+		{
+			ItemStack stack = iterator.next();
+			if(stack.getItem() instanceof ArmorItem armor && predicate.test(armor))
+			{
+				i++;
+			}
+		}
+		return i >= 4;
+	}
 	
 	public static LevelEntityGetter<Entity> getEntityGetter(Level level)
 	{
 		return ((LevelInvoker) level).crypticfoes$invoke_getEntities();
 	}
-	
+
+	//for get entity by uuid in client side;
 	public static Entity getEntityByUUID(Level level, UUID uuid)
 	{
 		LevelEntityGetter<Entity> getter = getEntityGetter(level);
@@ -116,6 +220,7 @@ public class CrypticUtil
     	runAway(mob, pos, DefaultRandomPos.getPosAway(mob, 16, 7, pos), 2.0F, mob instanceof TamableAnimal animal ? !animal.isInSittingPose() : true);
     }
 	
+    //alex's caves method;
     public static void runAway(PathfinderMob mob, Vec3 pos, Vec3 awayPos, float speed, boolean canRun)
     {
     	if(canRun)
@@ -176,23 +281,33 @@ public class CrypticUtil
 		}
 	}
 	
+	//copied from WaterAnimal;
 	public static boolean checkWaterSpawnRules(EntityType<?> pType, ServerLevelAccessor pServerLevel, MobSpawnType pSpawnType, BlockPos pPos, RandomSource pRandom) 
     {
 		return pServerLevel.getBlockState(pPos.below()).is(Blocks.WATER) && pServerLevel.getBlockState(pPos.above()).is(Blocks.WATER);
     }
 	
-	//call in hurt method;
+	//call in LivingEntity#hurt;
 	public static void cancelWalkAnim(LivingEntity entity)
 	{
-    	if(!isMoving(entity))
+    	if(entity.getDeltaMovement().horizontalDistanceSqr() <= 1.0E-6D)
     	{
     		entity.walkAnimation.setSpeed(0.0F);
     	}
 	}
 	
-    public static boolean isMoving(Entity entity) 
+    //for idle & walk anim, WalkAnimationState#isMoving is inaccurate;
+    public static boolean isMoving(Entity entity)
     {
-		return entity.getDeltaMovement().horizontalDistanceSqr() > 1.0E-6D;
+    	return isMoving(entity, 2.5000003E-7F);
+    }
+	
+    //copied from BodyRotationControl;
+    public static boolean isMoving(Entity entity, double threshold)
+    {
+    	double x = entity.getX() - entity.xo;
+    	double z = entity.getZ() - entity.zo;
+    	return x * x + z * z > threshold;
     }
 	
 	public static boolean isDone(ServerPlayer player, String name)
@@ -226,7 +341,7 @@ public class CrypticUtil
         	else
         	{
         		entity.stopUsingItem();
-        		entity.level().broadcastEntityEvent(entity, (byte) 30);
+        		entity.level.broadcastEntityEvent(entity, (byte) 30);
         	}
     	}
     }
@@ -236,11 +351,19 @@ public class CrypticUtil
     	return level.dayTime() % 24000L >= 13000L;
     }
     
-    public static float rotlerp(float start, float end, float maxStep) 
+    //copied from Mob, cause private;
+    public static float rotlerp(float pAngle, float pTargetAngle, float pMaxIncrease) 
     {
-        float delta = Mth.wrapDegrees(end - start);
-        float clampedDelta = Mth.clamp(delta, -maxStep, maxStep);
-        return Mth.wrapDegrees(start + clampedDelta);
+        float f = Mth.wrapDegrees(pTargetAngle - pAngle);
+        if(f > pMaxIncrease)
+        {
+        	f = pMaxIncrease;
+        }
+        if(f < -pMaxIncrease) 
+        {
+        	f = -pMaxIncrease;
+        }
+        return pAngle + f;
     }
     
     public static float horizontalDistanceTo(Entity entity, Entity target)
@@ -274,19 +397,25 @@ public class CrypticUtil
 		return Mth.sqrt((float) (x * x + y * y + z * z));
 	}
 	
-	public static Vec3 getRandomPosition(RandomSource random, Vec3 start, Vec3 range)
+	public static Vec3 getRandomPosition(RandomSource random, Vec3 start, double range)
 	{
-        double x = start.x + (random.nextDouble() - random.nextDouble()) * range.x + 0.5D;
-        double y = start.y + (random.nextDouble() - random.nextDouble()) * range.y + 0.5D;
-        double z = start.z + (random.nextDouble() - random.nextDouble()) * range.z + 0.5D;
+		return getRandomPosition(random, start, range, range, range);
+	}
+	
+	//copied from BaseSpawner;
+	public static Vec3 getRandomPosition(RandomSource random, Vec3 start, double xRange, double yRange, double zRange)
+	{
+        double x = start.x + (random.nextDouble() - random.nextDouble()) * xRange + 0.5D;
+        double y = start.y + (random.nextDouble() - random.nextDouble()) * yRange + 0.5D;
+        double z = start.z + (random.nextDouble() - random.nextDouble()) * zRange + 0.5D;
         return new Vec3(x, y, z);
 	}
 	
-	public static Vec3 getRandomPositionAroundAABB(AABB box, RandomSource random, double radius) 
+	public static Vec3 getRandomPositionAABB(AABB box, RandomSource random, double radius) 
 	{
-		double x = Mth.lerp(random.nextDouble(), box.minX, box.maxX) + (random.nextDouble() - 0.5) * radius;
-		double y = Mth.lerp(random.nextDouble(), box.minY, box.maxY) + (random.nextDouble() - 0.5) * radius;
-		double z = Mth.lerp(random.nextDouble(), box.minZ, box.maxZ) + (random.nextDouble() - 0.5) * radius;
+		double x = Mth.lerp(random.nextDouble(), box.minX, box.maxX) + (random.nextDouble() - 0.5D) * radius;
+		double y = Mth.lerp(random.nextDouble(), box.minY, box.maxY) + (random.nextDouble() - 0.5D) * radius;
+		double z = Mth.lerp(random.nextDouble(), box.minZ, box.maxZ) + (random.nextDouble() - 0.5D) * radius;
 		return new Vec3(x, y, z);
 	}
 	
@@ -300,59 +429,40 @@ public class CrypticUtil
 		return ModList.get().isLoaded(modid);
 	}
 	
-	public static BlockPos getPosition(BlockGetter level, Vec3 position, PositionTypes types)
-    {
-		return getPosition(level, position, types, Integer.MAX_VALUE);
-    }
-	
-	public static BlockPos getPosition(BlockGetter level, Vec3 position, PositionTypes types, int maxStep)
-    {
-		int i = 0;
-        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos(position.x, position.y, position.z);
-        do
-        {
-        	mutablePos.move(types.getDirection());
-        	i++;
-        }
-        while(i < maxStep && types.test(level, mutablePos));
-        return mutablePos.immutable();
-    }
-	
-	//commonly used for dash, need to call every tick;
+	//for dash like stuffs, need to call every tick;
 	public static void lookAtDirection(Entity entity, Anchor anchor)
 	{
 		entity.lookAt(anchor, entity.position().add(entity.getDeltaMovement().scale(100.0F)));
 	}
 	
-	public static void dashToward(Entity entity, double xz, double y)
+	public static void dashToward(Entity entity, double scale)
 	{
-		dashToward(entity, new Vector3d(xz, y, xz));
+		dashToward(entity, scale, 0);
 	}
 	
-	public static void dashToward(Entity entity, Vector3d scale)
+	public static void dashToward(Entity entity, double xz, double y)
 	{
-        dash(entity.getYHeadRot(), 90.0D, scale);
-        entity.push(scale.x, scale.y, scale.z);
+		dash(entity, entity.getYHeadRot(), 90.0D, xz, y);
+	}
+	
+	public static void dashBackward(Entity entity, double scale)
+	{
+		dashBackward(entity, scale, 0);
 	}
 	
 	public static void dashBackward(Entity entity, double xz, double y)
 	{
-		dashBackward(entity, new Vector3d(xz, y, xz));
+		dash(entity, entity.getYHeadRot(), -90.0D, xz, y);
 	}
 	
-	public static void dashBackward(Entity entity, Vector3d scale)
-	{
-        dash(entity.getYHeadRot(), -90.0D, scale);
-        entity.push(scale.x, scale.y, scale.z);
-	}
-	
-	public static void dash(double yRot, double degrees, Vector3d scale)
+	public static void dash(Entity entity, double yRot, double degrees, double xz, double y)
 	{
 		double x = Math.cos(Math.toRadians(yRot + degrees));
         double z = Math.sin(Math.toRadians(yRot + degrees));
-        scale.mul(x, 1.0D, z);
+        entity.push(xz * x, y, xz * z);
 	}
 	
+	//copied from Entity#lookAt;
 	public static Vec2 lookAt(Vec3 start, Vec3 end)
 	{
 		double x = end.x - start.x;
@@ -363,32 +473,32 @@ public class CrypticUtil
 		double yRot = Mth.wrapDegrees((Mth.atan2(z, x) * (180.0F / Math.PI)) - 90.0F);
 	    return new Vec2((float) xRot, (float) yRot);
 	}
-	
-	public static Vec3 getViewVector(Vec3 start, float pXRot, float pYRot, double left, double up, double forward) 
+
+	//simplified version;
+	public static Vec3 getViewVector(Vec3 start, float xRot, float yRot, double dist)
 	{
-	    float cosYawRad = Mth.cos(Math.toRadians(pYRot + 90.0F));
-	    float sinYawRad = Mth.sin(Math.toRadians(pYRot + 90.0F));
-	    float cosPitch = Mth.cos(Math.toRadians(-pXRot));
-	    float sinPitch = Mth.sin(Math.toRadians(-pXRot));
-	    float cosPitchOffset = Mth.cos(Math.toRadians(-pXRot + 90.0F));
-	    float sinPitchOffset = Mth.sin(Math.toRadians(-pXRot + 90.0F));
-	    
-	    Vec3 forwardDir = new Vec3(cosYawRad * cosPitch, sinPitch, sinYawRad * cosPitch);
-	    Vec3 upDir = new Vec3(cosYawRad * cosPitchOffset, sinPitchOffset, sinYawRad * cosPitchOffset);
-	    Vec3 leftDir = forwardDir.cross(upDir).scale(-1.0D);
-	    
-	    double offsetX = forwardDir.x * forward + upDir.x * up + leftDir.x * left;
-	    double offsetY = forwardDir.y * forward + upDir.y * up + leftDir.y * left;
-	    double offsetZ = forwardDir.z * forward + upDir.z * up + leftDir.z * left;
-	    
-	    return start.add(offsetX, offsetY, offsetZ);
+		return getViewVector(start, xRot, yRot, 0.0F, 0.0F, dist);
+	}
+
+	public static Vec3 getViewVector(Vec3 start, float xRot, float yRot, double l, double u, double f)
+	{
+		Vec3 forward = calculateViewVector(xRot, yRot);
+		Vec3 up = calculateViewVector(xRot - 90.0F, yRot);
+	    Vec3 left = forward.cross(up).scale(-1.0D);
+		
+		Vec3 offset = forward.scale(f).add(up.scale(u)).add(left.scale(l));
+		return start.add(offset);
 	}
 	
-	public static Vec3 getVectorTowards(Vec3 start, Vec3 end, double speed)
+	//copied from Entity#calculateViewVector, cause protected;
+	public static Vec3 calculateViewVector(float xRot, float yRot) 
 	{
-		return end.subtract(start).normalize().scale(speed);
+		float x = xRot * ((float) Math.PI / 180.0F);
+		float y = -yRot * ((float) Math.PI / 180.0F);
+		return new Vec3(Mth.sin(y) * Mth.cos(x), -Mth.sin(x), Mth.cos(y) * Mth.cos(x));
 	}
 	
+	//for EntityDataSerializers;
 	public static void writeVec3(FriendlyByteBuf buf, Vec3 vec3)
 	{
 		buf.writeDouble(vec3.x);

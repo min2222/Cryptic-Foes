@@ -2,7 +2,6 @@ package com.min01.crypticfoes.blockentity;
 
 import java.util.List;
 
-import com.min01.crypticfoes.api.animation.LerpingAnimationState;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.block.ScreamerBlock;
 import com.min01.crypticfoes.effect.CrypticEffects;
@@ -15,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -26,7 +26,7 @@ import net.minecraft.world.phys.Vec3;
 public class ScreamerBlockEntity extends BlockEntity
 {
 	public int tickCount;
-	public final LerpingAnimationState screamAnimationState = new LerpingAnimationState();
+	public final AnimationState screamAnimationState = new AnimationState();
 	
 	public ScreamerBlockEntity(BlockPos pPos, BlockState pBlockState) 
 	{
@@ -40,7 +40,7 @@ public class ScreamerBlockEntity extends BlockEntity
 		
 		if(level.isClientSide)
 		{
-			block.screamAnimationState.updateWhen(activate, block.tickCount);
+			block.screamAnimationState.animateWhen(activate, block.tickCount);
 		}
 		
 		if(activate)
