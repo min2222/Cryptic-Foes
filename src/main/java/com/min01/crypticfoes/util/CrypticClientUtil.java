@@ -17,6 +17,7 @@ public class CrypticClientUtil
     public static void drawBox(AABB boundingBox, PoseStack stack, VertexConsumer consumer, Vector4f color, int light) 
     {
         Matrix4f matrix4f = stack.last().pose();
+        //10 / 16 (block size) = 0.625;
         float maxX = (float) boundingBox.maxX * 0.625F;
         float minX = (float) boundingBox.minX * 0.625F;
         float maxY = (float) boundingBox.maxY * 0.625F;

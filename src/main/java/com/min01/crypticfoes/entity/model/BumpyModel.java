@@ -1,6 +1,7 @@
 package com.min01.crypticfoes.entity.model;
 
 import com.min01.crypticfoes.CrypticFoes;
+import com.min01.crypticfoes.api.animation.AdvancedKeyframeAnimations;
 import com.min01.crypticfoes.entity.animation.BumpyAnimation;
 import com.min01.crypticfoes.entity.living.BumpyEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -62,19 +63,20 @@ public class BumpyModel extends HierarchicalModel<BumpyEntity>
 	public void setupAnim(BumpyEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		entity.idleAnimationState.animateIdle(this, BumpyAnimation.IDLE, ageInTicks, limbSwingAmount, entity.animationEntries.walkEntries);
-		entity.blockingAnimationState.animate(this, BumpyAnimation.BLOCKING, ageInTicks);
-		entity.bumpAnimationState.animate(this, BumpyAnimation.BUMP, ageInTicks);
-		entity.roar1AnimationState.animate(this, BumpyAnimation.ROAR_1, ageInTicks);
-		entity.roar2AnimationState.animate(this, BumpyAnimation.ROAR_2, ageInTicks);
-		entity.rollStart1AnimationState.animate(this, BumpyAnimation.ROLL_START_1, ageInTicks);
-		entity.rollStart2AnimationState.animate(this, BumpyAnimation.ROLL_START_2, ageInTicks);
-		entity.rollAnimationState.animate(this, BumpyAnimation.ROLL, ageInTicks);
-		entity.rollEndAnimationState.animate(this, BumpyAnimation.ROLL_END, ageInTicks);
-		entity.stunnedStartAnimationState.animate(this, BumpyAnimation.STUNNED_START, ageInTicks);
-		entity.stunnedIdleAnimationState.animate(this, BumpyAnimation.STUNNED_IDLE, ageInTicks);
-		entity.stunnedEndAnimationState.animate(this, BumpyAnimation.STUNNED_END, ageInTicks);
-		entity.walkAnimationState.animateWalk(this, BumpyAnimation.WALK, limbSwing, limbSwingAmount, 2.5F, 2.5F, entity.animationEntries.extraEntries);
+		
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, BumpyAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.blockingAnimationState, BumpyAnimation.BLOCKING, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.bumpAnimationState, BumpyAnimation.BUMP, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.roar1AnimationState, BumpyAnimation.ROAR_1, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.roar2AnimationState, BumpyAnimation.ROAR_2, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.rollStart1AnimationState, BumpyAnimation.ROLL_START_1, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.rollStart2AnimationState, BumpyAnimation.ROLL_START_2, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.rollAnimationState, BumpyAnimation.ROLL, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.rollEndAnimationState, BumpyAnimation.ROLL_END, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.stunnedStartAnimationState, BumpyAnimation.STUNNED_START, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.stunnedIdleAnimationState, BumpyAnimation.STUNNED_IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.stunnedEndAnimationState, BumpyAnimation.STUNNED_END, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, BumpyAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
 	}
 	
 	@Override

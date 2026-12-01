@@ -36,6 +36,30 @@ public class CrypticSkullRenderer extends SkullBlockRenderer
 		super(pContext);
 		this.modelByType = createCrypticSkullRenderers(pContext.getModelSet());
 	}
+
+	//copied of super method;
+	@Override
+	public void render(SkullBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay)
+	{
+		BlockState blockState = pBlockEntity.getBlockState();
+		AbstractSkullBlock block = (AbstractSkullBlock) blockState.getBlock();
+
+		boolean isWall = block instanceof WallSkullBlock;
+		Direction direction = isWall ? blockState.getValue(WallSkullBlock.FACING) : null;
+		
+		int rot = isWall ? RotationSegment.convertToSegment(direction.getOpposite()) : blockState.getValue(SkullBlock.ROTATION);
+		float yRot = RotationSegment.convertToDegrees(rot);
+		float mouth = pBlockEntity.getAnimation(pPartialTick);
+		
+		SkullBlock.Type type = block.getType();
+		SkullModelBase skullBase = this.modelByType.get(type);
+		RenderType renderType = getRenderType(type, pBlockEntity.getOwnerProfile());
+		
+		if(skullBase instanceof CrypticSkullModelBase base && pBlockEntity instanceof CrypticSkullBlockEntity blockEntity)
+		{
+			renderSkull(blockEntity, pPartialTick, direction, yRot, mouth, pPoseStack, pBuffer, pPackedLight, base, renderType);
+		}
+	}
 	
 	public static Map<SkullBlock.Type, SkullModelBase> createCrypticSkullRenderers(EntityModelSet pEntityModelSet)
 	{
@@ -44,24 +68,7 @@ public class CrypticSkullRenderer extends SkullBlockRenderer
 		return builder.build();
 	}
 
-	@Override
-	public void render(SkullBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay)
-	{
-		float f = pBlockEntity.getAnimation(pPartialTick);
-		BlockState blockState = pBlockEntity.getBlockState();
-		boolean flag = blockState.getBlock() instanceof WallSkullBlock;
-		Direction direction = flag ? blockState.getValue(WallSkullBlock.FACING) : null;
-		int i = flag ? RotationSegment.convertToSegment(direction.getOpposite()) : blockState.getValue(SkullBlock.ROTATION);
-		float f1 = RotationSegment.convertToDegrees(i);
-		SkullBlock.Type type = ((AbstractSkullBlock) blockState.getBlock()).getType();
-		SkullModelBase skullBase = this.modelByType.get(type);
-		RenderType renderType = getRenderType(type, pBlockEntity.getOwnerProfile());
-		if(skullBase instanceof CrypticSkullModelBase base && pBlockEntity instanceof CrypticSkullBlockEntity blockEntity)
-		{
-			renderSkull(blockEntity, pPartialTick, direction, f1, f, pPoseStack, pBuffer, pPackedLight, base, renderType);
-		}
-	}
-
+	//copied from SkullBlockRenderer with setupAnim call;
 	public static void renderSkull(CrypticSkullBlockEntity blockEntity, float partialTicks, @Nullable Direction pDirection, float pYRot, float pMouthAnimation, PoseStack pPoseStack, MultiBufferSource pBufferSource, int pPackedLight, CrypticSkullModelBase pModel, RenderType pRenderType) 
 	{
 		pPoseStack.pushPose();
@@ -71,7 +78,7 @@ public class CrypticSkullRenderer extends SkullBlockRenderer
 		} 
 		else
 		{
-			pPoseStack.translate(0.5F - (float) pDirection.getStepX() * 0.25F, 0.25F, 0.5F - (float) pDirection.getStepZ() * 0.25F);
+			pPoseStack.translate(0.5F - pDirection.getStepX() * 0.25F, 0.25F, 0.5F - pDirection.getStepZ() * 0.25F);
 		}
 		pPoseStack.scale(-1.0F, -1.0F, 1.0F);
 		VertexConsumer consumer = pBufferSource.getBuffer(pRenderType);

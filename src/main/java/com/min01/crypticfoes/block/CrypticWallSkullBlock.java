@@ -43,12 +43,9 @@ public class CrypticWallSkullBlock extends WallSkullBlock
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) 
 	{
-		if(pLevel.isClientSide) 
+		if(pLevel.isClientSide && pState.is(CrypticBlocks.HOWLER_WALL_HEAD.get())) 
 		{
-			if(pState.is(CrypticBlocks.HOWLER_WALL_HEAD.get())) 
-			{
-				return createTickerHelper(pBlockEntityType, CrypticBlocks.CRYPTIC_SKULL_BLOCK_ENTITY.get(), CrypticSkullBlockEntity::update);
-			}
+			return createTickerHelper(pBlockEntityType, CrypticBlocks.CRYPTIC_SKULL_BLOCK_ENTITY.get(), CrypticSkullBlockEntity::update);
 		}
 		return null;
 	}

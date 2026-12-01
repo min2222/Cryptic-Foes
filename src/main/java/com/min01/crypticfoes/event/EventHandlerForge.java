@@ -19,7 +19,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.PlayLevelSoundEvent;
-import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -70,7 +69,7 @@ public class EventHandlerForge
 		Entity entity = source.getDirectEntity();
 		if(entity instanceof BumpyEntity bumpy)
 		{
-			bumpy.stun();
+			//TODO bumpy stun;
 		}
 	}
 	

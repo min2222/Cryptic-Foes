@@ -11,10 +11,9 @@ import com.min01.crypticfoes.api.animation.AdvancedKeyframeAnimations.AnimationS
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.AnimationState;
 
-//for animating none entities (block, item etc);
+//for animate none entities (block, item etc);
 public interface IHierarchicalModel<T>
 {
 	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
@@ -34,146 +33,52 @@ public interface IHierarchicalModel<T>
 		
 	}
 	
-	//if advanced one doesn't need;
+	//if advanced one doesn't needed;
 	default void animate(AnimationState state, AnimationDefinition definition, float ageInTicks)
 	{
 		state.updateTime(ageInTicks, 1.0F);
 		state.ifStarted(t ->
 		{
-			AdvancedKeyframeAnimations.animate(this.root(), definition, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
+			this.animate(definition, false, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
 		});
 	}
 
+    //copied from AdvancedKeyframeAnimations;
 	default void animate(AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks) 
 	{
 		state.updateTime(ageInTicks, 1.0F);
 		state.setDefinition(definition);
 		
-		AnimationStateHolder stateHolder = state.getStateHolder();
-		AdvancedAnimationState prevState = stateHolder.getPrevState();
-		AdvancedAnimationState currentState = stateHolder.getCurrentState();
+		AnimationStateHolder stateHolder = state.stateHolder();
+		AdvancedAnimationState prevState = stateHolder.prevState();
+		AdvancedAnimationState currentState = stateHolder.currentState();
 
 		if(prevState == null)
 		{
 			//normal animating;
 			state.ifStarted(t ->
 			{
-				AdvancedKeyframeAnimations.animate(this.root(), definition, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
+				this.animate(definition, state.normalizeAngle, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
 			});
 		}
 		else if(currentState == state)
 		{
-			animate(this, state, prevState, definition, state.getAccumulatedTime(), 1.0F);
-		}
-	}
-
-    //IHierarchicalModel version of AdvancedKeyframeAnimations;
-	public static void animate(IHierarchicalModel<?> model, AdvancedAnimationState state, AdvancedAnimationState prevState, AnimationDefinition definition, long accumulatedTime, float scale)
-	{
-		AnimationDefinition prevDefinition = prevState.getDefinition();
-		Map<String, List<AnimationChannel>> boneAnimations = definition.boneAnimations();
-		Map<String, List<AnimationChannel>> prevBoneAnimations = prevDefinition.boneAnimations();
-
-		float time = Mth.clamp((state.getAccumulatedTime() / 1000.0F) / state.lerpSpeed, 0.0F, 1.0F);
-
-		if(time >= 1.0F)
-		{
-			//lerp finished, normal animating;
-			AdvancedKeyframeAnimations.animate(model.root(), definition, accumulatedTime, scale, ANIMATION_VECTOR_CACHE);
-			return;
-		}
-		
-	    float elapsed = AdvancedKeyframeAnimations.getElapsedSeconds(definition, accumulatedTime);
-	    float prevElapsed;
-	    float prevScale;
-	    
-		//limbSwing and limbSwingAmount is greater than zero (default is -1);
-	    if(prevState.isWalkAnim())
-	    {
-	        prevElapsed = AdvancedKeyframeAnimations.getElapsedSeconds(prevDefinition, prevState.limbSwing);
-	        prevScale = prevState.limbSwingAmount;
-	    }
-	    else
-	    {
-	        prevElapsed = AdvancedKeyframeAnimations.getElapsedSeconds(prevDefinition, prevState.getAccumulatedTime());
-	        prevScale = 1.0F;
-	    }
-
-		for(String partName : boneAnimations.keySet()) 
-		{
-			animate(model.root(), partName, boneAnimations, prevBoneAnimations, elapsed, prevElapsed, scale, prevScale, time);
-		}
-
-		for(String partName : prevBoneAnimations.keySet())
-		{
-			//already done in first loop;
-		    if(boneAnimations.containsKey(partName)) 
-		    {
-		    	continue;
-		    }
-		    animate(model.root(), partName, boneAnimations, prevBoneAnimations, elapsed, prevElapsed, scale, prevScale, time);
+			AdvancedKeyframeAnimations.animate(null, this.root(), state, prevState, definition, state.getAccumulatedTime(), 1.0F);
 		}
 	}
 	
-	//same one with AdvancedKeyframeAnimations;
-	public static void animate(ModelPart root, String partName, Map<String, List<AnimationChannel>> boneAnimations, Map<String, List<AnimationChannel>> prevBoneAnimations, float elapsed, float prevElapsed, float scale, float prevScale, float time)
+	//copied from AdvancedKeyframeAnimations
+	default void animate(AnimationDefinition pAnimationDefinition, boolean normalizeAngle, long pAccumulatedTime, float pScale, Vector3f pAnimationVecCache)
 	{
-		Optional<ModelPart> optional = AdvancedKeyframeAnimations.getAnyDescendantWithName(root, partName);
-		if(optional.isEmpty())
+		float elapsed = AdvancedKeyframeAnimations.getElapsedSeconds(pAnimationDefinition, pAccumulatedTime);
+		for(Map.Entry<String, List<AnimationChannel>> entry : pAnimationDefinition.boneAnimations().entrySet())
 		{
-			return;
-		}
-		
-		ModelPart part = optional.get();
-
-		List<AnimationChannel> list = boneAnimations.getOrDefault(partName, List.of());
-		List<AnimationChannel> prevList = prevBoneAnimations.getOrDefault(partName, List.of());
-
-		for(AnimationChannel.Target target : AdvancedKeyframeAnimations.TARGETS)
-		{
-			AnimationChannel current = AdvancedKeyframeAnimations.getChannel(list, target);
-			AnimationChannel prev = AdvancedKeyframeAnimations.getChannel(prevList, target);
-			
-			//no keyframes in this model part;
-			if(current == null && prev == null)
+			Optional<ModelPart> optional = AdvancedKeyframeAnimations.getAnyDescendantWithName(this.root(), entry.getKey());
+			List<AnimationChannel> list = entry.getValue();
+			optional.ifPresent(part ->
 			{
-				continue;
-			}
-
-			//reset to zero;
-			ANIMATION_CURRENT_VECTOR_CACHE.zero();
-			ANIMATION_PREV_VECTOR_CACHE.zero();
-
-			//find current one;
-			if(current != null)
-			{
-				AdvancedKeyframeAnimations.sample(current, elapsed, scale, ANIMATION_CURRENT_VECTOR_CACHE);
-			}
-
-			//find previous one;
-			if(prev != null)
-			{
-				AdvancedKeyframeAnimations.sample(prev, prevElapsed, prevScale, ANIMATION_PREV_VECTOR_CACHE);
-			}
-
-			//only for rotation
-			if(target == AnimationChannel.Targets.ROTATION)
-			{
-				AdvancedKeyframeAnimations.lerpAngle(ANIMATION_PREV_VECTOR_CACHE, ANIMATION_CURRENT_VECTOR_CACHE, ANIMATION_PREV_VECTOR_CACHE, time);
-			}
-			else if(target == AnimationChannel.Targets.SCALE)
-			{
-				//no lerp if scale is zero for hide model part;
-				if(ANIMATION_PREV_VECTOR_CACHE.x == 0.0F || ANIMATION_PREV_VECTOR_CACHE.y == 0.0F || ANIMATION_PREV_VECTOR_CACHE.z == 0.0F)
-				{
-					ANIMATION_PREV_VECTOR_CACHE.zero();
-				}
-			}
-			else
-			{
-			    ANIMATION_PREV_VECTOR_CACHE.lerp(ANIMATION_CURRENT_VECTOR_CACHE, time);
-			}
-			target.apply(part, ANIMATION_PREV_VECTOR_CACHE);
+				AdvancedKeyframeAnimations.animate(part, list, normalizeAngle, elapsed, pScale, pAnimationVecCache);
+			});
 		}
 	}
 }

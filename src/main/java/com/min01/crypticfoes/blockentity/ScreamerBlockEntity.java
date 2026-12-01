@@ -60,7 +60,7 @@ public class ScreamerBlockEntity extends BlockEntity
 		    	List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, new AABB(-6.0F, 0.0F, -6.0F, 6.0F, 6.0F, 6.0F).move(pos), EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(t -> !(t instanceof HowlerEntity)));
 		    	list.forEach(t -> 
 		    	{
-		    		Vec3 motion = CrypticUtil.getVectorTowards(Vec3.atBottomCenterOf(pos), t.position().add(0, 1, 0), 1.0F);
+		    		Vec3 motion = CrypticUtil.getVectorToward(Vec3.atBottomCenterOf(pos), t.position().add(0, 1, 0), 1.0F);
 		    		t.setDeltaMovement(motion.x, motion.y, motion.z);
 					t.hurtMarked = true;
 					if(charged)

@@ -1,28 +1,33 @@
 package com.min01.crypticfoes.entity.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.crypticfoes.api.ai.goal.AbstractAnimationGoal;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.sound.CrypticSounds;
+
+import net.minecraft.world.entity.ai.goal.Goal;
 
 public class HowlerPunchGoal extends AbstractAnimationGoal<HowlerEntity>
 {
 	public HowlerPunchGoal(HowlerEntity mob)
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}
 	
 	@Override
 	public void start() 
 	{
 		super.start();
-		this.mob.setAnimationState(5);
+		this.mob.setAnimationState(1);
 		this.mob.playSound(CrypticSounds.HOWLER_PUNCH.get(), 1.2F, 1.0F);
 	}
 	
 	@Override
 	public boolean canUse() 
 	{
-		return super.canUse() && this.mob.isWithinMeleeAttackRange(this.mob.getTarget()) && !this.mob.isHowlerSleeping() && !this.mob.isFalling();
+		return super.canUse() && this.mob.isWithinMeleeAttackRange(this.mob.getTarget());
 	}
 	
 	@Override
@@ -40,18 +45,18 @@ public class HowlerPunchGoal extends AbstractAnimationGoal<HowlerEntity>
 	@Override
 	public int getDuration()
 	{
-		return 50;
-	}
-	
-	@Override
-	public int getDelay() 
-	{
-		return 24;
+		return this.convertToTick(2.0F);
 	}
 
 	@Override
 	public int getInterval() 
 	{
 		return 10;
+	}
+	
+	@Override
+	public int getDelay() 
+	{
+		return 24;
 	}
 }

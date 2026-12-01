@@ -22,7 +22,7 @@ public class BumpyRenderer extends MobRenderer<BumpyEntity, BumpyModel>
 		{
 			return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "textures/entity/bumpy_shocked.png");
 		}
-		else if(pEntity.isTargetValid())
+		else if(pEntity.hasValidTarget())
 		{
 			return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "textures/entity/bumpy_mad.png");
 		}

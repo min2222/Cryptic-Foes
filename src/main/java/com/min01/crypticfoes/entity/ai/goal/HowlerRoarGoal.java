@@ -1,40 +1,39 @@
 package com.min01.crypticfoes.entity.ai.goal;
 
+import java.util.EnumSet;
+
 import com.min01.crypticfoes.api.ai.goal.AbstractAnimationGoal;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 import com.min01.crypticfoes.sound.CrypticSounds;
 
+import net.minecraft.world.entity.ai.goal.Goal;
+
 public class HowlerRoarGoal extends AbstractAnimationGoal<HowlerEntity>
 {
 	public HowlerRoarGoal(HowlerEntity mob)
 	{
 		super(mob);
+		this.setFlags(EnumSet.of(Goal.Flag.MOVE));
 	}
 	
 	@Override
 	public void start() 
 	{
 		super.start();
-		this.mob.setAnimationState(4);
-	}
-	
-	@Override
-	public boolean canUse() 
-	{
-		return super.canUse() && !this.mob.isHowlerSleeping() && !this.mob.isFalling();
+		this.mob.setAnimationState(2);
 	}
 	
 	@Override
 	public void tick() 
 	{
 		super.tick();
-		if(this.mob.getAnimationTick() <= this.getDuration() - this.getDelay() && this.mob.getAnimationTick() >= this.getDuration() - 70) 
+		if(this.getPassedTick() >= this.getDelay() && this.mob.getAnimationTick() >= 23) 
     	{
 			HowlerScreamEntity scream = new HowlerScreamEntity(CrypticEntities.HOWLER_SCREAM.get(), this.mob.level);
 			scream.setOwner(this.mob);
-			scream.setPos(this.mob.modelPartPos.getPos("head"));
+			scream.setPos(this.mob.getEyePosition());
 			scream.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 0.8F, 1.0F);
 			scream.setNoGravity(true);
 			this.mob.level.addFreshEntity(scream);
@@ -50,18 +49,19 @@ public class HowlerRoarGoal extends AbstractAnimationGoal<HowlerEntity>
 	@Override
 	public int getDuration()
 	{
-		return 93;
+		return this.convertToTick(4.625F);
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return 45;
+		return this.convertToTick(2.25F);
 	}
 
 	@Override
 	public int getInterval() 
 	{
+		//13.35 sec, idk where is this from;
 		return 267;
 	}
 }

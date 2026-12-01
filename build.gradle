@@ -150,11 +150,16 @@ dependencies {
     }
 	annotationProcessor "org.spongepowered:mixin:0.8.7:processor"
 	
+	//compat
 	compileOnly fg.deobf("curse.maven:farmers-delight-398521:8765179")
 	compileOnly fg.deobf("curse.maven:gallery-1173553:6321203")
 	compileOnly fg.deobf("curse.maven:blueprint-382216:8827009")
 	compileOnly fg.deobf("curse.maven:supplementaries-412082:9635391")
 	compileOnly fg.deobf("curse.maven:selene-499980:9493250")
+	
+	//util
+	runtimeOnly fg.deobf("curse.maven:enchantment-descriptions-250419:7612607")
+	runtimeOnly fg.deobf("curse.maven:bookshelf-228525:7612389")
 
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime

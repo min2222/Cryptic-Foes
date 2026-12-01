@@ -16,10 +16,7 @@ public class CrypticNetwork
 	
 	public static void registerMessages()
 	{
-		int id = 0;
-		CHANNEL.registerMessage(id++, UpdateRollingCapabilityPacket.class, UpdateRollingCapabilityPacket::write, UpdateRollingCapabilityPacket::read, UpdateRollingCapabilityPacket::handle);
-		CHANNEL.registerMessage(id++, AddSilencingParticlePacket.class, AddSilencingParticlePacket::write, AddSilencingParticlePacket::read, AddSilencingParticlePacket::handle);
-		CHANNEL.registerMessage(id++, SilenceBlockPacket.class, SilenceBlockPacket::write, SilenceBlockPacket::read, SilenceBlockPacket::handle);
+		//int id = 0;
 	}
 	
     public static <MSG> void sendToServer(MSG message) 
