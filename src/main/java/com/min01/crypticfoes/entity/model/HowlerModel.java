@@ -2,9 +2,9 @@ package com.min01.crypticfoes.entity.model;
 
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.animation.AdvancedKeyframeAnimations;
+import com.min01.crypticfoes.api.util.ClientUtil;
 import com.min01.crypticfoes.entity.animation.HowlerAnimation;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
-import com.min01.crypticfoes.util.CrypticClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -106,7 +106,7 @@ public class HowlerModel extends HierarchicalModel<HowlerEntity>
 	public void setupAnim(HowlerEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		CrypticClientUtil.animateHead(this.head, netHeadYaw, headPitch);
+		ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 		
 		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, HowlerAnimation.IDLE, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.sleepAnimationState, HowlerAnimation.SLEEP, ageInTicks);
@@ -118,7 +118,7 @@ public class HowlerModel extends HierarchicalModel<HowlerEntity>
 		AdvancedKeyframeAnimations.animate(this, entity.flyAnimationState, HowlerAnimation.FLY, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.flyStartAnimationState, HowlerAnimation.FLY_START, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.flyEndAnimationState, HowlerAnimation.FLY_END, ageInTicks);
-		//overlayed animation, no lerp;
+		//overlayed one;
 		this.animate(entity.blinkAnimationState, HowlerAnimation.BLINK, ageInTicks);
 		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, HowlerAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
 	}

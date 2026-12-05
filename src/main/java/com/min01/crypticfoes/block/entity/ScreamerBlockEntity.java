@@ -2,13 +2,12 @@ package com.min01.crypticfoes.block.entity;
 
 import java.util.List;
 
-import com.min01.crypticfoes.block.CrypticBlocks;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.block.ScreamerBlock;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
-import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -30,7 +29,7 @@ public class ScreamerBlockEntity extends BlockEntity
 	
 	public ScreamerBlockEntity(BlockPos pPos, BlockState pBlockState) 
 	{
-		super(CrypticBlocks.SCREAMER_BLOCK_ENTITY.get(), pPos, pBlockState);
+		super(CrypticBlockEntities.SCREAMER.get(), pPos, pBlockState);
 	}
 	
 	//TODO rework this;
@@ -60,7 +59,7 @@ public class ScreamerBlockEntity extends BlockEntity
 		    	List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, new AABB(-6.0F, 0.0F, -6.0F, 6.0F, 6.0F, 6.0F).move(pos), EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(t -> !(t instanceof HowlerEntity)));
 		    	list.forEach(t -> 
 		    	{
-		    		Vec3 motion = CrypticUtil.getVectorToward(Vec3.atBottomCenterOf(pos), t.position().add(0, 1, 0), 1.0F);
+		    		Vec3 motion = CommonUtil.getVectorToward(Vec3.atBottomCenterOf(pos), t.position().add(0, 1, 0), 1.0F);
 		    		t.setDeltaMovement(motion.x, motion.y, motion.z);
 					t.hurtMarked = true;
 					if(charged)

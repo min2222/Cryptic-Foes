@@ -1,8 +1,8 @@
 package com.min01.crypticfoes.item;
 
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.config.CrypticConfig;
 import com.min01.crypticfoes.misc.CrypticFoods;
-import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,7 +37,7 @@ public class CaveSaladItem extends Item
 	@Override
 	public int getMaxStackSize(ItemStack stack) 
 	{
-		if(CrypticUtil.isModLoaded("farmersdelight") && CrypticConfig.enableFarmersDelightCompat.get())
+		if(CommonUtil.isModLoaded("farmersdelight") && CrypticConfig.enableFarmersDelightCompat.get())
 		{
 			return 16;
 		}

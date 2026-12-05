@@ -1,8 +1,8 @@
 package com.min01.crypticfoes.entity.renderer;
 
 import com.min01.crypticfoes.CrypticFoes;
+import com.min01.crypticfoes.api.util.ClientUtil;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
-import com.min01.crypticfoes.util.CrypticClientUtil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
@@ -36,7 +36,7 @@ public class HowlerScreamRenderer extends EntityRenderer<HowlerScreamEntity>
 		pPoseStack.mulPose(Axis.XP.rotationDegrees(xRot));
 		pPoseStack.scale(scale, scale, scale);
 		pPoseStack.translate(0.0F, 0.5F, 0.0F);
-		CrypticClientUtil.drawQuad(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(this.getTextureLocation(pEntity))), 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, pEntity.alpha, pPackedLight);
+		ClientUtil.drawQuad(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(this.getTextureLocation(pEntity))), 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, pEntity.alpha, pPackedLight);
 		pPoseStack.popPose();
 	}
 

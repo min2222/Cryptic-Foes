@@ -2,10 +2,12 @@ package com.min01.crypticfoes.entity.projectile;
 
 import java.util.List;
 
+import com.min01.crypticfoes.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.item.MonstrousHornItem;
-import com.min01.crypticfoes.misc.CrypticTags;
+import com.min01.crypticfoes.tags.CrypticBlockTags;
+import com.min01.crypticfoes.tags.CrypticEntityTypeTags;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -87,12 +89,12 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 	@Override
 	public boolean canHit(Entity entity)
 	{
-		//doesn't refresh duration;
+		//don't refresh duration;
 		if(entity instanceof LivingEntity living && living.hasEffect(CrypticEffects.STUNNED.get()))
 		{
 			return false;
 		}
-		if(entity.getType().is(CrypticTags.RESIST_TO_STUN))
+		if(entity.getType().is(CrypticEntityTypeTags.RESIST_TO_STUN))
 		{
 			return false;
 		}
@@ -107,7 +109,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 		BlockState state = this.level.getBlockState(blockPos);
 		if(!this.level.isClientSide)
 		{
-			if(state.is(CrypticTags.BREAKABLE_BY_SCREAM) && this.mayInteract(this.level, blockPos) && this.getDeltaMovement().length() > 0.6D) 
+			if(state.is(CrypticBlockTags.BREAKABLE_BY_SCREAM) && this.mayInteract(this.level, blockPos) && this.getDeltaMovement().length() > 0.6D) 
 			{
 				this.level.destroyBlock(blockPos, true);
 			}

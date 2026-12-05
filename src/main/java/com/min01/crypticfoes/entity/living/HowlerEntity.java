@@ -5,12 +5,12 @@ import com.min01.crypticfoes.api.ai.goal.MoveToTargetGoal;
 import com.min01.crypticfoes.api.animation.AdvancedAnimationState;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerRoarGoal;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.sound.CrypticSounds;
-import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -101,8 +101,8 @@ public class HowlerEntity extends AbstractAnimatableMonster
     public void onAnimationTick()
     {
     	float threshold = 1.0E-2F;
-		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CrypticUtil.isMoving(this, threshold), this.tickCount);
-		this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CrypticUtil.isMoving(this, threshold), this.tickCount);
+		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CommonUtil.isMoving(this, threshold), this.tickCount);
+		this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold), this.tickCount);
 		this.punchAnimationState.animateWhen(this.isAnimationPlaying(1), this.tickCount);
 		this.roarAnimationState.animateWhen(this.isAnimationPlaying(2), this.tickCount);
     }

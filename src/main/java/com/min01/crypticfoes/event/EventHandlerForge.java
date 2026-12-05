@@ -2,11 +2,11 @@ package com.min01.crypticfoes.event;
 
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.capabilities.IRollingCapability;
 import com.min01.crypticfoes.capabilities.RollingCapabilityImpl;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.living.BumpyEntity;
-import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -58,7 +58,7 @@ public class EventHandlerForge
 		Entity entity = source.getEntity();
 		if(entity instanceof ServerPlayer player && living instanceof AbstractAnimatableMonster)
 		{
-			CrypticUtil.awardAdvancement(player, "minecraft:adventure/kill_a_mob");
+			CommonUtil.awardAdvancement(player, "minecraft:adventure/kill_a_mob");
 		}
 	}
 	

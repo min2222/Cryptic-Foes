@@ -4,8 +4,8 @@ import com.min01.crypticfoes.api.ai.goal.LookAtTargetGoal;
 import com.min01.crypticfoes.api.ai.goal.MoveToTargetGoal;
 import com.min01.crypticfoes.api.animation.AdvancedAnimationState;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableCreature;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.misc.CrypticEntityDataSerializers;
-import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -85,7 +85,7 @@ public class BumpyEntity extends AbstractAnimatableCreature
     @Override
     public boolean canAttack(LivingEntity pTarget)
     {
-    	return super.canAttack(pTarget) && (CrypticUtil.isNight(this.level) || this.getHitTime() >= 3);
+    	return super.canAttack(pTarget) && (CommonUtil.isNight(this.level) || this.getHitTime() >= 3);
     }
     
     @Override
@@ -106,8 +106,8 @@ public class BumpyEntity extends AbstractAnimatableCreature
     public void onAnimationTick()
     {
     	float threshold = 2.5000003E-7F; 
-		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CrypticUtil.isMoving(this, threshold), this.tickCount);
-		this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CrypticUtil.isMoving(this, threshold), this.tickCount);
+		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CommonUtil.isMoving(this, threshold), this.tickCount);
+		this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold), this.tickCount);
     }
     
     @Override
@@ -130,7 +130,7 @@ public class BumpyEntity extends AbstractAnimatableCreature
     
     public static boolean checkBumpySpawnRules(EntityType<? extends PathfinderMob> pType, ServerLevelAccessor pLevel, MobSpawnType pSpawnType, BlockPos pPos, RandomSource pRandom)
     {
-    	return CrypticUtil.isNight(pLevel) && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom);
+    	return CommonUtil.isNight(pLevel) && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom);
     }
     
     @Override
