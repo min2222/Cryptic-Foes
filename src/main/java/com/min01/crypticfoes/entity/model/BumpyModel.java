@@ -20,7 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class BumpyModel extends HierarchicalModel<BumpyEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "bumpy"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "bumpy"), "main");
 	private final ModelPart root;
 
 	public BumpyModel(ModelPart root)

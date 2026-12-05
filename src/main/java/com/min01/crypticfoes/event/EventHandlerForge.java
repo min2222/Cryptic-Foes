@@ -1,9 +1,9 @@
 package com.min01.crypticfoes.event;
 
 import com.min01.crypticfoes.CrypticFoes;
-import com.min01.crypticfoes.api.entity.AbstractAnimatableMonster;
-import com.min01.crypticfoes.capabilties.IRollingCapability;
-import com.min01.crypticfoes.capabilties.RollingCapabilityImpl;
+import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
+import com.min01.crypticfoes.capabilities.IRollingCapability;
+import com.min01.crypticfoes.capabilities.RollingCapabilityImpl;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.living.BumpyEntity;
 import com.min01.crypticfoes.util.CrypticUtil;
@@ -29,7 +29,7 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = CrypticFoes.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandlerForge 
 {
 	@SubscribeEvent

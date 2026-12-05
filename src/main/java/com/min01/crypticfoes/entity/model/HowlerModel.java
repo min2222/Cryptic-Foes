@@ -21,7 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class HowlerModel extends HierarchicalModel<HowlerEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "howler"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "howler"), "main");
 	private final ModelPart root;
 	private final ModelPart howlersleeppivot;
 	private final ModelPart howler;
@@ -108,19 +108,19 @@ public class HowlerModel extends HierarchicalModel<HowlerEntity>
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		CrypticClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 		
-		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, HowlerAnimation.HOWLER_IDLE, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.sleepAnimationState, HowlerAnimation.HOWLER_SLEEP, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.awakeAnimationState, HowlerAnimation.HOWLER_AWAKE, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.fallAnimationState, HowlerAnimation.HOWLER_FALL, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.landAnimationState, HowlerAnimation.HOWLER_LAND, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.roarAnimationState, HowlerAnimation.HOWLER_ROAR, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.punchAnimationState, HowlerAnimation.HOWLER_PUNCH, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.flyAnimationState, HowlerAnimation.HOWLER_FLY, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.flyStartAnimationState, HowlerAnimation.HOWLER_FLY_START, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.flyEndAnimationState, HowlerAnimation.HOWLER_FLY_END, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, HowlerAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.sleepAnimationState, HowlerAnimation.SLEEP, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.awakeAnimationState, HowlerAnimation.AWAKE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.fallAnimationState, HowlerAnimation.FALL, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.landAnimationState, HowlerAnimation.LAND, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.roarAnimationState, HowlerAnimation.ROAR, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.punchAnimationState, HowlerAnimation.PUNCH, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.flyAnimationState, HowlerAnimation.FLY, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.flyStartAnimationState, HowlerAnimation.FLY_START, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.flyEndAnimationState, HowlerAnimation.FLY_END, ageInTicks);
 		//overlayed animation, no lerp;
-		this.animate(entity.blinkAnimationState, HowlerAnimation.HOWLER_BLINK, ageInTicks);
-		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, HowlerAnimation.HOWLER_WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
+		this.animate(entity.blinkAnimationState, HowlerAnimation.BLINK, ageInTicks);
+		AdvancedKeyframeAnimations.animateWalk(this, entity.walkAnimationState, HowlerAnimation.WALK, ageInTicks, limbSwing, limbSwingAmount, 2.5F, 2.5F);
 	}
 	
 	@Override

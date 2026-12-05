@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.effect;
 
-import com.min01.crypticfoes.misc.CrypticTags;
 import com.min01.crypticfoes.particle.CrypticParticles;
+import com.min01.crypticfoes.tags.CrypticEntityTypeTags;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -20,7 +20,7 @@ public class StunnedEffect extends MobEffect
 	@Override
 	public void applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) 
 	{
-		if(pLivingEntity.getType().is(CrypticTags.RESIST_TO_STUN) || pLivingEntity.isSpectator())
+		if(pLivingEntity.getType().is(CrypticEntityTypeTags.RESIST_TO_STUN) || pLivingEntity.isSpectator())
 		{
 			return;
 		}

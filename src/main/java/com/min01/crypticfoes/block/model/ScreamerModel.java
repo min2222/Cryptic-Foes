@@ -3,7 +3,7 @@ package com.min01.crypticfoes.block.model;
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.animation.IHierarchicalModel;
 import com.min01.crypticfoes.block.animation.ScreamerAnimation;
-import com.min01.crypticfoes.blockentity.ScreamerBlockEntity;
+import com.min01.crypticfoes.block.entity.ScreamerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -21,7 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class ScreamerModel extends Model implements IHierarchicalModel<ScreamerBlockEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "screamer"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "screamer"), "main");
 	private final ModelPart root;
 
 	public ScreamerModel(ModelPart root)

@@ -66,7 +66,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 		});
 	}
 	
-	//custom one;
+	//don't use super method;
 	public float getScreamScale()
 	{
 		return Mth.clamp(0.25F + (this.tickCount * 0.08F), 0.0F, 3.0F);

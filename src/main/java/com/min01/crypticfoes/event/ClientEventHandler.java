@@ -1,11 +1,13 @@
 package com.min01.crypticfoes.event;
 
 import com.min01.crypticfoes.CrypticFoes;
+import com.min01.crypticfoes.api.client.renderer.NoneRenderer;
 import com.min01.crypticfoes.block.CrypticBlocks;
+import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
+import com.min01.crypticfoes.block.entity.renderer.CrypticSkullRenderer;
+import com.min01.crypticfoes.block.entity.renderer.ScreamerRenderer;
 import com.min01.crypticfoes.block.model.HowlerHeadModel;
 import com.min01.crypticfoes.block.model.ScreamerModel;
-import com.min01.crypticfoes.blockentity.renderer.CrypticSkullRenderer;
-import com.min01.crypticfoes.blockentity.renderer.ScreamerRenderer;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.model.BallModel;
 import com.min01.crypticfoes.entity.model.BumpyModel;
@@ -14,7 +16,6 @@ import com.min01.crypticfoes.entity.renderer.BallRenderer;
 import com.min01.crypticfoes.entity.renderer.BumpyRenderer;
 import com.min01.crypticfoes.entity.renderer.HowlerRenderer;
 import com.min01.crypticfoes.entity.renderer.HowlerScreamRenderer;
-import com.min01.crypticfoes.entity.renderer.NoneRenderer;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.item.MonstrousHornItem;
 import com.min01.crypticfoes.item.model.RollingArmorBallModel;
@@ -40,7 +41,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-@Mod.EventBusSubscriber(modid = CrypticFoes.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ClientEventHandler 
 {
 	@SubscribeEvent
@@ -56,14 +57,14 @@ public class ClientEventHandler
 	        	}
 	        	return Mth.floor(MonstrousHornItem.getHornCharge(pStack) / 2);
 	        });
-	        SkullBlockRenderer.SKIN_BY_TYPE.put(CrypticSkullTypes.HOWLER, ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "textures/entity/howler.png"));
+	        SkullBlockRenderer.SKIN_BY_TYPE.put(CrypticSkullTypes.HOWLER, ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/howler.png"));
 		});
 	}
 	
 	@SubscribeEvent
 	public static void onRegisterEntitySpectatorShaders(RegisterEntitySpectatorShadersEvent event)
 	{
-		event.register(CrypticEntities.HOWLER.get(), ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "shaders/post/howler_dummy.json"));
+		event.register(CrypticEntities.HOWLER.get(), ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "shaders/post/howler_dummy.json"));
 	}
 	
 	@SubscribeEvent
@@ -86,8 +87,8 @@ public class ClientEventHandler
     @SubscribeEvent
     public static void onRegisterBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
-    	event.registerBlockEntityRenderer(CrypticBlocks.CRYPTIC_SKULL_BLOCK_ENTITY.get(), CrypticSkullRenderer::new);
-    	event.registerBlockEntityRenderer(CrypticBlocks.SCREAMER_BLOCK_ENTITY.get(), ScreamerRenderer::new);
+    	event.registerBlockEntityRenderer(CrypticBlockEntities.CRYPTIC_SKULL.get(), CrypticSkullRenderer::new);
+    	event.registerBlockEntityRenderer(CrypticBlockEntities.SCREAMER.get(), ScreamerRenderer::new);
     }
     
 	@SubscribeEvent

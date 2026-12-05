@@ -21,7 +21,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class CrypticItems
 {
-	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, CrypticFoes.MODID);
+	public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, CrypticFoes.MOD_ID);
 	
 	public static final RegistryObject<Item> HOWLER_SPAWN_EGG = registerSpawnEgg("howler_spawn_egg", () -> CrypticEntities.HOWLER.get(), 5126973, 8214643);
 	public static final RegistryObject<Item> BUMPY_SPAWN_EGG = registerSpawnEgg("bumpy_spawn_egg", () -> CrypticEntities.BUMPY.get(), 11037495, 16706733);
@@ -42,7 +42,7 @@ public class CrypticItems
 	
 	public static final RegistryObject<Item> SCREAMER = ITEMS.register("screamer", () -> new ScreamerBlockItem(CrypticBlocks.SCREAMER.get(), new Item.Properties()));
 	   
-	public static RegistryObject<Item> registerBlockItem(String name, Supplier<Block> block, Item.Properties properties)
+	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		return ITEMS.register(name, () -> new BlockItem(block.get(), properties));
 	}

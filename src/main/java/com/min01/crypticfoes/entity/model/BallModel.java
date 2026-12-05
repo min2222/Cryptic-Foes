@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class BallModel extends EntityModel<BallEntity> 
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "ball"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "ball"), "main");
 	private final ModelPart root;
 
 	public BallModel(ModelPart root) 

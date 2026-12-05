@@ -14,7 +14,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class CrypticEnchantments 
 {
-	public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, CrypticFoes.MODID);
+	public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, CrypticFoes.MOD_ID);
 	
 	public static final EnchantmentCategory ROLLING_CHESTPLATE = EnchantmentCategory.create("rolling_chestplate", (item -> item == CrypticItems.ROLLING_CHESTPLATE.get()));
 	

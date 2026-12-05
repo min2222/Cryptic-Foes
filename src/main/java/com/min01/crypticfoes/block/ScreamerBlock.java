@@ -1,6 +1,7 @@
 package com.min01.crypticfoes.block;
 
-import com.min01.crypticfoes.blockentity.ScreamerBlockEntity;
+import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
+import com.min01.crypticfoes.block.entity.ScreamerBlockEntity;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 import com.min01.crypticfoes.sound.CrypticSounds;
 
@@ -58,7 +59,7 @@ public class ScreamerBlock extends BaseEntityBlock
 	@Override
 	public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level pLevel, BlockState pState, BlockEntityType<T> pBlockEntityType) 
 	{
-		return createTickerHelper(pBlockEntityType, CrypticBlocks.SCREAMER_BLOCK_ENTITY.get(), ScreamerBlockEntity::update);
+		return createTickerHelper(pBlockEntityType, CrypticBlockEntities.SCREAMER.get(), ScreamerBlockEntity::update);
 	}
 	
 	@Override

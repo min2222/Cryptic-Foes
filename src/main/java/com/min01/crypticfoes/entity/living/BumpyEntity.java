@@ -3,7 +3,7 @@ package com.min01.crypticfoes.entity.living;
 import com.min01.crypticfoes.api.ai.goal.LookAtTargetGoal;
 import com.min01.crypticfoes.api.ai.goal.MoveToTargetGoal;
 import com.min01.crypticfoes.api.animation.AdvancedAnimationState;
-import com.min01.crypticfoes.api.entity.AbstractAnimatableCreature;
+import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableCreature;
 import com.min01.crypticfoes.misc.CrypticEntityDataSerializers;
 import com.min01.crypticfoes.util.CrypticUtil;
 

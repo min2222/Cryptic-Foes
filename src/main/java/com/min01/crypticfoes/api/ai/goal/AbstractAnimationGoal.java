@@ -1,6 +1,6 @@
 package com.min01.crypticfoes.api.ai.goal;
 
-import com.min01.crypticfoes.api.entity.IAnimatable;
+import com.min01.crypticfoes.api.entity.animatable.IAnimatable;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

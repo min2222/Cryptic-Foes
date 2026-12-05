@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.item.renderer;
 
 import com.min01.crypticfoes.block.CrypticBlocks;
-import com.min01.crypticfoes.blockentity.ScreamerBlockEntity;
+import com.min01.crypticfoes.block.entity.ScreamerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.geom.EntityModelSet;

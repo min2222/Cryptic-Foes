@@ -8,7 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
-import com.min01.crypticfoes.misc.CrypticTags;
+import com.min01.crypticfoes.tags.CrypticItemTags;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -30,7 +30,7 @@ public class MixinPlayer
 	{
 		ItemStack stack = original.call(pLevel, pStack);
 		Player player = (Player) (Object) this;
-		if(pStack.is(CrypticTags.BURP_FOODS))
+		if(pStack.is(CrypticItemTags.BURP_FOODS))
 		{
 			HowlerScreamEntity scream = new HowlerScreamEntity(CrypticEntities.HOWLER_SCREAM.get(), pLevel);
 			scream.setOwner(player);

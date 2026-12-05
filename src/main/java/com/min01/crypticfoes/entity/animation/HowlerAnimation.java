@@ -7,7 +7,7 @@ import net.minecraft.client.animation.KeyframeAnimations;
 
 public class HowlerAnimation 
 {
-	public static final AnimationDefinition HOWLER_IDLE = AnimationDefinition.Builder.withLength(4.0F).looping()
+	public static final AnimationDefinition IDLE = AnimationDefinition.Builder.withLength(4.0F).looping()
 		.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(45.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
 		))
@@ -57,7 +57,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_WALK = AnimationDefinition.Builder.withLength(1.4167F).looping()
+	public static final AnimationDefinition WALK = AnimationDefinition.Builder.withLength(1.4167F).looping()
 		.addAnimation("howler", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(12.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 			new Keyframe(0.7083F, KeyframeAnimations.degreeVec(-7.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
@@ -226,7 +226,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_SLEEP = AnimationDefinition.Builder.withLength(2.0F).looping()
+	public static final AnimationDefinition SLEEP = AnimationDefinition.Builder.withLength(2.0F).looping()
 			.addAnimation("howlersleeppivot", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 2.5F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(1.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, -2.5F), AnimationChannel.Interpolations.CATMULLROM),
@@ -305,7 +305,7 @@ public class HowlerAnimation
 			))
 			.build();
 
-	public static final AnimationDefinition HOWLER_AWAKE = AnimationDefinition.Builder.withLength(3.3333F).looping()
+	public static final AnimationDefinition AWAKE = AnimationDefinition.Builder.withLength(3.3333F).looping()
 		.addAnimation("howler", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-157.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 			new Keyframe(0.25F, KeyframeAnimations.degreeVec(-67.5F, 0.0F, -10.0F), AnimationChannel.Interpolations.CATMULLROM),
@@ -524,7 +524,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_FALL = AnimationDefinition.Builder.withLength(1.0F).looping()
+	public static final AnimationDefinition FALL = AnimationDefinition.Builder.withLength(1.0F).looping()
 		.addAnimation("howler", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-22.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 			new Keyframe(0.2917F, KeyframeAnimations.degreeVec(-42.2873F, 3.742F, 6.5045F), AnimationChannel.Interpolations.CATMULLROM),
@@ -720,7 +720,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_LAND = AnimationDefinition.Builder.withLength(2.125F)
+	public static final AnimationDefinition LAND = AnimationDefinition.Builder.withLength(2.125F)
 		.addAnimation("howler", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-22.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
 			new Keyframe(0.5833F, KeyframeAnimations.degreeVec(-22.5F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
@@ -895,7 +895,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_ROAR = AnimationDefinition.Builder.withLength(4.625F)
+	public static final AnimationDefinition ROAR = AnimationDefinition.Builder.withLength(4.625F)
 		.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 			new Keyframe(0.5417F, KeyframeAnimations.degreeVec(20.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
@@ -1301,7 +1301,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_BLINK = AnimationDefinition.Builder.withLength(0.5F).looping()
+	public static final AnimationDefinition BLINK = AnimationDefinition.Builder.withLength(0.5F).looping()
 		.addAnimation("leftdowneye", new AnimationChannel(AnimationChannel.Targets.POSITION, 
 			new Keyframe(0.1667F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
 			new Keyframe(0.2083F, KeyframeAnimations.posVec(0.0F, 0.0F, 1.0F), AnimationChannel.Interpolations.LINEAR),
@@ -1328,7 +1328,7 @@ public class HowlerAnimation
 		))
 		.build();
 
-	public static final AnimationDefinition HOWLER_PUNCH = AnimationDefinition.Builder.withLength(2.5F)
+	public static final AnimationDefinition PUNCH = AnimationDefinition.Builder.withLength(2.5F)
 		.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 			new Keyframe(0.0F, KeyframeAnimations.degreeVec(45.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
 			new Keyframe(0.25F, KeyframeAnimations.degreeVec(10.1511F, -9.8466F, -1.7538F), AnimationChannel.Interpolations.CATMULLROM),
@@ -1503,7 +1503,7 @@ public class HowlerAnimation
 		))
 		.build();
 	
-	public static final AnimationDefinition HOWLER_FLY_START = AnimationDefinition.Builder.withLength(2.2917F)
+	public static final AnimationDefinition FLY_START = AnimationDefinition.Builder.withLength(2.2917F)
 			.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.375F, KeyframeAnimations.degreeVec(45.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(0.6667F, KeyframeAnimations.degreeVec(-10.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
@@ -1672,7 +1672,7 @@ public class HowlerAnimation
 			))
 			.build();
 
-		public static final AnimationDefinition HOWLER_FLY = AnimationDefinition.Builder.withLength(2.25F).looping()
+		public static final AnimationDefinition FLY = AnimationDefinition.Builder.withLength(2.25F).looping()
 			.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 				new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 3.0F), AnimationChannel.Interpolations.CATMULLROM),
 				new Keyframe(0.5F, KeyframeAnimations.degreeVec(0.0F, -5.0F, -0.097F), AnimationChannel.Interpolations.CATMULLROM),
@@ -1817,7 +1817,7 @@ public class HowlerAnimation
 			))
 			.build();
 
-		public static final AnimationDefinition HOWLER_FLY_END = AnimationDefinition.Builder.withLength(1.75F)
+		public static final AnimationDefinition FLY_END = AnimationDefinition.Builder.withLength(1.75F)
 				.addAnimation("howlersleeppivot", new AnimationChannel(AnimationChannel.Targets.ROTATION, 
 					new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.CATMULLROM),
 					new Keyframe(0.4167F, KeyframeAnimations.degreeVec(-12.4885F, 0.5409F, 3.2392F), AnimationChannel.Interpolations.CATMULLROM),

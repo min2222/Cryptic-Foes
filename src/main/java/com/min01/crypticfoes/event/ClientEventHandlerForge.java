@@ -20,10 +20,10 @@ import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = CrypticFoes.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ClientEventHandlerForge
 {
-	public static final ResourceLocation BALL_TEXTURE = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "textures/armor/rolling_armor_ball.png");
+	public static final ResourceLocation BALL_TEXTURE = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/armor/rolling_armor_ball.png");
 	
 	@SubscribeEvent
 	public static void onRenderPlayerPre(RenderPlayerEvent.Pre event)

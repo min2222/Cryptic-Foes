@@ -2,7 +2,8 @@ package com.min01.crypticfoes.block;
 
 import javax.annotation.Nullable;
 
-import com.min01.crypticfoes.blockentity.CrypticSkullBlockEntity;
+import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
+import com.min01.crypticfoes.block.entity.CrypticSkullBlockEntity;
 import com.min01.crypticfoes.misc.CrypticSkullTypes;
 
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ public class CrypticSkullBlock extends SkullBlock
 		{
 			if(pState.is(CrypticBlocks.HOWLER_HEAD.get())) 
 			{
-				return createTickerHelper(pBlockEntityType, CrypticBlocks.CRYPTIC_SKULL_BLOCK_ENTITY.get(), CrypticSkullBlockEntity::update);
+				return createTickerHelper(pBlockEntityType, CrypticBlockEntities.CRYPTIC_SKULL.get(), CrypticSkullBlockEntity::update);
 			}
 		}
 		return null;

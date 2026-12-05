@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class StunningSpeechTrigger extends SimpleCriterionTrigger<StunningSpeechTrigger.TriggerInstance>
 {
-	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "stunning_speech");
+	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "stunning_speech");
 	
 	@Override
 	public ResourceLocation getId() 

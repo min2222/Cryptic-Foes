@@ -18,7 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 
 public class RollingArmorModel<T extends LivingEntity> extends HumanoidModel<T> 
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "rolling_armor"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "rolling_armor"), "main");
 	public final ModelPart Body;
 
 	public RollingArmorModel(ModelPart root)

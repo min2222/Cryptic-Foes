@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.block.model;
 
 import com.min01.crypticfoes.CrypticFoes;
-import com.min01.crypticfoes.blockentity.CrypticSkullBlockEntity;
+import com.min01.crypticfoes.block.entity.CrypticSkullBlockEntity;
 import com.min01.crypticfoes.entity.animation.HowlerAnimation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class HowlerHeadModel extends CrypticSkullModelBase
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "howler_head"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "howler_head"), "main");
 	private final ModelPart root;
 	private final ModelPart head;
 
@@ -76,7 +76,7 @@ public class HowlerHeadModel extends CrypticSkullModelBase
 	public void setupAnim(CrypticSkullBlockEntity blockEntity, float pAgeInTicks)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(blockEntity.blinkAnimationState, HowlerAnimation.HOWLER_BLINK, pAgeInTicks);
+		this.animate(blockEntity.blinkAnimationState, HowlerAnimation.BLINK, pAgeInTicks);
 	}
 	
 	@Override

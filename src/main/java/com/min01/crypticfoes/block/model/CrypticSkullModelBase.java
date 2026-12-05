@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.block.model;
 
 import com.min01.crypticfoes.api.animation.IHierarchicalModel;
-import com.min01.crypticfoes.blockentity.CrypticSkullBlockEntity;
+import com.min01.crypticfoes.block.entity.CrypticSkullBlockEntity;
 
 import net.minecraft.client.model.SkullModelBase;
 

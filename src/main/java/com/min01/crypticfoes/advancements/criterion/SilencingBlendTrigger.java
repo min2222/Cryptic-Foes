@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 public class SilencingBlendTrigger extends SimpleCriterionTrigger<SilencingBlendTrigger.TriggerInstance>
 {
-	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MODID, "silencing_blend");
+	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "silencing_blend");
 	
 	@Override
 	public ResourceLocation getId() 
