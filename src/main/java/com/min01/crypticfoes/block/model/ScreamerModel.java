@@ -17,11 +17,10 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
 
 public class ScreamerModel extends Model implements IHierarchicalModel<ScreamerBlockEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "screamer"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(CrypticFoes.location("screamer"), "main");
 	private final ModelPart root;
 
 	public ScreamerModel(ModelPart root)

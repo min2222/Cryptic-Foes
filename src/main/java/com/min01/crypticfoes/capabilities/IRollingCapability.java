@@ -11,7 +11,7 @@ import net.minecraftforge.common.capabilities.ICapabilitySerializable;
 @AutoRegisterCapability
 public interface IRollingCapability extends ICapabilitySerializable<CompoundTag>
 {
-	ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "rolling");
+	ResourceLocation ID = CrypticFoes.location("rolling");
 
 	void tick(LivingEntity entity);
 }

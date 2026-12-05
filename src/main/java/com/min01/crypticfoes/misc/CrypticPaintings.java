@@ -4,7 +4,6 @@ import com.min01.crypticfoes.CrypticFoes;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.decoration.PaintingVariant;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -17,7 +16,7 @@ public class CrypticPaintings
     public static final RegistryObject<PaintingVariant> DWELLERS = PAINTING_VARIANTS.register("dwellers", () -> new PaintingVariant(32, 32));
     public static final RegistryObject<PaintingVariant> RESIN = PAINTING_VARIANTS.register("resin", () -> new PaintingVariant(16, 32));
     
-    public static final ResourceKey<PaintingVariant> MOUNTAIN_HOLDER_KEY = ResourceKey.create(Registries.PAINTING_VARIANT, ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "mountain_holder"));
-    public static final ResourceKey<PaintingVariant> DWELLERS_KEY = ResourceKey.create(Registries.PAINTING_VARIANT, ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "dwellers"));
-    public static final ResourceKey<PaintingVariant> RESIN_KEY = ResourceKey.create(Registries.PAINTING_VARIANT, ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "resin"));
+    public static final ResourceKey<PaintingVariant> MOUNTAIN_HOLDER_KEY = ResourceKey.create(Registries.PAINTING_VARIANT, CrypticFoes.location("mountain_holder"));
+    public static final ResourceKey<PaintingVariant> DWELLERS_KEY = ResourceKey.create(Registries.PAINTING_VARIANT, CrypticFoes.location("dwellers"));
+    public static final ResourceKey<PaintingVariant> RESIN_KEY = ResourceKey.create(Registries.PAINTING_VARIANT, CrypticFoes.location("resin"));
 }

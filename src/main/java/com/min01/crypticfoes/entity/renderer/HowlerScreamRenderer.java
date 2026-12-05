@@ -43,6 +43,6 @@ public class HowlerScreamRenderer extends EntityRenderer<HowlerScreamEntity>
 	@Override
 	public ResourceLocation getTextureLocation(HowlerScreamEntity pEntity)
 	{
-		return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/howler_scream.png");
+		return CrypticFoes.location("textures/entity/howler_scream.png");
 	}
 }

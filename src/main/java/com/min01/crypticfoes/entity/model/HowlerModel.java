@@ -17,11 +17,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
 
 public class HowlerModel extends HierarchicalModel<HowlerEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "howler"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(CrypticFoes.location("howler"), "main");
 	private final ModelPart root;
 	private final ModelPart howlersleeppivot;
 	private final ModelPart howler;

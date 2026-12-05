@@ -20,12 +20,12 @@ public class BumpyRenderer extends MobRenderer<BumpyEntity, BumpyModel>
 	{
 		if(pEntity.isAnimationPlaying(1))
 		{
-			return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/bumpy_shocked.png");
+			return CrypticFoes.location("textures/entity/bumpy_shocked.png");
 		}
 		else if(pEntity.hasValidTarget())
 		{
-			return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/bumpy_mad.png");
+			return CrypticFoes.location("textures/entity/bumpy_mad.png");
 		}
-		return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/bumpy_funny.png");
+		return CrypticFoes.location("textures/entity/bumpy_funny.png");
 	}
 }

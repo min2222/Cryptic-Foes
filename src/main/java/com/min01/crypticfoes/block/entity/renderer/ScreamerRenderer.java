@@ -18,9 +18,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ScreamerRenderer implements BlockEntityRenderer<ScreamerBlockEntity>
 {
-	public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/block/screamer.png");
-	public static final ResourceLocation TEXTURE_CHARGED = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/block/screamer_charged.png");
-	public static final ResourceLocation TEXTURE_LAYER = ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/block/screamer_charged_layer.png");
+	public static final ResourceLocation TEXTURE = CrypticFoes.location("textures/block/screamer.png");
+	public static final ResourceLocation TEXTURE_CHARGED = CrypticFoes.location("textures/block/screamer_charged.png");
+	public static final ResourceLocation TEXTURE_LAYER = CrypticFoes.location("textures/block/screamer_charged_layer.png");
 	public final ScreamerModel model;
 	
 	public ScreamerRenderer(BlockEntityRendererProvider.Context ctx)

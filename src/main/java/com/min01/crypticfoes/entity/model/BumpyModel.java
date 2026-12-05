@@ -16,11 +16,10 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
 
 public class BumpyModel extends HierarchicalModel<BumpyEntity>
 {
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "bumpy"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(CrypticFoes.location("bumpy"), "main");
 	private final ModelPart root;
 
 	public BumpyModel(ModelPart root)

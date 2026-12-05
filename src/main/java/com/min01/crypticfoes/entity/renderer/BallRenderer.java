@@ -48,6 +48,6 @@ public class BallRenderer extends EntityRenderer<BallEntity>
 	@Override
 	public ResourceLocation getTextureLocation(BallEntity pEntity)
 	{
-		return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/ball.png");
+		return CrypticFoes.location("textures/entity/ball.png");
 	}
 }

@@ -7,7 +7,6 @@ import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.entity.projectile.BallEntity;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -34,6 +33,6 @@ public class CrypticEntities
 	
 	public static <T extends Entity> RegistryObject<EntityType<T>> registerEntity(String name, EntityType.Builder<T> builder) 
 	{
-		return ENTITY_TYPES.register(name, () -> builder.build(ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, name).toString()));
+		return ENTITY_TYPES.register(name, () -> builder.build(CrypticFoes.location(name).toString()));
 	}
 }

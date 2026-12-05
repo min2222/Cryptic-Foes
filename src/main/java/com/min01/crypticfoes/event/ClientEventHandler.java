@@ -2,7 +2,6 @@ package com.min01.crypticfoes.event;
 
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.client.renderer.NoneRenderer;
-import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
 import com.min01.crypticfoes.block.entity.renderer.CrypticSkullRenderer;
 import com.min01.crypticfoes.block.entity.renderer.ScreamerRenderer;
@@ -57,14 +56,14 @@ public class ClientEventHandler
 	        	}
 	        	return Mth.floor(MonstrousHornItem.getHornCharge(pStack) / 2);
 	        });
-	        SkullBlockRenderer.SKIN_BY_TYPE.put(CrypticSkullTypes.HOWLER, ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/howler.png"));
+	        SkullBlockRenderer.SKIN_BY_TYPE.put(CrypticSkullTypes.HOWLER, CrypticFoes.location("textures/entity/howler.png"));
 		});
 	}
 	
 	@SubscribeEvent
 	public static void onRegisterEntitySpectatorShaders(RegisterEntitySpectatorShadersEvent event)
 	{
-		event.register(CrypticEntities.HOWLER.get(), ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "shaders/post/howler_dummy.json"));
+		event.register(CrypticEntities.HOWLER.get(), CrypticFoes.location("shaders/post/howler_dummy.json"));
 	}
 	
 	@SubscribeEvent

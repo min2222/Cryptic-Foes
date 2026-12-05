@@ -31,6 +31,6 @@ public class HowlerRenderer extends MobRenderer<HowlerEntity, HowlerModel>
 				variant = "_" + name.toLowerCase();
 			}
 		}
-		return ResourceLocation.fromNamespaceAndPath(CrypticFoes.MOD_ID, "textures/entity/howler" + variant + ".png");
+		return CrypticFoes.location("textures/entity/howler" + variant + ".png");
 	}
 }
