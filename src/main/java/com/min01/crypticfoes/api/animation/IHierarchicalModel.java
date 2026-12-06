@@ -18,9 +18,6 @@ public interface IHierarchicalModel<T>
 {
 	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
 	
-	public static final Vector3f ANIMATION_CURRENT_VECTOR_CACHE = new Vector3f();
-	public static final Vector3f ANIMATION_PREV_VECTOR_CACHE = new Vector3f();
-
 	ModelPart root();
 	
 	default void setupAnim(T object, float pAgeInTicks)
