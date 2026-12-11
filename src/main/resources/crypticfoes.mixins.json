@@ -7,7 +7,7 @@
 	"mixins": [
 		"LevelInvoker",
 		"MixinVibrationSystemListener",
-		"MixinMobEffectInstance",
+		"MixinLivingEntity",
 		"MixinPlayer"
 	],
 	"client": [

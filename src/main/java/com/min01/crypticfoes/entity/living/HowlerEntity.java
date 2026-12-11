@@ -14,11 +14,14 @@ import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.sound.CrypticSounds;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -152,6 +155,17 @@ public class HowlerEntity extends AbstractAnimatableMonster
 				//land;
 				this.setAnimationState(6);
 				this.setAnimationTick(this.convertToTick(2.125F));
+				
+				//mace particle, copied from 1.21.1
+				if(this.level instanceof ServerLevel serverLevel)
+				{
+					//same with getOnPosLegacy;
+					BlockPos blockPos = this.getOnPos(0.2F);
+		            Vec3 vec3 = blockPos.getCenter().add(0.0F, 0.5F, 0.0F);
+					BlockState blockState = this.level.getBlockState(blockPos);
+					
+		            serverLevel.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, blockState), vec3.x, vec3.y, vec3.z, 50, 0.3F, 0.3F, 0.3F, 0.15F);
+				}
 			}
 		}
     }

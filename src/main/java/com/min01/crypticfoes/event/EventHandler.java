@@ -2,6 +2,7 @@ package com.min01.crypticfoes.event;
 
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
+import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.BumpyEntity;
@@ -84,7 +85,7 @@ public class EventHandler
     	}
     	if(tabKey == CreativeModeTabs.REDSTONE_BLOCKS)
     	{
-    		entries.putAfter(Items.ARMOR_STAND.getDefaultInstance(), CrypticItems.SCREAMER.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		entries.putAfter(Items.ARMOR_STAND.getDefaultInstance(), CrypticBlocks.SCREAMER.get().asItem().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     }
 }

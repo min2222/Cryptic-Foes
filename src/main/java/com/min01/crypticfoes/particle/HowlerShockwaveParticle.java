@@ -63,35 +63,36 @@ public class HowlerShockwaveParticle extends TextureSheetParticle
 		}
 	}
 	
+	//copy of super method with 90 degrees rotation;
 	@Override
 	public void render(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks)
 	{
 		Vec3 vec3 = pRenderInfo.getPosition();
-		float f = (float)(Mth.lerp((double)pPartialTicks, this.xo, this.x) - vec3.x());
-		float f1 = (float)(Mth.lerp((double)pPartialTicks, this.yo, this.y) - vec3.y());
-		float f2 = (float)(Mth.lerp((double)pPartialTicks, this.zo, this.z) - vec3.z());
+		float x = (float) (Mth.lerp(pPartialTicks, this.xo, this.x) - vec3.x());
+		float y = (float) (Mth.lerp(pPartialTicks, this.yo, this.y) - vec3.y());
+		float z = (float) (Mth.lerp(pPartialTicks, this.zo, this.z) - vec3.z());
 		Quaternionf quaternionf = Axis.XP.rotationDegrees(90.0F);
 
-		Vector3f[] avector3f = new Vector3f[]{new Vector3f(-1.0F, -1.0F, 0.0F), new Vector3f(-1.0F, 1.0F, 0.0F), new Vector3f(1.0F, 1.0F, 0.0F), new Vector3f(1.0F, -1.0F, 0.0F)};
-		float f3 = this.getQuadSize(pPartialTicks);
+		Vector3f[] avector3f = new Vector3f[] { new Vector3f(-1.0F, -1.0F, 0.0F), new Vector3f(-1.0F, 1.0F, 0.0F), new Vector3f(1.0F, 1.0F, 0.0F), new Vector3f(1.0F, -1.0F, 0.0F) };
+		float size = this.getQuadSize(pPartialTicks);
 
-		for(int i = 0; i < 4; ++i) 
+		for(int i = 0; i < 4; ++i)
 		{
 			Vector3f vector3f = avector3f[i];
 			vector3f.rotate(quaternionf);
-			vector3f.mul(f3);
-			vector3f.add(f, f1, f2);
+			vector3f.mul(size);
+			vector3f.add(x, y, z);
 		}
 
-		float f6 = this.getU0();
-		float f7 = this.getU1();
-		float f4 = this.getV0();
-		float f5 = this.getV1();
-		int j = this.getLightColor(pPartialTicks);
-		pBuffer.vertex((double)avector3f[0].x(), (double)avector3f[0].y(), (double)avector3f[0].z()).uv(f7, f5).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(j).endVertex();
-		pBuffer.vertex((double)avector3f[1].x(), (double)avector3f[1].y(), (double)avector3f[1].z()).uv(f7, f4).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(j).endVertex();
-		pBuffer.vertex((double)avector3f[2].x(), (double)avector3f[2].y(), (double)avector3f[2].z()).uv(f6, f4).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(j).endVertex();
-		pBuffer.vertex((double)avector3f[3].x(), (double)avector3f[3].y(), (double)avector3f[3].z()).uv(f6, f5).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(j).endVertex();
+		float u0 = this.getU0();
+		float u1 = this.getU1();
+		float v0 = this.getV0();
+		float v1 = this.getV1();
+		int light = this.getLightColor(pPartialTicks);
+		pBuffer.vertex(avector3f[0].x(), avector3f[0].y(), avector3f[0].z()).uv(u1, v1).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(light).endVertex();
+		pBuffer.vertex(avector3f[1].x(), avector3f[1].y(), avector3f[1].z()).uv(u1, v0).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(light).endVertex();
+		pBuffer.vertex(avector3f[2].x(), avector3f[2].y(), avector3f[2].z()).uv(u0, v0).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(light).endVertex();
+		pBuffer.vertex(avector3f[3].x(), avector3f[3].y(), avector3f[3].z()).uv(u0, v1).color(this.rCol, this.gCol, this.bCol, this.alpha).uv2(light).endVertex();
 	}
 	
 	@OnlyIn(Dist.CLIENT)

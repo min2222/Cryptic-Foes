@@ -27,21 +27,17 @@ public class CrypticItems
 	public static final RegistryObject<Item> BUMPY_SPAWN_EGG = registerSpawnEgg("bumpy_spawn_egg", () -> CrypticEntities.BUMPY.get(), 11037495, 16706733);
 	
 	public static final RegistryObject<Item> HOWLER_MEMBRANE = ITEMS.register("howler_membrane", () -> new Item(new Item.Properties()));
-	public static final RegistryObject<Item> HOWLER_MEMBRANE_BLOCK = registerBlockItem("howler_membrane_block", () -> CrypticBlocks.HOWLER_MEMBRANE_BLOCK.get(), new Item.Properties());
 	public static final RegistryObject<Item> MONSTROUS_HORN = ITEMS.register("monstrous_horn", () -> new MonstrousHornItem());
 	public static final RegistryObject<Item> SILENCING_BLEND = ITEMS.register("silencing_blend", () -> new SilencingBlendItem());
-	public static final RegistryObject<Item> SILENCING_BLEND_BLOCK = registerBlockItem("silencing_blend_block", () -> CrypticBlocks.SILENCING_BLEND_BLOCK.get(), new Item.Properties());
 	public static final RegistryObject<Item> CAVE_SALAD = ITEMS.register("cave_salad", () -> new CaveSaladItem());
+	
 	public static final RegistryObject<Item> STURDY_SHELL = ITEMS.register("sturdy_shell", () -> new Item(new Item.Properties()));
 	public static final RegistryObject<Item> ROLLING_UPGRADE_SMITHING_TEMPLATE = ITEMS.register("rolling_upgrade_smithing_template", () -> new RollingSmithingTemplateItem());
 	public static final RegistryObject<Item> ROLLING_CHESTPLATE = ITEMS.register("rolling_chestplate", () -> new RollingChestplateItem(new Item.Properties()));
-	public static final RegistryObject<Item> WEIGHT_BLOCK = registerBlockItem("weight_block", () -> CrypticBlocks.WEIGHT_BLOCK.get(), new Item.Properties());
 	public static final RegistryObject<Item> BALL = ITEMS.register("ball", () -> new BallItem());
 
-	public static final RegistryObject<Item> HOWLER_HEAD = ITEMS.register("howler_head", () -> new StandingAndWallBlockItem(CrypticBlocks.HOWLER_HEAD.get(), CrypticBlocks.HOWLER_WALL_HEAD.get(), (new Item.Properties()).rarity(Rarity.UNCOMMON), Direction.DOWN));
+	public static final RegistryObject<Item> HOWLER_HEAD = ITEMS.register("howler_head", () -> new StandingAndWallBlockItem(CrypticBlocks.HOWLER_HEAD.get(), CrypticBlocks.HOWLER_WALL_HEAD.get(), new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN));
 	
-	public static final RegistryObject<Item> SCREAMER = ITEMS.register("screamer", () -> new ScreamerBlockItem(CrypticBlocks.SCREAMER.get(), new Item.Properties()));
-	   
 	public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		return ITEMS.register(name, () -> new BlockItem(block.get(), properties));

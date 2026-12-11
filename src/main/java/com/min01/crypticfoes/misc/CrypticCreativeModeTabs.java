@@ -1,6 +1,7 @@
 package com.min01.crypticfoes.misc;
 
 import com.min01.crypticfoes.CrypticFoes;
+import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.enchantment.CrypticEnchantments;
 import com.min01.crypticfoes.item.CrypticItems;
 
@@ -28,12 +29,12 @@ public class CrypticCreativeModeTabs
     		{
     			output.accept(CrypticItems.HOWLER_SPAWN_EGG.get());
     			output.accept(CrypticItems.HOWLER_MEMBRANE.get());
-    			output.accept(CrypticItems.HOWLER_MEMBRANE_BLOCK.get());
+    			output.accept(CrypticBlocks.HOWLER_MEMBRANE_BLOCK.get());
     			output.accept(CrypticItems.SILENCING_BLEND.get());
-    			output.accept(CrypticItems.SILENCING_BLEND_BLOCK.get());
+    			output.accept(CrypticBlocks.SILENCING_BLEND_BLOCK.get());
     			output.accept(CrypticItems.CAVE_SALAD.get());
     			output.accept(CrypticItems.MONSTROUS_HORN.get());
-    			output.accept(CrypticItems.SCREAMER.get());
+    			output.accept(CrypticBlocks.SCREAMER.get());
     			output.accept(CrypticItems.HOWLER_HEAD.get());
     			output.accept(createPainting(enabledFeatures, CrypticPaintings.RESIN_KEY));
     			output.accept(createPainting(enabledFeatures, CrypticPaintings.DWELLERS_KEY));
@@ -42,7 +43,7 @@ public class CrypticCreativeModeTabs
     			output.accept(CrypticItems.STURDY_SHELL.get());
     			output.accept(CrypticItems.ROLLING_CHESTPLATE.get());
     			output.accept(CrypticItems.ROLLING_UPGRADE_SMITHING_TEMPLATE.get());
-    			output.accept(CrypticItems.WEIGHT_BLOCK.get());
+    			output.accept(CrypticBlocks.WEIGHT_BLOCK.get());
     			output.accept(CrypticItems.BALL.get());
     			CrypticEnchantments.addAllEnchantments(output, CrypticEnchantments.ROLLING_CHESTPLATE);
     		}).build());
