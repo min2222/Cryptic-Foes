@@ -27,6 +27,19 @@ public class HowlerNearestAttackableTargetGoal<T extends LivingEntity> extends N
 	}
 	
 	@Override
+	public void start()
+	{
+		super.start();
+		//sleeping;
+		if(this.howler.isAnimationPlaying(3))
+		{
+			//awake;
+			this.howler.setAnimationState(4);
+			this.howler.setAnimationTick(this.howler.convertToTick(3.3333F));
+		}
+	}
+	
+	@Override
 	protected AABB getTargetSearchArea(double pTargetDistance)
 	{
 		//return this.mob.getBoundingBox().inflate(15.0D, this.mob.level.getMaxBuildHeight(), 15.0D);

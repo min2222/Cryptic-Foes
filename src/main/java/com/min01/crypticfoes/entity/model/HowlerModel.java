@@ -108,14 +108,14 @@ public class HowlerModel extends HierarchicalModel<HowlerEntity>
 		ClientUtil.animateHead(this.head, netHeadYaw, headPitch);
 		
 		AdvancedKeyframeAnimations.animate(this, entity.idleAnimationState, HowlerAnimation.IDLE, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.punchAnimationState, HowlerAnimation.PUNCH, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.roarAnimationState, HowlerAnimation.ROAR, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.sleepAnimationState, HowlerAnimation.SLEEP, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.awakeAnimationState, HowlerAnimation.AWAKE, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.fallAnimationState, HowlerAnimation.FALL, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.landAnimationState, HowlerAnimation.LAND, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.roarAnimationState, HowlerAnimation.ROAR, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.punchAnimationState, HowlerAnimation.PUNCH, ageInTicks);
-		AdvancedKeyframeAnimations.animate(this, entity.flyAnimationState, HowlerAnimation.FLY, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.flyStartAnimationState, HowlerAnimation.FLY_START, ageInTicks);
+		AdvancedKeyframeAnimations.animate(this, entity.flyAnimationState, HowlerAnimation.FLY, ageInTicks);
 		AdvancedKeyframeAnimations.animate(this, entity.flyEndAnimationState, HowlerAnimation.FLY_END, ageInTicks);
 		//overlayed one;
 		this.animate(entity.blinkAnimationState, HowlerAnimation.BLINK, ageInTicks);
