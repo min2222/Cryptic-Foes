@@ -13,7 +13,7 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.AnimationState;
 
-//for animate none entities (block, item etc);
+//for animate non-entities (block, item etc);
 public interface IHierarchicalModel<T>
 {
 	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
