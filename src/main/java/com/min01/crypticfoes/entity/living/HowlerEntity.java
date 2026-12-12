@@ -115,7 +115,7 @@ public class HowlerEntity extends AbstractAnimatableMonster
     			if(!this.level.canSeeSky(this.blockPosition()) && this.onGround() && !this.isAnimationPlaying())
     			{
     	   			BlockPos ceilingPos = GroundPos.getCeilingPos(this.level, this.getX(), this.getY(), this.getZ()).below();
-        			if(!this.level.canSeeSky(ceilingPos) && CommonUtil.verticalDistanceTo(this, ceilingPos.getY()) >= 8.0F)
+        			if(!this.level.canSeeSky(ceilingPos) && CommonUtil.verticalDistanceTo(this.getY(), ceilingPos.getY()) >= 8.0F)
         			{
             			this.setSleepPos(ceilingPos);
             			

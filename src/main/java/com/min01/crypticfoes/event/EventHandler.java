@@ -1,15 +1,27 @@
 package com.min01.crypticfoes.event;
 
+import java.util.concurrent.CompletableFuture;
+
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
 import com.min01.crypticfoes.block.CrypticBlocks;
+import com.min01.crypticfoes.data.CrypticBlockStateProvider;
+import com.min01.crypticfoes.data.CrypticBlockTagsProvider;
+import com.min01.crypticfoes.data.CrypticEntityTypeTagsProvider;
+import com.min01.crypticfoes.data.CrypticItemModelProvider;
+import com.min01.crypticfoes.data.CrypticItemTagsProvider;
+import com.min01.crypticfoes.data.CrypticLootTableProvider;
+import com.min01.crypticfoes.data.CrypticRecipeProvider;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.BumpyEntity;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.item.CrypticItems;
 
+import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.CreativeModeTab;
@@ -20,7 +32,9 @@ import net.minecraft.world.item.Instruments;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.common.util.MutableHashedLinkedMap;
+import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
@@ -51,6 +65,30 @@ public class EventHandler
     {
     	event.register(CrypticEntities.HOWLER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HowlerEntity::checkHowlerSpawnRules, Operation.AND);
     	event.register(CrypticEntities.BUMPY.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BumpyEntity::checkBumpySpawnRules, Operation.AND);
+    }
+
+    @SubscribeEvent
+    public static void onGatherData(GatherDataEvent event)
+    {
+		DataGenerator generator = event.getGenerator();
+		PackOutput output = generator.getPackOutput();
+		CompletableFuture<Provider> provider = event.getLookupProvider();
+		ExistingFileHelper helper = event.getExistingFileHelper();
+ 
+		boolean client = event.includeClient();
+		boolean server = event.includeServer();
+ 
+		//client;
+		generator.addProvider(client, new CrypticBlockStateProvider(output, helper));
+		generator.addProvider(client, new CrypticItemModelProvider(output, helper));
+		
+		//server;
+		CrypticBlockTagsProvider blockTags = new CrypticBlockTagsProvider(output, provider, helper);
+		generator.addProvider(server, blockTags);
+		generator.addProvider(server, new CrypticItemTagsProvider(output, provider, blockTags.contentsGetter(), helper));
+		generator.addProvider(server, new CrypticEntityTypeTagsProvider(output, provider, helper));
+		generator.addProvider(server, new CrypticRecipeProvider(output));
+		generator.addProvider(server, new CrypticLootTableProvider(output));
     }
     
     @SubscribeEvent
