@@ -14,7 +14,7 @@ import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.item.CrypticItems;
 
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -65,16 +65,16 @@ public class EventHandler
     {
 		DataGenerator generator = event.getGenerator();
 		PackOutput output = generator.getPackOutput();
-		CompletableFuture<Provider> provider = event.getLookupProvider();
+		CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
 		ExistingFileHelper helper = event.getExistingFileHelper();
  
 		boolean server = event.includeServer();
 		
 		//server;
-		CrypticBlockTagsProvider blockTags = new CrypticBlockTagsProvider(output, provider, helper);
+		CrypticBlockTagsProvider blockTags = new CrypticBlockTagsProvider(output, registries, helper);
 		generator.addProvider(server, blockTags);
-		generator.addProvider(server, new CrypticItemTagsProvider(output, provider, blockTags.contentsGetter(), helper));
-		generator.addProvider(server, new CrypticEntityTypeTagsProvider(output, provider, helper));
+		generator.addProvider(server, new CrypticItemTagsProvider(output, registries, blockTags.contentsGetter(), helper));
+		generator.addProvider(server, new CrypticEntityTypeTagsProvider(output, registries, helper));
 		generator.addProvider(server, new CrypticRecipeProvider(output));
 		generator.addProvider(server, new CrypticLootTableProvider(output));
     }

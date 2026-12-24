@@ -1,10 +1,10 @@
 package com.min01.crypticfoes.data;
 
-import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import com.google.common.collect.ImmutableList;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.item.CrypticItems;
@@ -31,14 +31,14 @@ public class CrypticLootTableProvider extends LootTableProvider
 {
 	public CrypticLootTableProvider(PackOutput pOutput)
 	{
-		super(pOutput, Collections.emptySet(), ImmutableList.of(new LootTableProvider.SubProviderEntry(CrypticBlockLootSubProvider::new, LootContextParamSets.BLOCK), new LootTableProvider.SubProviderEntry(CrypticEntityLootSubProvider::new, LootContextParamSets.ENTITY)));
+		super(pOutput, Set.of(), List.of(new LootTableProvider.SubProviderEntry(CrypticBlockLootSubProvider::new, LootContextParamSets.BLOCK), new LootTableProvider.SubProviderEntry(CrypticEntityLootSubProvider::new, LootContextParamSets.ENTITY)));
 	}
 	
 	public static class CrypticEntityLootSubProvider extends EntityLootSubProvider
 	{
 		protected CrypticEntityLootSubProvider()
 		{
-			super(FeatureFlags.REGISTRY.allFlags());
+			super(FeatureFlags.DEFAULT_FLAGS);
 		}
 
 		@Override
@@ -58,7 +58,7 @@ public class CrypticLootTableProvider extends LootTableProvider
 	{
 		protected CrypticBlockLootSubProvider()
 		{
-			super(Collections.emptySet(), FeatureFlags.REGISTRY.allFlags());
+			super(Set.of(), FeatureFlags.DEFAULT_FLAGS);
 		}
 
 		@Override
