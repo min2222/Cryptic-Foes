@@ -5,8 +5,6 @@ import com.min01.crypticfoes.entity.CrypticEntities;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -16,12 +14,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 
-//https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/entity/effects/EntityCameraShake.java
+//https://github.com/BobMowzie/MowziesMobs-Public/blob/main/src/main/java/com/bobmowzie/mowziesmobs/server/entity/effects/EntityCameraShake.java
 public class CameraShakeEntity extends Entity 
 {
 	private static final EntityDataAccessor<Float> RADIUS = SynchedEntityData.defineId(CameraShakeEntity.class, EntityDataSerializers.FLOAT);
@@ -43,14 +40,14 @@ public class CameraShakeEntity extends Entity
         this.setFadeDuration(fadeDuration);
         this.setPos(position);
     }
-
+    
     @Override
-    protected void defineSynchedData()
+    protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
-        this.entityData.define(RADIUS, 10.0F);
-        this.entityData.define(MAGNITUDE, 1.0F);
-        this.entityData.define(DURATION, 0);
-        this.entityData.define(FADE_DURATION, 5);
+    	builder.define(RADIUS, 10.0F);
+    	builder.define(MAGNITUDE, 1.0F);
+    	builder.define(DURATION, 0);
+    	builder.define(FADE_DURATION, 5);
     }
 
     @Override
@@ -132,12 +129,6 @@ public class CameraShakeEntity extends Entity
         return amount * distFraction * distFraction;
     }
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() 
-    {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
-
     public static void cameraShake(Level world, Vec3 position, float radius, float magnitude, int duration, int fadeDuration)
     {
     	if(!CrypticConfig.cameraShakes.get())
@@ -160,7 +151,7 @@ public class CameraShakeEntity extends Entity
     	}
 		Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
-        float partialTick = minecraft.getPartialTick();
+        float partialTick = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
         float tick = player.tickCount + partialTick;
         if(player != null)
         {

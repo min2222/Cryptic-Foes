@@ -16,14 +16,14 @@ import net.minecraft.world.entity.Entity;
 public class GlowingLayer<T extends Entity, M extends EntityModel<T>> extends RenderLayer<T, M>
 {
 	protected final ResourceLocation texture;
-	protected final float color;
+	protected final int color;
 
 	public GlowingLayer(RenderLayerParent<T, M> renderer, ResourceLocation texture)
 	{
-		this(renderer, texture, 1.0F);
+		this(renderer, texture, -1);
 	}
 	
-	public GlowingLayer(RenderLayerParent<T, M> renderer, ResourceLocation texture, float color)
+	public GlowingLayer(RenderLayerParent<T, M> renderer, ResourceLocation texture, int color)
 	{
 		super(renderer);
 		this.texture = texture;
@@ -37,8 +37,8 @@ public class GlowingLayer<T extends Entity, M extends EntityModel<T>> extends Re
 		this.render(pPoseStack, consumer, this.texture, this.color);
 	}
 	
-	public void render(PoseStack poseStack, VertexConsumer consumer, ResourceLocation texture, float color)
+	public void render(PoseStack poseStack, VertexConsumer consumer, ResourceLocation texture, int color)
 	{
-		this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color, color, color, 1.0F);
+		this.getParentModel().renderToBuffer(poseStack, consumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, color);
 	}
 }

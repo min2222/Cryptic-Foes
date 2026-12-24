@@ -4,13 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
 
-//https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathNavigateGround.java
+//https://github.com/BobMowzie/MowziesMobs-Public/blob/main/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathNavigateGround.java
 public class AdvancedPathNavigation
 {
 	public static final float EPSILON = 1.0E-8F;
@@ -130,13 +130,13 @@ public class AdvancedPathNavigation
                     for(int y = y0; y != y1; y += stepy) 
                     {
                         BlockState block = mob.level.getBlockState(pos.set(x, y, z));
-                        if(!block.isPathfindable(mob.level, pos, pathComputationType))
+                        if(!block.isPathfindable(pathComputationType))
                         {
                         	return false;
                         }
                     }
-                    BlockPathTypes below = nodeEvaluator.getBlockPathType(mob.level, x, y0 - 1, z);
-                    BlockPathTypes in = nodeEvaluator.getBlockPathType(mob.level, x, y0, z, mob);
+                    PathType below = nodeEvaluator.getPathType(mob, BlockPos.containing(x, y0 - 1, z));
+                    PathType in = nodeEvaluator.getPathType(mob, BlockPos.containing(x, y0, z));
                     float priority = mob.getPathfindingMalus(in);
                     if(priority < 0.0F || priority >= 8.0F)
                     {
@@ -144,7 +144,7 @@ public class AdvancedPathNavigation
                     }
                     if(!mob.getType().fireImmune())
                     {
-                        if(in == BlockPathTypes.DAMAGE_FIRE || in == BlockPathTypes.DANGER_FIRE || in == BlockPathTypes.DAMAGE_OTHER || below == BlockPathTypes.LAVA) 
+                        if(in == PathType.DAMAGE_FIRE || in == PathType.DANGER_FIRE || in == PathType.DAMAGE_OTHER || below == PathType.LAVA) 
                         {
                         	return false;
                         }

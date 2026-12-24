@@ -106,7 +106,7 @@ public class CombatUtil
 			}
 			else
 			{
-				return item.getUseDuration(stack) - living.getUseItemRemainingTicks() >= 5;
+				return item.getUseDuration(stack, living) - living.getUseItemRemainingTicks() >= 5;
 			}
 		}
 		else
@@ -121,7 +121,7 @@ public class CombatUtil
     	{
         	if(entity instanceof Player player)
         	{
-        		player.disableShield(true);
+        		player.disableShield();
         	}
         	else
         	{

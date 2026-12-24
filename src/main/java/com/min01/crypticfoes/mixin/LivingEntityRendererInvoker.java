@@ -13,5 +13,5 @@ import net.minecraft.world.entity.LivingEntity;
 public interface LivingEntityRendererInvoker<T extends LivingEntity, M extends EntityModel<T>>
 {
     @Invoker("setupRotations")
-    void crypticfoes$invoke_setupRotations(T pEntityLiving, PoseStack pPoseStack, float pAgeInTicks, float pRotationYaw, float pPartialTicks);
+    void crypticfoes$invoke_setupRotations(T entity, PoseStack poseStack, float bob, float yBodyRot, float partialTick, float scale);
 }

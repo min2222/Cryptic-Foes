@@ -17,7 +17,7 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.level.pathfinder.PathFinder;
 import net.minecraft.world.phys.Vec3;
 
-//https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathFinder.java
+//https://github.com/BobMowzie/MowziesMobs-Public/blob/main/src/main/java/com/bobmowzie/mowziesmobs/server/ai/MMPathFinder.java
 public class AdvancedPathFinder extends PathFinder
 {
     public AdvancedPathFinder(NodeEvaluator processor, int maxVisitedNodes) 

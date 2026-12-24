@@ -53,7 +53,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidType;
 
 public class HowlerEntity extends AbstractAnimatableMonster implements IModelPartPos
 {
@@ -109,10 +109,10 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     }
     
     @Override
-    protected void defineSynchedData()
+    protected void defineSynchedData(SynchedEntityData.Builder builder)
     {
-    	super.defineSynchedData();
-    	this.entityData.define(SLEEP_POS, BlockPos.ZERO);
+    	super.defineSynchedData(builder);
+    	builder.define(SLEEP_POS, BlockPos.ZERO);
     }
     
     @Override
@@ -331,26 +331,16 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	
     }
     
-    //copy of super method, increased from 2.0F -> 5.0F;
-    @Override
-    public double getMeleeAttackRangeSqr(LivingEntity pEntity)
-    {
-    	return this.getBbWidth() * 5.0F * this.getBbWidth() * 5.0F + pEntity.getBbWidth();
-    }
-    
     //copied from Creeper;
     @Override
-    protected void dropCustomDeathLoot(DamageSource pSource, int pLooting, boolean pRecentlyHit) 
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource damageSource, boolean recentlyHit)
     {
-    	super.dropCustomDeathLoot(pSource, pLooting, pRecentlyHit);
-        Entity entity = pSource.getEntity();
-        if(entity != this && entity instanceof Creeper creeper) 
+    	super.dropCustomDeathLoot(level, damageSource, recentlyHit);
+        Entity entity = damageSource.getEntity();
+        if(entity != this && entity instanceof Creeper creeper && creeper.canDropMobsSkull()) 
         {
-        	if(creeper.canDropMobsSkull()) 
-        	{
-        		creeper.increaseDroppedSkulls();
-        		this.spawnAtLocation(CrypticItems.HOWLER_HEAD.get());
-        	}
+    		creeper.increaseDroppedSkulls();
+    		this.spawnAtLocation(CrypticItems.HOWLER_HEAD.get());
         }
     }
     
@@ -406,7 +396,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     public void readAdditionalSaveData(CompoundTag pCompound)
     {
     	super.readAdditionalSaveData(pCompound);
-    	this.setSleepPos(NbtUtils.readBlockPos(pCompound.getCompound("SleepPos")));
+    	NbtUtils.readBlockPos(pCompound, "SleepPos").ifPresent(t -> this.setSleepPos(t));
     }
     
     @Override

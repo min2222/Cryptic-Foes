@@ -11,6 +11,7 @@ import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
+import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,6 +49,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ScreamerBlock extends BaseEntityBlock
 {
+    public static final MapCodec<ScreamerBlock> CODEC = simpleCodec(ScreamerBlock::new);
+    
 	public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 	public static final BooleanProperty CHARGED = BooleanProperty.create("charged");
 	public static final BooleanProperty ACTIVATED = BooleanProperty.create("activated");
@@ -65,6 +68,12 @@ public class ScreamerBlock extends BaseEntityBlock
 	public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext)
 	{
 		return SHAPE;
+	}
+	
+	@Override
+	protected MapCodec<? extends BaseEntityBlock> codec()
+	{
+		return CODEC;
 	}
 
 	@Override
@@ -109,12 +118,12 @@ public class ScreamerBlock extends BaseEntityBlock
 	    		t.hurtMarked = true;
 				if(isCharged)
 				{
-					MobEffectInstance instance = new MobEffectInstance(CrypticMobEffects.STUNNED.get(), 100);
+					MobEffectInstance instance = new MobEffectInstance(CrypticMobEffects.STUNNED, 100);
 					t.addEffect(instance);
 			    	for(ServerPlayer player : pLevel.players()) 
 			    	{
 						//manual send for sync with client;
-				    	player.connection.send(new ClientboundUpdateMobEffectPacket(t.getId(), instance));
+				    	player.connection.send(new ClientboundUpdateMobEffectPacket(t.getId(), instance, false));
 			    	}
 				}
 	    	});

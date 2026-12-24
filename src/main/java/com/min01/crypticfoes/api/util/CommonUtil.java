@@ -2,19 +2,18 @@ package com.min01.crypticfoes.api.util;
 
 import java.util.UUID;
 import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 import org.joml.Math;
 
 import com.min01.crypticfoes.mixin.LevelInvoker;
 
-import net.minecraft.advancements.Advancement;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,11 +27,9 @@ import net.minecraft.world.level.entity.LevelEntityGetter;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.LogicalSidedProvider;
-import net.minecraftforge.fml.LogicalSide;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.fml.LogicalSide;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.util.LogicalSidedProvider;
 
 public class CommonUtil
 {
@@ -42,26 +39,6 @@ public class CommonUtil
 		{
 			consumer.accept(level);
 		});
-	}
-	
-	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, LogicalSide side, Consumer<NetworkEvent.Context> consumer)
-	{
-		NetworkEvent.Context ctx = supplier.get();
-		ctx.enqueueWork(() ->
-		{
-			NetworkDirection direction = ctx.getDirection();
-			LogicalSide receptionSide = direction.getReceptionSide();
-			if(side.isClient() && !receptionSide.isClient())
-			{
-				return;
-			}
-			if(side.isServer() && !receptionSide.isServer())
-			{
-				return;
-			}
-			consumer.accept(ctx);
-		});
-		ctx.setPacketHandled(true);
 	}
 
 	public static LevelEntityGetter<Entity> getEntityGetter(Level level)
@@ -168,14 +145,14 @@ public class CommonUtil
 	
 	public static boolean isDone(ServerPlayer player, String name)
 	{
-		Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.parse(name));
+		AdvancementHolder advancement = player.server.getAdvancements().get(ResourceLocation.parse(name));
 		AdvancementProgress progress = player.getAdvancements().getOrStartProgress(advancement);
 		return progress.isDone();
 	}
 	
 	public static void awardAdvancement(ServerPlayer player, String name)
 	{
-		Advancement advancement = player.server.getAdvancements().getAdvancement(ResourceLocation.parse(name));
+		AdvancementHolder advancement = player.server.getAdvancements().get(ResourceLocation.parse(name));
 		AdvancementProgress progress = player.getAdvancements().getOrStartProgress(advancement);
 		if(!progress.isDone())
 		{
@@ -311,14 +288,14 @@ public class CommonUtil
 	}
 	
 	//for entity data serializers;
-	public static void writeVec3(FriendlyByteBuf buf, Vec3 vec3)
+	public static void writeVec3(ByteBuf buf, Vec3 vec3)
 	{
 		buf.writeDouble(vec3.x);
 		buf.writeDouble(vec3.y);
 		buf.writeDouble(vec3.z);
 	}
 	
-	public static Vec3 readVec3(FriendlyByteBuf buf)
+	public static Vec3 readVec3(ByteBuf buf)
 	{
 		return new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble());
 	}

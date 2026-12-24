@@ -5,7 +5,8 @@ import java.util.List;
 import com.min01.crypticfoes.api.entity.ownable.AbstractThrowableProjectile;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.item.CrypticItems;
-import com.min01.crypticfoes.item.MonstrousHornItem;
+import com.min01.crypticfoes.item.component.CrypticDataComponentTypes;
+import com.min01.crypticfoes.item.component.HornCharge;
 import com.min01.crypticfoes.tags.CrypticBlockTags;
 import com.min01.crypticfoes.tags.CrypticEntityTypeTags;
 
@@ -40,11 +41,11 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 	}
 
 	@Override
-	protected void defineSynchedData() 
+	protected void defineSynchedData(SynchedEntityData.Builder builder) 
 	{
-		super.defineSynchedData();
-		this.entityData.define(STUN_DURATION, 160);
-		this.entityData.define(RANGE, 0.03F);
+		super.defineSynchedData(builder);
+		builder.define(STUN_DURATION, 160);
+		builder.define(RANGE, 0.03F);
 	}
 	
 	@Override
@@ -64,7 +65,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getScreamScale()), this::canHit);
 		list.forEach(t -> 
 		{
-			if(t.addEffect(new MobEffectInstance(CrypticMobEffects.STUNNED.get(), this.getStunDuration())))
+			if(t.addEffect(new MobEffectInstance(CrypticMobEffects.STUNNED, this.getStunDuration())))
 			{
 				this.addStunCount();
 			}
@@ -84,7 +85,9 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 			ItemStack stack = player.getItemInHand(player.getUsedItemHand());
 			if(stack.is(CrypticItems.MONSTROUS_HORN.get()))
 			{
-				MonstrousHornItem.setStunCount(stack, MonstrousHornItem.getStunCount(stack) + 1);
+				HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
+				int stunCount = hornCharge.stunCount();
+				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setStunCount(stunCount + 1));
 			}
 		}
 	}
@@ -93,7 +96,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 	public boolean canHit(Entity entity)
 	{
 		//don't refresh duration;
-		if(entity instanceof LivingEntity living && living.hasEffect(CrypticMobEffects.STUNNED.get()))
+		if(entity instanceof LivingEntity living && living.hasEffect(CrypticMobEffects.STUNNED))
 		{
 			return false;
 		}

@@ -1,17 +1,17 @@
 package com.min01.crypticfoes.config;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class CrypticConfig 
 {
-	public static final ForgeConfigSpec CONFIG_SPEC = build();
+	public static final ModConfigSpec CONFIG_SPEC = build();
 	
-	public static ForgeConfigSpec.BooleanValue cameraShakes;
-	public static ForgeConfigSpec.BooleanValue enableFarmersDelightCompat;
+	public static ModConfigSpec.BooleanValue cameraShakes;
+	public static ModConfigSpec.BooleanValue enableFarmersDelightCompat;
 	
-    public static ForgeConfigSpec build() 
+    public static ModConfigSpec build() 
     {
-    	ForgeConfigSpec.Builder config = new ForgeConfigSpec.Builder();
+    	ModConfigSpec.Builder config = new ModConfigSpec.Builder();
     	
     	config.push("Client");
     	cameraShakes = config.comment("whether camera shaking effects should be enabled in various situations.").define("cameraShakes", true);

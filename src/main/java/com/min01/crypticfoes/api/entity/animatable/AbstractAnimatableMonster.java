@@ -24,12 +24,12 @@ public abstract class AbstractAnimatableMonster extends Monster implements IAnim
 	}
 	
 	@Override
-	protected void defineSynchedData() 
+	protected void defineSynchedData(SynchedEntityData.Builder builder)
 	{
-		super.defineSynchedData();
-		this.entityData.define(ANIMATION_STATE, 0);
-		this.entityData.define(ANIMATION_TICK, 0);
-		this.entityData.define(HAS_VALID_TARGET, false);
+		super.defineSynchedData(builder);
+		builder.define(ANIMATION_STATE, 0);
+		builder.define(ANIMATION_TICK, 0);
+		builder.define(HAS_VALID_TARGET, false);
 	}
     
     @Override

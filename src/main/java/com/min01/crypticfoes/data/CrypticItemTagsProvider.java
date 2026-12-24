@@ -11,9 +11,9 @@ import com.min01.crypticfoes.tags.CrypticItemTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class CrypticItemTagsProvider extends ItemTagsProvider
 {
@@ -29,6 +29,6 @@ public class CrypticItemTagsProvider extends ItemTagsProvider
 		this.tag(CrypticItemTags.BURP_FOODS).add(CrypticItems.CAVE_SALAD.get());
 		
 		//forge;
-		this.tag(Tags.Items.HEADS).add(CrypticItems.HOWLER_HEAD.get());
+		this.tag(ItemTags.SKULLS).add(CrypticItems.HOWLER_HEAD.get());
 	}
 }

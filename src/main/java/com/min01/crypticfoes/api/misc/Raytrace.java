@@ -13,7 +13,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-//https://github.com/BobMowzie/MowziesMobs-Public/blob/1.20/src/main/java/com/bobmowzie/mowziesmobs/server/entity/effects/EntitySolarBeam.java
+//https://github.com/BobMowzie/MowziesMobs-Public/blob/main/src/main/java/com/bobmowzie/mowziesmobs/server/entity/effects/EntitySolarBeam.java
 public class Raytrace
 {
     public static RayHitResult raytrace(Level world, Vec3 start, float xRot, float yRot, double length, double radius, Predicate<? super Entity> predicate, Entity entity) 

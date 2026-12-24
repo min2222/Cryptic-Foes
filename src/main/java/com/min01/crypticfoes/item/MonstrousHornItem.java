@@ -1,9 +1,10 @@
 package com.min01.crypticfoes.item;
 
+import com.min01.crypticfoes.item.component.CrypticDataComponentTypes;
+import com.min01.crypticfoes.item.component.HornCharge;
 import com.min01.crypticfoes.sound.CrypticSounds;
 import com.min01.crypticfoes.util.Screamer;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -22,44 +23,44 @@ public class MonstrousHornItem extends Item
 	}
 	
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand)
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand pUsedHand)
 	{
-		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-		if(!isScreaming(stack))
+		ItemStack stack = player.getItemInHand(pUsedHand);
+		HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
+		if(!hornCharge.isScreaming())
 		{
-			pPlayer.startUsingItem(pUsedHand);
+			player.startUsingItem(pUsedHand);
 			return InteractionResultHolder.consume(stack);
 		}
 		return InteractionResultHolder.pass(stack);
 	}
 	
 	@Override
-	public void onUseTick(Level pLevel, LivingEntity pLivingEntity, ItemStack pStack, int pRemainingUseDuration)
+	public void onUseTick(Level level, LivingEntity livingEntity, ItemStack stack, int pRemainingUseDuration)
 	{
 		if(pRemainingUseDuration % 10 == 0)
 		{
-			int charge = getHornCharge(pStack);
+			HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
+			int charge = hornCharge.hornCharge();
 			if(charge < 6)
 			{
-				setHornCharge(pStack, charge + 1);
-				pLivingEntity.playSound(CrypticSounds.MONSTROUS_HORN_INHALE.get(), 1.0F, charge / 2.0F);
+				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setHornCharge(charge + 1));
+				livingEntity.playSound(CrypticSounds.MONSTROUS_HORN_INHALE.get(), 1.0F, charge / 2.0F);
 			}
 		}
 	}
 	
 	@Override
-	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) 
+	public void inventoryTick(ItemStack stack, Level level, Entity pEntity, int pSlotId, boolean pIsSelected) 
 	{
-		int charge = getHornCharge(pStack);
-		if(isScreaming(pStack))
+		HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
+		int charge = hornCharge.hornCharge();
+		if(hornCharge.isScreaming())
 		{
-			int screamTick = getScreamTick(pStack);
-			if(!pIsSelected || screamTick >= charge * 6)
+			int screamingTick = hornCharge.screamingTick();
+			if(!pIsSelected || screamingTick >= charge * 6)
 			{
-				setScreamTick(pStack, 0);
-				setHornCharge(pStack, 0);
-				setStunCount(pStack, 0);
-				setScreaming(pStack, false);
+				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> new HornCharge(false, 0, 0, 0));
 				if(pEntity instanceof Player player)
 				{
 					player.getCooldowns().addCooldown(this, 140);
@@ -67,11 +68,11 @@ public class MonstrousHornItem extends Item
 			}
 			else
 			{
-				setScreamTick(pStack, screamTick + 1);
-				if(screamTick % 2 == 0)
+				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setScreamingTick(screamingTick + 1));
+				if(screamingTick % 2 == 0)
 				{
 					Screamer.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
-					if(pLevel.random.nextFloat() <= 0.5F)
+					if(level.random.nextFloat() <= 0.5F)
 					{
 						pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
 					}
@@ -81,12 +82,12 @@ public class MonstrousHornItem extends Item
 	}
 
 	@Override
-	public void releaseUsing(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity, int pTimeCharged) 
+	public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) 
 	{
-		int charge = getHornCharge(pStack);
-		if(charge > 0)
+		HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
+		if(hornCharge.hornCharge() > 0)
 		{
-			setScreaming(pStack, true);
+			stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setScreaming(true));
 		}
 	}
 	
@@ -97,62 +98,14 @@ public class MonstrousHornItem extends Item
 	}
 	
 	@Override
-	public UseAnim getUseAnimation(ItemStack pStack)
+	public UseAnim getUseAnimation(ItemStack stack)
 	{
 		return UseAnim.TOOT_HORN;
 	}
 	
 	@Override
-	public int getUseDuration(ItemStack pStack)
+	public int getUseDuration(ItemStack stack, LivingEntity entity)
 	{
 		return 72000;
 	}
-	
-    public static boolean isScreaming(ItemStack stack)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        return tag.getBoolean("isScreaming");
-    }
-
-    public static void setScreaming(ItemStack stack, boolean value)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putBoolean("isScreaming", value);
-    }
-    
-    public static int getStunCount(ItemStack stack)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        return tag.getInt("StunCount");
-    }
-
-    public static void setStunCount(ItemStack stack, int tick)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("StunCount", tick);
-    }
-    
-    public static int getScreamTick(ItemStack stack)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        return tag.getInt("ScreamTick");
-    }
-
-    public static void setScreamTick(ItemStack stack, int tick)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("ScreamTick", tick);
-    }
-	
-    public static int getHornCharge(ItemStack stack)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        return tag.getInt("HornCharge");
-    }
-
-    public static void setHornCharge(ItemStack stack, int charge)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("HornCharge", charge);
-    }
 }

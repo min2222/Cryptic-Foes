@@ -5,10 +5,10 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 import com.google.common.collect.ImmutableMap;
+import com.min01.crypticfoes.block.CrypticSkullBlock.CrypticSkullTypes;
 import com.min01.crypticfoes.block.entity.CrypticSkullBlockEntity;
 import com.min01.crypticfoes.block.model.CrypticSkullModelBase;
 import com.min01.crypticfoes.block.model.HowlerHeadModel;
-import com.min01.crypticfoes.misc.CrypticSkullTypes;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -84,7 +84,7 @@ public class CrypticSkullRenderer extends SkullBlockRenderer
 		VertexConsumer consumer = pBufferSource.getBuffer(pRenderType);
 		pModel.setupAnim(blockEntity, partialTicks + blockEntity.tickCount);
 		pModel.setupAnim(pMouthAnimation, pYRot, 0.0F);
-		pModel.renderToBuffer(pPoseStack, consumer, pPackedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+		pModel.renderToBuffer(pPoseStack, consumer, pPackedLight, OverlayTexture.NO_OVERLAY);
 		pPoseStack.popPose();
 	}
 }

@@ -4,7 +4,6 @@ import javax.annotation.Nullable;
 
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
 import com.min01.crypticfoes.block.entity.CrypticSkullBlockEntity;
-import com.min01.crypticfoes.misc.CrypticSkullTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -60,5 +59,24 @@ public class CrypticSkullBlock extends SkullBlock
 			return HOLWER_SHAPE2;
 		}
 		return super.getShape(pState, pLevel, pPos, pContext);
+	}
+	
+	public static enum CrypticSkullTypes implements SkullBlock.Type
+	{
+		HOWLER("howler");
+
+		private final String name;
+
+		private CrypticSkullTypes(String name)
+		{
+			this.name = name;
+			TYPES.put(name, this);
+		}
+
+		@Override
+		public String getSerializedName()
+		{
+			return this.name;
+		}
 	}
 }

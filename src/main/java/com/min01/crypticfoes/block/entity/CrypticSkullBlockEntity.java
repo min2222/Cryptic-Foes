@@ -29,7 +29,7 @@ public class CrypticSkullBlockEntity extends SkullBlockEntity
 	@Override
 	public ResourceLocation getNoteBlockSound()
 	{
-		return CrypticSounds.HOWLER_SLEEP.getId();
+		return CrypticSounds.HOWLER_SLEEP.get().getLocation();
 	}
 
 	@Override

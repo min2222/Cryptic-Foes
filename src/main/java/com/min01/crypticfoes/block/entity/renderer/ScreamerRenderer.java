@@ -41,12 +41,12 @@ public class ScreamerRenderer implements BlockEntityRenderer<ScreamerBlockEntity
 		this.model.setupAnim(pBlockEntity, pPartialTick + pBlockEntity.tickCount);
 		if(blockState.getValue(ScreamerBlock.CHARGED))
 		{
-			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_CHARGED)), pPackedLight, pPackedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
-			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.eyes(TEXTURE_LAYER)), pPackedLight, pPackedOverlay, 0.5F, 0.5F, 0.5F, 1.0F);
+			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_CHARGED)), pPackedLight, pPackedOverlay);
+			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.eyes(TEXTURE_LAYER)), pPackedLight, pPackedOverlay, 0x808080);
 		}
 		else
 		{
-			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), pPackedLight, pPackedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
+			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), pPackedLight, pPackedOverlay);
 		}
 		pPoseStack.popPose();
 	}

@@ -2,9 +2,9 @@ package com.min01.crypticfoes.block;
 
 import javax.annotation.Nullable;
 
+import com.min01.crypticfoes.block.CrypticSkullBlock.CrypticSkullTypes;
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
 import com.min01.crypticfoes.block.entity.CrypticSkullBlockEntity;
-import com.min01.crypticfoes.misc.CrypticSkullTypes;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

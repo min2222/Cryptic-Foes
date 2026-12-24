@@ -4,8 +4,8 @@ import com.min01.crypticfoes.api.animation.AdvancedKeyframeAnimations.AnimationS
 
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.world.entity.AnimationState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 //modified version of AnimationState
 public class AdvancedAnimationState extends AnimationState

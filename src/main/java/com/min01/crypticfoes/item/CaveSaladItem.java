@@ -5,41 +5,29 @@ import com.min01.crypticfoes.config.CrypticConfig;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BowlFoodItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
-public class CaveSaladItem extends BowlFoodItem
+public class CaveSaladItem extends Item
 {
-	public CaveSaladItem(Item.Properties pProperties)
+	public CaveSaladItem(Item.Properties properties)
 	{
-		super(pProperties);
+		super(properties);
 	}
 	
 	@Override
-	public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity)
+	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity)
 	{
-		if(pLivingEntity instanceof Player player)
+		if(livingEntity instanceof Player player && !player.getAbilities().instabuild)
 		{
-			if(!player.getAbilities().instabuild)
-			{
-				player.getCooldowns().addCooldown(pStack.getItem(), 20);
-				//for farmers delight compat, otherwise it make entire stack to bowl;
-				if(pStack.getCount() > 1)
-				{
-					pStack.shrink(1);
-					player.getInventory().add(new ItemStack(Items.BOWL));
-					return pStack;
-				}
-			}
+			player.getCooldowns().addCooldown(stack.getItem(), 20);
 		}
-		return super.finishUsingItem(pStack, pLevel, pLivingEntity);
+		return super.finishUsingItem(stack, level, livingEntity);
 	}
 	
 	@Override
-	public int getUseDuration(ItemStack pStack)
+	public int getUseDuration(ItemStack stack, LivingEntity entity)
 	{
 		return 60;
 	}

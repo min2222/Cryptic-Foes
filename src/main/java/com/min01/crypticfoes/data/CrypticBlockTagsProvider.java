@@ -12,9 +12,9 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.common.Tags;
-import net.minecraftforge.common.data.BlockTagsProvider;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 public class CrypticBlockTagsProvider extends BlockTagsProvider
 {
@@ -27,7 +27,7 @@ public class CrypticBlockTagsProvider extends BlockTagsProvider
 	protected void addTags(Provider pProvider)
 	{
 		//cryptic foes;
-		this.tag(CrypticBlockTags.BREAKABLE_BY_SCREAM).addTag(Tags.Blocks.GLASS_COLORLESS).addTag(Tags.Blocks.STAINED_GLASS).addTag(Tags.Blocks.GLASS_PANES).add(Blocks.POINTED_DRIPSTONE);
+		this.tag(CrypticBlockTags.BREAKABLE_BY_SCREAM).addTag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).addTag(Tags.Blocks.GLASS_BLOCKS_CHEAP).addTag(Tags.Blocks.GLASS_PANES).add(Blocks.POINTED_DRIPSTONE);
 		
 		//vanilla;
 		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(CrypticBlocks.SCREAMER.get());

@@ -1,25 +1,40 @@
 package com.min01.crypticfoes.event;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import com.min01.crypticfoes.CrypticFoes;
-import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
+import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.data.CrypticBlockTagsProvider;
 import com.min01.crypticfoes.data.CrypticEntityTypeTagsProvider;
 import com.min01.crypticfoes.data.CrypticItemTagsProvider;
 import com.min01.crypticfoes.data.CrypticLootTableProvider;
 import com.min01.crypticfoes.data.CrypticRecipeProvider;
+import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.item.CrypticItems;
+import com.min01.crypticfoes.network.UpdateModelPartPos;
+import com.min01.crypticfoes.tags.CrypticItemTags;
+import com.min01.crypticfoes.util.Screamer;
 
-import net.minecraft.core.HolderLookup.Provider;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTab.TabVisibility;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -27,27 +42,30 @@ import net.minecraft.world.item.InstrumentItem;
 import net.minecraft.world.item.Instruments;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.common.util.MutableHashedLinkedMap;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
-import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.PlayLevelSoundEvent;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-@Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = CrypticFoes.MOD_ID)
 public class EventHandler 
 {
-	@SubscribeEvent
-	public static void onFMLCommonSetup(FMLCommonSetupEvent event)
-	{
-		CrypticCriteriaTriggers.init();
-	}
-	
     @SubscribeEvent
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) 
     {
@@ -55,9 +73,16 @@ public class EventHandler
     }
     
     @SubscribeEvent
-    public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event)
+    public static void onRegisterSpawnPlacements(RegisterSpawnPlacementsEvent event)
     {
-    	event.register(CrypticEntities.HOWLER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HowlerEntity::checkHowlerSpawnRules, Operation.AND);
+    	event.register(CrypticEntities.HOWLER.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HowlerEntity::checkHowlerSpawnRules, Operation.AND);
+    }
+    
+    @SubscribeEvent
+    public static void onRegisterPayloadHandlers(RegisterPayloadHandlersEvent event)
+    {
+    	PayloadRegistrar registrar = event.registrar("1");
+    	registrar.playToServer(UpdateModelPartPos.TYPE, UpdateModelPartPos.STREAM_CODEC, UpdateModelPartPos::handle);
     }
 
     @SubscribeEvent
@@ -65,53 +90,145 @@ public class EventHandler
     {
 		DataGenerator generator = event.getGenerator();
 		PackOutput output = generator.getPackOutput();
-		CompletableFuture<Provider> provider = event.getLookupProvider();
+		CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
 		ExistingFileHelper helper = event.getExistingFileHelper();
  
 		boolean server = event.includeServer();
 		
 		//server;
-		CrypticBlockTagsProvider blockTags = new CrypticBlockTagsProvider(output, provider, helper);
+		CrypticBlockTagsProvider blockTags = new CrypticBlockTagsProvider(output, registries, helper);
 		generator.addProvider(server, blockTags);
-		generator.addProvider(server, new CrypticItemTagsProvider(output, provider, blockTags.contentsGetter(), helper));
-		generator.addProvider(server, new CrypticEntityTypeTagsProvider(output, provider, helper));
-		generator.addProvider(server, new CrypticRecipeProvider(output));
-		generator.addProvider(server, new CrypticLootTableProvider(output));
+		generator.addProvider(server, new CrypticItemTagsProvider(output, registries, blockTags.contentsGetter(), helper));
+		generator.addProvider(server, new CrypticEntityTypeTagsProvider(output, registries, helper));
+		generator.addProvider(server, new CrypticRecipeProvider(output, registries));
+		generator.addProvider(server, new CrypticLootTableProvider(output, registries));
     }
     
     @SubscribeEvent
     public static void onBuildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) 
     {
-    	MutableHashedLinkedMap<ItemStack, CreativeModeTab.TabVisibility> entries = event.getEntries();
     	ResourceKey<CreativeModeTab> tabKey = event.getTabKey();
     	if(tabKey == CreativeModeTabs.INGREDIENTS)
     	{
-    		entries.putAfter(Items.STRING.getDefaultInstance(), CrypticItems.HOWLER_MEMBRANE.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
-    		entries.putAfter(Items.HONEYCOMB.getDefaultInstance(), CrypticItems.SILENCING_BLEND.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(Items.STRING.getDefaultInstance(), CrypticItems.HOWLER_MEMBRANE.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(Items.HONEYCOMB.getDefaultInstance(), CrypticItems.SILENCING_BLEND.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     	if(tabKey == CreativeModeTabs.FOOD_AND_DRINKS)
     	{
-    		entries.putAfter(Items.RABBIT_STEW.getDefaultInstance(), CrypticItems.CAVE_SALAD.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(Items.RABBIT_STEW.getDefaultInstance(), CrypticItems.CAVE_SALAD.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     	if(tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES)
     	{
-    		entries.putAfter(InstrumentItem.create(Items.GOAT_HORN, BuiltInRegistries.INSTRUMENT.getHolderOrThrow(Instruments.DREAM_GOAT_HORN)), CrypticItems.MONSTROUS_HORN.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(InstrumentItem.create(Items.GOAT_HORN, BuiltInRegistries.INSTRUMENT.getHolderOrThrow(Instruments.DREAM_GOAT_HORN)), CrypticItems.MONSTROUS_HORN.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     	if(tabKey == CreativeModeTabs.COMBAT)
     	{
-    		entries.putAfter(Items.DIAMOND_HORSE_ARMOR.getDefaultInstance(), CrypticItems.MONSTROUS_HORN.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(Items.DIAMOND_HORSE_ARMOR.getDefaultInstance(), CrypticItems.MONSTROUS_HORN.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     	if(tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS)
     	{
-    		entries.putBefore(Items.PIGLIN_HEAD.getDefaultInstance(), CrypticItems.HOWLER_HEAD.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertBefore(Items.PIGLIN_HEAD.getDefaultInstance(), CrypticItems.HOWLER_HEAD.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     	if(tabKey == CreativeModeTabs.SPAWN_EGGS)
     	{
-    		entries.putAfter(Items.HORSE_SPAWN_EGG.getDefaultInstance(), CrypticItems.HOWLER_SPAWN_EGG.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(Items.HORSE_SPAWN_EGG.getDefaultInstance(), CrypticItems.HOWLER_SPAWN_EGG.get().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     	if(tabKey == CreativeModeTabs.REDSTONE_BLOCKS)
     	{
-    		entries.putAfter(Items.ARMOR_STAND.getDefaultInstance(), CrypticBlocks.SCREAMER.get().asItem().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
+    		event.insertAfter(Items.ARMOR_STAND.getDefaultInstance(), CrypticBlocks.SCREAMER.get().asItem().getDefaultInstance(), TabVisibility.PARENT_AND_SEARCH_TABS);
     	}
     }
+    
+	//TODO silencing blend
+	@SubscribeEvent
+	public static void onPlayLevelSoundAtPosition(PlayLevelSoundEvent.AtPosition event)
+	{
+		Level level = event.getLevel();
+		Holder<SoundEvent> holder = event.getSound();
+		Vec3 pos = event.getPosition();
+		
+		if(holder != null);
+		{
+			SoundEvent sound = holder.value();
+			if(sound == SoundEvents.BELL_BLOCK)
+			{
+				//this might be not good for performance;
+				float size = 40.0F;
+				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(pos, size, size, size), t -> t.isAnimationPlaying(3) && CommonUtil.distanceTo(t, pos) <= 40.0F);
+				for(HowlerEntity howler : list)
+				{
+					howler.awake();
+				}
+			}
+		}
+	}
+	
+	@SubscribeEvent
+	public static void onPlayLevelSoundAtEntity(PlayLevelSoundEvent.AtEntity event)
+	{
+		Level level = event.getLevel();
+		Holder<SoundEvent> holder = event.getSound();
+		Entity entity = event.getEntity();
+		
+		if(holder != null);
+		{
+			SoundEvent sound = holder.value();
+			String name = sound.getLocation().toString();
+			if(name.contains("goat_horn"))
+			{
+				//this might be not good for performance;
+				float size = 40.0F;
+				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(entity.position(), size, size, size), t -> t.isAnimationPlaying(3) && t.distanceTo(entity) <= 40.0F);
+				for(HowlerEntity howler : list)
+				{
+					howler.awake();
+				}
+			}
+		}
+	}
+
+	//TODO silencing blend scrapping with axe;
+	@SubscribeEvent
+	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
+	{
+		Player player = event.getEntity();
+		Level level = event.getLevel();
+		BlockPos pos = event.getPos();
+		ItemStack stack = event.getItemStack();
+	}
+	
+	@SubscribeEvent(priority = EventPriority.LOWEST)
+	public static void onLivingDeath(LivingDeathEvent event)
+	{
+		LivingEntity living = event.getEntity();
+		DamageSource source = event.getSource();
+		Entity entity = source.getEntity();
+		if(entity instanceof ServerPlayer player && living instanceof AbstractAnimatableMonster)
+		{
+			//force award since vanilla advancements are hardcoded;
+			CommonUtil.awardAdvancement(player, "minecraft:adventure/kill_a_mob");
+		}
+	}
+	
+	@SubscribeEvent
+	public static void onLivingEntityFinishUseItem(LivingEntityUseItemEvent.Finish event)
+	{
+		LivingEntity entity = event.getEntity();
+		ItemStack stack = event.getItem();
+		if(stack.getFoodProperties(entity) != null && stack.is(CrypticItemTags.BURP_FOODS))
+		{
+			Screamer.scream(entity);
+		}
+	}
+	
+	@SubscribeEvent
+	public static void onLivingDamagePre(LivingDamageEvent.Pre event)
+	{
+		LivingEntity entity = event.getEntity();
+		//remove effect when hurt;
+		if(entity.hasEffect(CrypticMobEffects.STUNNED))
+		{
+			entity.removeEffect(CrypticMobEffects.STUNNED);
+		}
+	}
 }

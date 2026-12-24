@@ -30,13 +30,13 @@ public abstract class AbstractThrowableProjectile extends ThrowableProjectile
 	}
 	
 	@Override
-	protected void defineSynchedData() 
+	protected void defineSynchedData(SynchedEntityData.Builder builder)
 	{
-		this.entityData.define(ANIMATION_STATE, 0);
-		this.entityData.define(ANIMATION_TICK, 0);
-		this.entityData.define(DAMAGE, 1.0F);
-		this.entityData.define(SCALE, 1.0F);
-		this.entityData.define(OWNER_UUID, Optional.empty());
+		builder.define(ANIMATION_STATE, 0);
+		builder.define(ANIMATION_TICK, 0);
+		builder.define(DAMAGE, 1.0F);
+		builder.define(SCALE, 1.0F);
+		builder.define(OWNER_UUID, Optional.empty());
 	}
 	
 	@Override

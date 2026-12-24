@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
 
+import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 
@@ -16,13 +17,13 @@ public class MixinMobEffectInstance
 {
 	@Shadow
 	@Final
-	private MobEffect effect;
+	private Holder<MobEffect> effect;
 	
 	@ModifyReturnValue(method = "isVisible", at = @At("RETURN"))
 	private boolean isVisible(boolean original)
 	{
 		//for custom particle;
-		if(this.effect == CrypticMobEffects.STUNNED.get())
+		if(this.effect == CrypticMobEffects.STUNNED)
 		{
 			return false;
 		}

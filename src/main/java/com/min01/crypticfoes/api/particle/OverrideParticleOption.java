@@ -1,56 +1,21 @@
 package com.min01.crypticfoes.api.particle;
 
-import java.util.Locale;
-
-import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
-import net.minecraftforge.registries.ForgeRegistries;
 
 //for override parameters when using ServerLevel#sendParticles;
 public class OverrideParticleOption implements ParticleOptions
 {
-	@SuppressWarnings("deprecation")
-	public static final Deserializer<OverrideParticleOption> DESERIALIZER = new Deserializer<OverrideParticleOption>()
+	public static MapCodec<OverrideParticleOption> codec(ParticleType<OverrideParticleOption> particleType)
 	{
-		@Override
-		public OverrideParticleOption fromCommand(ParticleType<OverrideParticleOption> pParticleType, StringReader pReader) throws CommandSyntaxException
-		{
-			pReader.expect(' ');
-			double xPos = pReader.readDouble();
-			pReader.expect(' ');
-			double yPos = pReader.readDouble();
-			pReader.expect(' ');
-			double zPos = pReader.readDouble();
-			pReader.expect(' ');
-			double xSpeed = pReader.readDouble();
-			pReader.expect(' ');
-			double ySpeed = pReader.readDouble();
-			pReader.expect(' ');
-			double zSpeed = pReader.readDouble();
-			pReader.expect(' ');
-			int lifeTime = pReader.readInt();
-			pReader.expect(' ');
-			String overrideType = pReader.readString();
-			return new OverrideParticleOption(pParticleType, xPos, yPos, zPos, xSpeed, ySpeed, zSpeed, lifeTime, OverrideType.fromName(overrideType));
-		}
-
-		@Override
-		public OverrideParticleOption fromNetwork(ParticleType<OverrideParticleOption> pParticleType, FriendlyByteBuf pBuffer)
-		{
-			return new OverrideParticleOption(pParticleType, pBuffer.readDouble(), pBuffer.readDouble(), pBuffer.readDouble(), pBuffer.readDouble(), pBuffer.readDouble(), pBuffer.readDouble(), pBuffer.readInt(), OverrideType.fromId(pBuffer.readInt()));
-		}
-	};
-
-	public static Codec<OverrideParticleOption> codec(ParticleType<OverrideParticleOption> pType)
-	{
-		return RecordCodecBuilder.create(instance -> instance.group(
+		return RecordCodecBuilder.mapCodec(instance -> instance.group(
 				Codec.DOUBLE.fieldOf("xPos").forGetter(t -> t.xPos), 
 				Codec.DOUBLE.fieldOf("yPos").forGetter(t -> t.yPos), 
 				Codec.DOUBLE.fieldOf("zPos").forGetter(t -> t.zPos),
@@ -58,7 +23,25 @@ public class OverrideParticleOption implements ParticleOptions
 				Codec.DOUBLE.fieldOf("ySpeed").forGetter(t -> t.ySpeed), 
 				Codec.DOUBLE.fieldOf("zSpeed").forGetter(t -> t.zSpeed), 
 				Codec.INT.fieldOf("lifeTime").forGetter(t -> t.lifeTime), 
-				Codec.INT.fieldOf("overrideType").forGetter(t -> t.overrideType.ordinal())).apply(instance, (t1, t2, t3, t4, t5, t6, t7, t8) -> new OverrideParticleOption(pType, t1, t2, t3, t4, t5, t6, t7, OverrideType.fromId(t8))));
+				Codec.INT.fieldOf("overrideType").forGetter(t -> t.overrideType)).apply(instance, (xPos, yPos, zPos, xSpeed, ySpeed, zSpeed, lifeTime, overrideType) -> new OverrideParticleOption(particleType, xPos, yPos, zPos, xSpeed, ySpeed, zSpeed, lifeTime, OverrideType.byId(overrideType))));
+	}
+	
+	public static StreamCodec<? super RegistryFriendlyByteBuf, OverrideParticleOption> streamCodec(ParticleType<OverrideParticleOption> particleType)
+	{
+		return StreamCodec.of((buffer, value) -> 
+		{
+			buffer.writeDouble(value.xPos);
+			buffer.writeDouble(value.yPos);
+			buffer.writeDouble(value.zPos);
+			buffer.writeDouble(value.xSpeed);
+			buffer.writeDouble(value.ySpeed);
+			buffer.writeDouble(value.zSpeed);
+			buffer.writeInt(value.lifeTime);
+			buffer.writeInt(value.overrideType);
+		}, buffer -> 
+		{
+			return new OverrideParticleOption(particleType, buffer.readDouble(), buffer.readDouble(), buffer.readDouble(), buffer.readDouble(), buffer.readDouble(), buffer.readDouble(), buffer.readInt(), OverrideType.byId(buffer.readInt()));
+		});
 	}
 	
 	public final ParticleType<OverrideParticleOption> type;
@@ -73,7 +56,7 @@ public class OverrideParticleOption implements ParticleOptions
 	
 	public final int lifeTime;
 
-	public final OverrideType overrideType;
+	public final int overrideType;
 	
 	public OverrideParticleOption(ParticleType<OverrideParticleOption> type)
 	{
@@ -105,27 +88,8 @@ public class OverrideParticleOption implements ParticleOptions
         this.ySpeed = ySpeed;
         this.zSpeed = zSpeed;
         this.lifeTime = lifeTime;
-        this.overrideType = overrideType;
+        this.overrideType = overrideType.ordinal();
     }
-
-	@Override
-	public void writeToNetwork(FriendlyByteBuf pBuffer)
-	{
-		pBuffer.writeDouble(this.xPos);
-		pBuffer.writeDouble(this.yPos);
-		pBuffer.writeDouble(this.zPos);
-		pBuffer.writeDouble(this.xSpeed);
-		pBuffer.writeDouble(this.ySpeed);
-		pBuffer.writeDouble(this.zSpeed);
-		pBuffer.writeInt(this.lifeTime);
-		pBuffer.writeInt(this.overrideType.ordinal());
-	}
-
-	@Override
-	public String writeToString()
-	{
-		return String.format(Locale.ROOT, "%s %.2f %.2f %.2f %.2f %.2f %.2f %d %d", ForgeRegistries.PARTICLE_TYPES.getKey(this.getType()), this.xPos, this.yPos, this.zPos, this.xSpeed, this.ySpeed, this.zSpeed, this.lifeTime, this.overrideType.ordinal());
-	}
 
 	@Override
 	public ParticleType<OverrideParticleOption> getType()
@@ -170,7 +134,7 @@ public class OverrideParticleOption implements ParticleOptions
 	
 	public OverrideType getOverrideType()
 	{
-		return this.overrideType;
+		return OverrideType.byId(this.overrideType);
 	}
 	
 	public static enum OverrideType implements StringRepresentable
@@ -187,12 +151,12 @@ public class OverrideParticleOption implements ParticleOptions
 			this.name = name;
 		}
 		
-		public static OverrideType fromId(int id)
+		public static OverrideType byId(int id)
 		{
 			return OverrideType.values()[id];
 		}
 		
-		public static OverrideType fromName(String name)
+		public static OverrideType byName(String name)
 		{
 			for(OverrideType type : OverrideType.values())
 			{
