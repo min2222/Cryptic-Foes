@@ -4,7 +4,7 @@ import java.util.List;
 
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.block.ScreamerBlock;
-import com.min01.crypticfoes.effect.CrypticEffects;
+import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
@@ -64,7 +64,7 @@ public class ScreamerBlockEntity extends BlockEntity
 					t.hurtMarked = true;
 					if(charged)
 					{
-						t.addEffect(new MobEffectInstance(CrypticEffects.STUNNED.get(), 100));
+						t.addEffect(new MobEffectInstance(CrypticMobEffects.STUNNED.get(), 100));
 					}
 		    	});
 	    		if(charged)

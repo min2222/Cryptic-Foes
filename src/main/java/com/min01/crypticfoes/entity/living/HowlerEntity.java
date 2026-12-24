@@ -20,7 +20,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
@@ -359,9 +358,7 @@ public class HowlerEntity extends AbstractAnimatableMonster
     public static boolean checkHowlerSpawnRules(EntityType<? extends Monster> pType, ServerLevelAccessor pLevel, MobSpawnType pSpawnType, BlockPos pPos, RandomSource pRandom)
     {
     	BlockPos ceilingPos = GroundPos.getCeilingPos(pLevel, pPos.getX(), pPos.getY(), pPos.getZ());
-    	BlockPos groundPos = GroundPos.getGroundPos(pLevel,  pPos.getX(), pPos.getY(), pPos.getZ());
-    	float rel = pPos.getY() - ceilingPos.getY();
-    	float dist = Mth.sqrt((float) (rel * rel));
-    	return !pLevel.getBiome(pPos).is(Biomes.DEEP_DARK) && pPos.getY() < 0 && dist >= 8.0F && !pLevel.canSeeSky(ceilingPos) && !pLevel.canSeeSky(groundPos) && pLevel.getDifficulty() != Difficulty.PEACEFUL && isDarkEnoughToSpawn(pLevel, pPos, pRandom) && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom);
+    	float dist = CommonUtil.verticalDistanceTo(pPos.getY(), ceilingPos.getY());
+    	return !pLevel.getBiome(pPos).is(Biomes.DEEP_DARK) && pPos.getY() < 0 && dist >= 8.0F && !pLevel.canSeeSky(ceilingPos) && !pLevel.canSeeSky(pPos) && pLevel.getDifficulty() != Difficulty.PEACEFUL && isDarkEnoughToSpawn(pLevel, pPos, pRandom) && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom);
     }
 }

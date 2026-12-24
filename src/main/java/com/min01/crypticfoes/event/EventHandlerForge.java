@@ -3,10 +3,9 @@ package com.min01.crypticfoes.event;
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.util.CommonUtil;
-import com.min01.crypticfoes.effect.CrypticEffects;
-import com.min01.crypticfoes.entity.CrypticEntities;
-import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
+import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.tags.CrypticItemTags;
+import com.min01.crypticfoes.util.Screamer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -19,9 +18,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.PlayLevelSoundEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -48,6 +47,20 @@ public class EventHandlerForge
 		//TODO howler awake;
 	}
 	
+	@SubscribeEvent
+	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
+	{
+		Player player = event.getEntity();
+		Level level = event.getLevel();
+		BlockPos pos = event.getPos();
+		ItemStack stack = event.getItemStack();
+		if(player.hasEffect(CrypticMobEffects.STUNNED.get()))
+		{
+			event.setCanceled(true);
+		}
+		//TODO silencing blend scrapping with axe;
+	}
+	
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void onLivingDeath(LivingDeathEvent event)
 	{
@@ -67,48 +80,18 @@ public class EventHandlerForge
 		ItemStack stack = event.getItem();
 		if(stack.isEdible() && stack.is(CrypticItemTags.BURP_FOODS))
 		{
-			HowlerScreamEntity scream = new HowlerScreamEntity(CrypticEntities.HOWLER_SCREAM.get(), pLevel);
-			scream.setOwner(player);
-			scream.setPos(player.getEyePosition());
-			scream.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, 0.75F, 1.0F);
-			scream.setNoGravity(true);
-			scream.setStunDuration(20);
-			scream.setRange(0.06F - 0.0005F);
-			pLevel.addFreshEntity(scream);
+			Screamer.scream(entity);
 		}
 	}
 	
 	@SubscribeEvent
-	public static void onLivingDamage(LivingDamageEvent event)
+	public static void onLivingHurt(LivingHurtEvent event)
 	{
 		LivingEntity entity = event.getEntity();
-		if(entity.hasEffect(CrypticEffects.STUNNED.get()))
+		//remove effect when hurt;
+		if(entity.hasEffect(CrypticMobEffects.STUNNED.get()))
 		{
-			entity.removeEffect(CrypticEffects.STUNNED.get());
+			entity.removeEffect(CrypticMobEffects.STUNNED.get());
 		}
-	}
-	
-	@SubscribeEvent
-	public static void onRightClickItem(PlayerInteractEvent.RightClickItem event)
-	{
-		LivingEntity entity = event.getEntity();
-		if(entity.hasEffect(CrypticEffects.STUNNED.get()))
-		{
-			event.setCanceled(true);
-		}
-	}
-	
-	@SubscribeEvent
-	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
-	{
-		Player player = event.getEntity();
-		Level level = event.getLevel();
-		BlockPos pos = event.getPos();
-		ItemStack stack = event.getItemStack();
-		if(player.hasEffect(CrypticEffects.STUNNED.get()))
-		{
-			event.setCanceled(true);
-		}
-		//TODO silencing blend scrapping with axe;
 	}
 }

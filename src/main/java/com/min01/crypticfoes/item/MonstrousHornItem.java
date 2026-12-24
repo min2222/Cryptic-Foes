@@ -1,9 +1,8 @@
 package com.min01.crypticfoes.item;
 
 import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
-import com.min01.crypticfoes.entity.CrypticEntities;
-import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 import com.min01.crypticfoes.sound.CrypticSounds;
+import com.min01.crypticfoes.util.Screamer;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,20 +16,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
-//FIXME rework this;
 public class MonstrousHornItem extends Item
 {
-	public MonstrousHornItem()
+	public MonstrousHornItem(Item.Properties pProperties)
 	{
-		super(new Item.Properties().stacksTo(1));
+		super(pProperties);
 	}
 	
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand)
 	{
 		ItemStack stack = pPlayer.getItemInHand(pUsedHand);
-		boolean isScream = isScream(stack);
-		if(!isScream)
+		if(!isScreaming(stack))
 		{
 			pPlayer.startUsingItem(pUsedHand);
 			return InteractionResultHolder.consume(stack);
@@ -47,7 +44,6 @@ public class MonstrousHornItem extends Item
 			if(charge < 6)
 			{
 				setHornCharge(pStack, charge + 1);
-				setCurrentHornCharge(pStack, charge + 1);
 				pLivingEntity.playSound(CrypticSounds.MONSTROUS_HORN_INHALE.get(), 1.0F, charge / 2.0F);
 			}
 		}
@@ -56,66 +52,36 @@ public class MonstrousHornItem extends Item
 	@Override
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) 
 	{
-		if(pEntity instanceof LivingEntity living)
+		int charge = getHornCharge(pStack);
+		if(isScreaming(pStack))
 		{
-			if(living.isHolding(this))
+			int screamTick = getScreamTick(pStack);
+			if(!pIsSelected || screamTick >= charge * 6)
 			{
-				boolean isScream = isScream(pStack);
-				if(isScream)
+				setScreamTick(pStack, 0);
+				setHornCharge(pStack, 0);
+				setStunCount(pStack, 0);
+				if(pEntity instanceof Player player)
 				{
-					int stunCount = getStunCount(pStack);
-					int charge = getHornCharge(pStack);
-					int chargeTick = getHornChargeTick(pStack);
-					int tick = getScreamTick(pStack);
-					if(chargeTick < charge * 3)
-					{
-						setScreamTick(pStack, tick + 1);
-						if(tick % 2 == 0)
-						{
-							HowlerScreamEntity scream = new HowlerScreamEntity(CrypticEntities.HOWLER_SCREAM.get(), pLevel);
-							scream.setOwner(pEntity);
-							scream.setPos(pEntity.getEyePosition());
-							scream.shootFromRotation(pEntity, pEntity.getXRot(), pEntity.getYRot(), 0.0F, 0.5F + (charge * 0.25F), 1.0F);
-							scream.setNoGravity(true);
-							scream.setStunDuration(charge * 20);
-							//FIXME fix float usage;
-							scream.setRange(0.06F - (charge * 0.0005F));
-							pLevel.addFreshEntity(scream);
-							setHornChargeTick(pStack, chargeTick + 1);
-							if(Math.random() <= 0.5F)
-							{
-								pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
-							}
-						}
-						if(stunCount >= 10 && pEntity instanceof ServerPlayer serverPlayer)
-						{
-							CrypticCriteriaTriggers.STUNNING_SPEECH.trigger(serverPlayer);
-						}
-					}
-					else
-					{
-						reset(pStack, pEntity);
-					}
+					player.getCooldowns().addCooldown(this, 140);
 				}
 			}
-			else if(getHornCharge(pStack) > 0)
+			else
 			{
-				reset(pStack, pEntity);
+				setScreamTick(pStack, screamTick + 1);
+				if(screamTick % 2 == 0)
+				{
+					Screamer.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
+					if(pLevel.random.nextFloat() <= 0.5F)
+					{
+						pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
+					}
+				}
+				if(getStunCount(pStack) >= 10 && pEntity instanceof ServerPlayer serverPlayer)
+				{
+					CrypticCriteriaTriggers.STUNNING_SPEECH.trigger(serverPlayer);
+				}
 			}
-		}
-	}
-	
-	public static void reset(ItemStack stack, Entity entity)
-	{
-		setScream(stack, false);
-		setScreamTick(stack, 0);
-		setHornCharge(stack, 0);
-		setCurrentHornCharge(stack, 0);
-		setHornChargeTick(stack, 0);
-		setStunCount(stack, 0);
-		if(entity instanceof Player player)
-		{
-			player.getCooldowns().addCooldown(stack.getItem(), 140);
 		}
 	}
 
@@ -125,7 +91,7 @@ public class MonstrousHornItem extends Item
 		int charge = getHornCharge(pStack);
 		if(charge > 0)
 		{
-			setScream(pStack, true);
+			setScreaming(pStack, true);
 		}
 	}
 	
@@ -134,82 +100,6 @@ public class MonstrousHornItem extends Item
 	{
 		return newStack.getItem() != this;
 	}
-	
-    public static boolean isScream(ItemStack stack)
-    {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getBoolean("isScream") : false;
-    }
-
-    public static void setScream(ItemStack stack, boolean scream)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putBoolean("isScream", scream);
-    }
-    
-    public static int getStunCount(ItemStack stack)
-    {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt("StunCount") : 0;
-    }
-
-    public static void setStunCount(ItemStack stack, int tick)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("StunCount", tick);
-    }
-    
-    public static int getScreamTick(ItemStack stack)
-    {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt("ScreamTick") : 0;
-    }
-
-    public static void setScreamTick(ItemStack stack, int tick)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("ScreamTick", tick);
-    }
-    
-    public static int getHornChargeTick(ItemStack stack)
-    {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt("HornChargeTick") : 0;
-    }
-
-    public static void setHornChargeTick(ItemStack stack, int tick)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("HornChargeTick", tick);
-        if(tick % 3 == 0)
-        {
-        	setCurrentHornCharge(stack, getCurrentHornCharge(stack) - 1);
-        }
-    }
-    
-    public static int getCurrentHornCharge(ItemStack stack)
-    {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt("CurrentHornCharge") : 0;
-    }
-
-    public static void setCurrentHornCharge(ItemStack stack, int charge)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("CurrentHornCharge", charge);
-    }
-	
-    public static int getHornCharge(ItemStack stack)
-    {
-        CompoundTag tag = stack.getTag();
-        return tag != null ? tag.getInt("HornCharge") : 0;
-    }
-
-    public static void setHornCharge(ItemStack stack, int charge)
-    {
-        CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("HornCharge", charge);
-    }
 	
 	@Override
 	public UseAnim getUseAnimation(ItemStack pStack)
@@ -222,4 +112,52 @@ public class MonstrousHornItem extends Item
 	{
 		return 72000;
 	}
+	
+    public static boolean isScreaming(ItemStack stack)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        return tag.getBoolean("isScreaming");
+    }
+
+    public static void setScreaming(ItemStack stack, boolean value)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putBoolean("isScream", value);
+    }
+    
+    public static int getStunCount(ItemStack stack)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        return tag.getInt("StunCount");
+    }
+
+    public static void setStunCount(ItemStack stack, int tick)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putInt("StunCount", tick);
+    }
+    
+    public static int getScreamTick(ItemStack stack)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        return tag.getInt("ScreamTick");
+    }
+
+    public static void setScreamTick(ItemStack stack, int tick)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putInt("ScreamTick", tick);
+    }
+	
+    public static int getHornCharge(ItemStack stack)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        return tag.getInt("HornCharge");
+    }
+
+    public static void setHornCharge(ItemStack stack, int charge)
+    {
+        CompoundTag tag = stack.getOrCreateTag();
+        tag.putInt("HornCharge", charge);
+    }
 }

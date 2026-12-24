@@ -55,7 +55,7 @@ public class ClientEventHandler
 	@SubscribeEvent
 	public static void onRegisterEntitySpectatorShaders(RegisterEntitySpectatorShadersEvent event)
 	{
-		event.register(CrypticEntities.HOWLER.get(), CrypticFoes.location("shaders/post/howler_dummy.json"));
+		//event.register(CrypticEntities.HOWLER.get(), CrypticFoes.location("shaders/post/howler.json"));
 	}
 	
     @SubscribeEvent

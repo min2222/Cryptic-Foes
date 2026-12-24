@@ -2,7 +2,7 @@ package com.min01.crypticfoes.event;
 
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.entity.CameraShakeEntity;
-import com.min01.crypticfoes.effect.CrypticEffects;
+import com.min01.crypticfoes.effect.CrypticMobEffects;
 
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.api.distmarker.Dist;
@@ -19,10 +19,9 @@ public class ClientEventHandlerForge
 	public static void onComputeFovModifier(ComputeFovModifierEvent event)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
-		if(minecraft.player.hasEffect(CrypticEffects.STUNNED.get()) && !minecraft.player.isSpectator())
+		if(minecraft.player.hasEffect(CrypticMobEffects.STUNNED.get()) && !minecraft.player.isSpectator())
 		{
-			float fov = event.getFovModifier();
-			event.setNewFovModifier(fov - 0.5F);
+			event.setNewFovModifier(event.getFovModifier() - 0.5F);
 		}
 	}
 	
@@ -36,7 +35,7 @@ public class ClientEventHandlerForge
 	public static void onInteractionKeyMappingTriggered(InputEvent.InteractionKeyMappingTriggered event)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
-		if(minecraft.player.hasEffect(CrypticEffects.STUNNED.get()) && !minecraft.player.isSpectator())
+		if(minecraft.player.hasEffect(CrypticMobEffects.STUNNED.get()) && !minecraft.player.isSpectator())
 		{
 			event.setSwingHand(false);
 			event.setCanceled(true);

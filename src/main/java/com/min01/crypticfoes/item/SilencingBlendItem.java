@@ -10,11 +10,11 @@ import net.minecraft.world.level.Level;
 
 public class SilencingBlendItem extends Item
 {
-	public SilencingBlendItem() 
+	public SilencingBlendItem(Item.Properties pProperties)
 	{
-		super(new Item.Properties());
+		super(pProperties);
 	}
-	
+
 	@Override
 	public InteractionResult useOn(UseOnContext pContext)
 	{

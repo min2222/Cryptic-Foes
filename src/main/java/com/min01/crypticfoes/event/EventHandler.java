@@ -5,14 +5,11 @@ import java.util.concurrent.CompletableFuture;
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
 import com.min01.crypticfoes.block.CrypticBlocks;
-import com.min01.crypticfoes.data.CrypticBlockStateProvider;
 import com.min01.crypticfoes.data.CrypticBlockTagsProvider;
 import com.min01.crypticfoes.data.CrypticEntityTypeTagsProvider;
-import com.min01.crypticfoes.data.CrypticItemModelProvider;
 import com.min01.crypticfoes.data.CrypticItemTagsProvider;
 import com.min01.crypticfoes.data.CrypticLootTableProvider;
 import com.min01.crypticfoes.data.CrypticRecipeProvider;
-import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.item.CrypticItems;
@@ -48,7 +45,6 @@ public class EventHandler
 	@SubscribeEvent
 	public static void onFMLCommonSetup(FMLCommonSetupEvent event)
 	{
-		CrypticEffects.init();
 		CrypticCriteriaTriggers.init();
 	}
 	
@@ -72,12 +68,7 @@ public class EventHandler
 		CompletableFuture<Provider> provider = event.getLookupProvider();
 		ExistingFileHelper helper = event.getExistingFileHelper();
  
-		boolean client = event.includeClient();
 		boolean server = event.includeServer();
- 
-		//client;
-		generator.addProvider(client, new CrypticBlockStateProvider(output, helper));
-		generator.addProvider(client, new CrypticItemModelProvider(output, helper));
 		
 		//server;
 		CrypticBlockTagsProvider blockTags = new CrypticBlockTagsProvider(output, provider, helper);

@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.entity.CrypticEntities;
+import com.min01.crypticfoes.misc.CrypticFoods;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityType;
@@ -26,9 +27,9 @@ public class CrypticItems
 	public static final RegistryObject<Item> HOWLER_SPAWN_EGG = registerSpawnEgg("howler_spawn_egg", () -> CrypticEntities.HOWLER.get(), 5126973, 8214643);
 	
 	public static final RegistryObject<Item> HOWLER_MEMBRANE = ITEMS.register("howler_membrane", () -> new Item(new Item.Properties()));
-	public static final RegistryObject<Item> MONSTROUS_HORN = ITEMS.register("monstrous_horn", () -> new MonstrousHornItem());
-	public static final RegistryObject<Item> SILENCING_BLEND = ITEMS.register("silencing_blend", () -> new SilencingBlendItem());
-	public static final RegistryObject<Item> CAVE_SALAD = ITEMS.register("cave_salad", () -> new CaveSaladItem());
+	public static final RegistryObject<Item> MONSTROUS_HORN = ITEMS.register("monstrous_horn", () -> new MonstrousHornItem(new Item.Properties().stacksTo(1)));
+	public static final RegistryObject<Item> SILENCING_BLEND = ITEMS.register("silencing_blend", () -> new SilencingBlendItem(new Item.Properties()));
+	public static final RegistryObject<Item> CAVE_SALAD = ITEMS.register("cave_salad", () -> new CaveSaladItem(new Item.Properties().food(CrypticFoods.CAVE_SALAD).stacksTo(1)));
 	
 	public static final RegistryObject<Item> HOWLER_HEAD = ITEMS.register("howler_head", () -> new StandingAndWallBlockItem(CrypticBlocks.HOWLER_HEAD.get(), CrypticBlocks.HOWLER_WALL_HEAD.get(), new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN));
 	

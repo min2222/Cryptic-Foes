@@ -3,7 +3,7 @@ package com.min01.crypticfoes;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
 import com.min01.crypticfoes.config.CrypticConfig;
-import com.min01.crypticfoes.effect.CrypticEffects;
+import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.enchantment.CrypticEnchantments;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.item.CrypticItems;
@@ -31,8 +31,7 @@ public class CrypticFoes
 		CrypticEntities.ENTITY_TYPES.register(bus);
 		CrypticItems.ITEMS.register(bus);
 		CrypticEntityDataSerializers.ENTITY_DATA_SERIALIZERS.register(bus);
-		CrypticEffects.MOB_EFFECTS.register(bus);
-		CrypticEffects.POTIONS.register(bus);
+		CrypticMobEffects.MOB_EFFECTS.register(bus);
 		CrypticBlocks.BLOCKS.register(bus);
 		CrypticBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
 		CrypticCreativeModeTabs.CREATIVE_MODE_TABS.register(bus);

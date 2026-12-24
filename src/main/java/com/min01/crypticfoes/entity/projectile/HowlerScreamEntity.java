@@ -3,7 +3,7 @@ package com.min01.crypticfoes.entity.projectile;
 import java.util.List;
 
 import com.min01.crypticfoes.api.entity.ownable.AbstractThrowableProjectile;
-import com.min01.crypticfoes.effect.CrypticEffects;
+import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.item.MonstrousHornItem;
 import com.min01.crypticfoes.tags.CrypticBlockTags;
@@ -36,6 +36,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 	public HowlerScreamEntity(EntityType<? extends ThrowableProjectile> pEntityType, Level pLevel)
 	{
 		super(pEntityType, pLevel);
+		this.setNoGravity(true);
 	}
 
 	@Override
@@ -64,7 +65,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 		list.forEach(t -> 
 		{
 			this.addStunCount();
-			t.addEffect(new MobEffectInstance(CrypticEffects.STUNNED.get(), this.getStunDuration()));
+			t.addEffect(new MobEffectInstance(CrypticMobEffects.STUNNED.get(), this.getStunDuration()));
 		});
 	}
 	
@@ -90,7 +91,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 	public boolean canHit(Entity entity)
 	{
 		//don't refresh duration;
-		if(entity instanceof LivingEntity living && living.hasEffect(CrypticEffects.STUNNED.get()))
+		if(entity instanceof LivingEntity living && living.hasEffect(CrypticMobEffects.STUNNED.get()))
 		{
 			return false;
 		}
