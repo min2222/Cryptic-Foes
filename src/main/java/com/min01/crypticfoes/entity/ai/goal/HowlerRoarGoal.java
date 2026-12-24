@@ -3,6 +3,7 @@ package com.min01.crypticfoes.entity.ai.goal;
 import java.util.EnumSet;
 
 import com.min01.crypticfoes.api.ai.goal.AbstractAnimationGoal;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
@@ -49,13 +50,13 @@ public class HowlerRoarGoal extends AbstractAnimationGoal<HowlerEntity>
 	@Override
 	public int getDuration()
 	{
-		return this.convertToTick(4.625F);
+		return CommonUtil.convertToTick(4.625F);
 	}
 	
 	@Override
 	public int getDelay() 
 	{
-		return this.convertToTick(2.25F);
+		return CommonUtil.convertToTick(2.25F);
 	}
 
 	@Override

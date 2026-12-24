@@ -1,7 +1,6 @@
 package com.min01.crypticfoes.enchantment;
 
 import com.min01.crypticfoes.CrypticFoes;
-import com.min01.crypticfoes.item.CrypticItems;
 
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
@@ -15,12 +14,6 @@ import net.minecraftforge.registries.RegistryObject;
 public class CrypticEnchantments 
 {
 	public static final DeferredRegister<Enchantment> ENCHANTMENTS = DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, CrypticFoes.MOD_ID);
-	
-	public static final EnchantmentCategory ROLLING_CHESTPLATE = EnchantmentCategory.create("rolling_chestplate", (item -> item == CrypticItems.ROLLING_CHESTPLATE.get()));
-	
-	public static final RegistryObject<Enchantment> PATIENCE = ENCHANTMENTS.register("patience", () -> new PatienceEnchantment());
-	public static final RegistryObject<Enchantment> ACCELERATE = ENCHANTMENTS.register("accelerate", () -> new AccelerateEnchantment());
-	public static final RegistryObject<Enchantment> MOBILITY = ENCHANTMENTS.register("mobility", () -> new MobilityEnchantment());
 	
 	public static void addAllEnchantments(CreativeModeTab.Output output, EnchantmentCategory category)
 	{

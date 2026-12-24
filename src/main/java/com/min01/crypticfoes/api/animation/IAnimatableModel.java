@@ -14,12 +14,13 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.AnimationState;
 
 //for animate non-entities (block, item etc);
-public interface IHierarchicalModel<T>
+public interface IAnimatableModel<T>
 {
 	public static final Vector3f ANIMATION_VECTOR_CACHE = new Vector3f();
 	
 	ModelPart root();
 	
+	//ageInTicks in here is partialTick;
 	default void setupAnim(T object, float pAgeInTicks)
 	{
 		this.setupAnim(object, 0, 0, pAgeInTicks, 0, 0);
@@ -48,7 +49,6 @@ public interface IHierarchicalModel<T>
 		
 		AnimationStateHolder stateHolder = state.stateHolder();
 		AdvancedAnimationState prevState = stateHolder.prevState();
-		AdvancedAnimationState currentState = stateHolder.currentState();
 
 		if(prevState == null)
 		{
@@ -58,7 +58,7 @@ public interface IHierarchicalModel<T>
 				this.animate(definition, state.normalizeAngle, t.getAccumulatedTime(), 1.0F, ANIMATION_VECTOR_CACHE);
 			});
 		}
-		else if(currentState == state)
+		else if(state.isStarted())
 		{
 			AdvancedKeyframeAnimations.animate(null, this.root(), state, prevState, definition, state.getAccumulatedTime(), 1.0F);
 		}

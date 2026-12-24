@@ -30,7 +30,6 @@ public class CrypticBlockTagsProvider extends BlockTagsProvider
 		this.tag(CrypticBlockTags.BREAKABLE_BY_SCREAM).addTag(Tags.Blocks.GLASS_COLORLESS).addTag(Tags.Blocks.STAINED_GLASS).addTag(Tags.Blocks.GLASS_PANES).add(Blocks.POINTED_DRIPSTONE);
 		
 		//vanilla;
-		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(CrypticBlocks.SCREAMER.get(), CrypticBlocks.WEIGHT_BLOCK.get());
-		this.tag(BlockTags.NEEDS_IRON_TOOL).add(CrypticBlocks.WEIGHT_BLOCK.get());
+		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(CrypticBlocks.SCREAMER.get());
 	}
 }

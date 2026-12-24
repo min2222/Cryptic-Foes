@@ -26,7 +26,8 @@ public class ScreamerBlockItem extends BlockItem
 			@Override
 			public BlockEntityWithoutLevelRenderer getCustomRenderer() 
 			{
-				return new ScreamerItemRenderer(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
+				Minecraft minecraft = Minecraft.getInstance();
+				return new ScreamerItemRenderer(minecraft.getBlockEntityRenderDispatcher(), minecraft.getEntityModels());
 			}
 		});
 	}

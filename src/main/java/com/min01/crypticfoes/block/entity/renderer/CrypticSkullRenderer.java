@@ -37,7 +37,7 @@ public class CrypticSkullRenderer extends SkullBlockRenderer
 		this.modelByType = createCrypticSkullRenderers(pContext.getModelSet());
 	}
 
-	//copied of super method;
+	//copy of super method;
 	@Override
 	public void render(SkullBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay)
 	{

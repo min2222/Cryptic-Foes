@@ -28,6 +28,7 @@ public class SilencingParticle extends TextureSheetParticle
 		return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
 	}
 	
+	//copied from WaxOffProvider;
 	@OnlyIn(Dist.CLIENT)
 	public static class Provider implements ParticleProvider<SimpleParticleType>
 	{

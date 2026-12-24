@@ -15,13 +15,12 @@ import net.minecraft.world.item.ItemStack;
 public class ScreamerItemRenderer extends BlockEntityWithoutLevelRenderer
 {
 	private final BlockEntityRenderDispatcher blockEntityRenderDispatcher;
-	private final ScreamerBlockEntity blockEntity;
+	private final ScreamerBlockEntity blockEntity = new ScreamerBlockEntity(BlockPos.ZERO, CrypticBlocks.SCREAMER.get().defaultBlockState());
 	   
 	public ScreamerItemRenderer(BlockEntityRenderDispatcher dispatcher, EntityModelSet modelSet)
 	{
 		super(dispatcher, modelSet);
 		this.blockEntityRenderDispatcher = dispatcher;
-		this.blockEntity = new ScreamerBlockEntity(BlockPos.ZERO, CrypticBlocks.SCREAMER.get().defaultBlockState());
 	}
 	
 	@Override

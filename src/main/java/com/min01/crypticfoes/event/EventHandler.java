@@ -14,7 +14,6 @@ import com.min01.crypticfoes.data.CrypticLootTableProvider;
 import com.min01.crypticfoes.data.CrypticRecipeProvider;
 import com.min01.crypticfoes.effect.CrypticEffects;
 import com.min01.crypticfoes.entity.CrypticEntities;
-import com.min01.crypticfoes.entity.living.BumpyEntity;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.item.CrypticItems;
 
@@ -57,14 +56,12 @@ public class EventHandler
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) 
     {
     	event.put(CrypticEntities.HOWLER.get(), HowlerEntity.createAttributes().build());
-    	event.put(CrypticEntities.BUMPY.get(), BumpyEntity.createAttributes().build());
     }
     
     @SubscribeEvent
     public static void onSpawnPlacementRegister(SpawnPlacementRegisterEvent event)
     {
     	event.register(CrypticEntities.HOWLER.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HowlerEntity::checkHowlerSpawnRules, Operation.AND);
-    	event.register(CrypticEntities.BUMPY.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BumpyEntity::checkBumpySpawnRules, Operation.AND);
     }
 
     @SubscribeEvent

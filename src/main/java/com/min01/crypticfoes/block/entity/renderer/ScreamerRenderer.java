@@ -18,10 +18,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class ScreamerRenderer implements BlockEntityRenderer<ScreamerBlockEntity>
 {
-	public static final ResourceLocation TEXTURE = CrypticFoes.location("textures/block/screamer.png");
-	public static final ResourceLocation TEXTURE_CHARGED = CrypticFoes.location("textures/block/screamer_charged.png");
-	public static final ResourceLocation TEXTURE_LAYER = CrypticFoes.location("textures/block/screamer_charged_layer.png");
-	public final ScreamerModel model;
+	private static final ResourceLocation TEXTURE = CrypticFoes.location("textures/block/screamer.png");
+	private static final ResourceLocation TEXTURE_CHARGED = CrypticFoes.location("textures/block/screamer_charged.png");
+	private static final ResourceLocation TEXTURE_LAYER = CrypticFoes.location("textures/block/screamer_charged_layer.png");
+	private final ScreamerModel model;
 	
 	public ScreamerRenderer(BlockEntityRendererProvider.Context ctx)
 	{
@@ -32,37 +32,23 @@ public class ScreamerRenderer implements BlockEntityRenderer<ScreamerBlockEntity
 	public void render(ScreamerBlockEntity pBlockEntity, float pPartialTick, PoseStack pPoseStack, MultiBufferSource pBuffer, int pPackedLight, int pPackedOverlay)
 	{
 		BlockState blockState = pBlockEntity.getBlockState();
+
+		pPoseStack.pushPose();
+		pPoseStack.translate(0.5F, 0.5F, 0.5F);
+		this.rotate(blockState.getValue(BlockStateProperties.HORIZONTAL_FACING), pPoseStack);
+		pPoseStack.scale(-1.0F, -1.0F, 1.0F);
+		pPoseStack.translate(0.0F, -1.0F, 0.0F);
+		this.model.setupAnim(pBlockEntity, 0, 0, pPartialTick + pBlockEntity.tickCount, 0, 0);
 		if(blockState.getValue(ScreamerBlock.CHARGED))
 		{
-			pPoseStack.pushPose();
-			pPoseStack.translate(0.5F, 0.5F, 0.5F);
-			this.rotate(blockState.getValue(BlockStateProperties.HORIZONTAL_FACING), pPoseStack);
-			pPoseStack.scale(-1.0F, -1.0F, 1.0F);
-			pPoseStack.translate(0.0F, -1.0F, 0.0F);
-			this.model.setupAnim(pBlockEntity, 0, 0, pPartialTick + pBlockEntity.tickCount, 0, 0);
 			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_CHARGED)), pPackedLight, pPackedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
-			pPoseStack.popPose();
-			
-			pPoseStack.pushPose();
-			pPoseStack.translate(0.5F, 0.5F, 0.5F);
-			this.rotate(blockState.getValue(BlockStateProperties.HORIZONTAL_FACING), pPoseStack);
-			pPoseStack.scale(-1.01F, -1.01F, 1.01F);
-			pPoseStack.translate(0.0F, -1.0F, 0.0F);
-			this.model.setupAnim(pBlockEntity, 0, 0, pPartialTick + pBlockEntity.tickCount, 0, 0);
 			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.eyes(TEXTURE_LAYER)), pPackedLight, pPackedOverlay, 0.5F, 0.5F, 0.5F, 1.0F);
-			pPoseStack.popPose();
 		}
 		else
 		{
-			pPoseStack.pushPose();
-			pPoseStack.translate(0.5F, 0.5F, 0.5F);
-			this.rotate(blockState.getValue(BlockStateProperties.HORIZONTAL_FACING), pPoseStack);
-			pPoseStack.scale(-1.0F, -1.0F, 1.0F);
-			pPoseStack.translate(0.0F, -1.0F, 0.0F);
-			this.model.setupAnim(pBlockEntity, 0, 0, pPartialTick + pBlockEntity.tickCount, 0, 0);
 			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), pPackedLight, pPackedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);
-			pPoseStack.popPose();
 		}
+		pPoseStack.popPose();
 	}
 	
 	public void rotate(Direction direction, PoseStack poseStack)

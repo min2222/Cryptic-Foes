@@ -3,7 +3,6 @@ package com.min01.crypticfoes.misc;
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.data.CrypticPaintingVariantTagsProvider;
-import com.min01.crypticfoes.enchantment.CrypticEnchantments;
 import com.min01.crypticfoes.item.CrypticItems;
 
 import net.minecraft.core.HolderLookup;
@@ -37,13 +36,6 @@ public class CrypticCreativeModeTabs
 		pOutput.accept(createPainting(pParameters, CrypticPaintingVariantTagsProvider.RESIN));
 		pOutput.accept(createPainting(pParameters, CrypticPaintingVariantTagsProvider.DWELLERS));
 		pOutput.accept(createPainting(pParameters, CrypticPaintingVariantTagsProvider.MOUNTAIN_HOLDER));
-		pOutput.accept(CrypticItems.BUMPY_SPAWN_EGG.get());
-		pOutput.accept(CrypticItems.STURDY_SHELL.get());
-		pOutput.accept(CrypticItems.ROLLING_CHESTPLATE.get());
-		pOutput.accept(CrypticItems.ROLLING_UPGRADE_SMITHING_TEMPLATE.get());
-		pOutput.accept(CrypticBlocks.WEIGHT_BLOCK.get());
-		pOutput.accept(CrypticItems.BALL.get());
-		CrypticEnchantments.addAllEnchantments(pOutput, CrypticEnchantments.ROLLING_CHESTPLATE);
 	}).build());
 	
 	//copied from CreativeModeTabs;

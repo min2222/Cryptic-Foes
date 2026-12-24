@@ -1,5 +1,6 @@
 package com.min01.crypticfoes.entity.ai.goal;
 
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 
 import net.minecraft.world.entity.LivingEntity;
@@ -35,7 +36,7 @@ public class HowlerNearestAttackableTargetGoal<T extends LivingEntity> extends N
 		{
 			//awake;
 			this.howler.setAnimationState(4);
-			this.howler.setAnimationTick(this.howler.convertToTick(3.3333F));
+			this.howler.setAnimationTick(CommonUtil.convertToTick(3.3333F));
 		}
 	}
 	

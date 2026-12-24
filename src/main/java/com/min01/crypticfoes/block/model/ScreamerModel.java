@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.block.model;
 
 import com.min01.crypticfoes.CrypticFoes;
-import com.min01.crypticfoes.api.animation.IHierarchicalModel;
+import com.min01.crypticfoes.api.animation.IAnimatableModel;
 import com.min01.crypticfoes.block.animation.ScreamerAnimation;
 import com.min01.crypticfoes.block.entity.ScreamerBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -18,7 +18,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.RenderType;
 
-public class ScreamerModel extends Model implements IHierarchicalModel<ScreamerBlockEntity>
+public class ScreamerModel extends Model implements IAnimatableModel<ScreamerBlockEntity>
 {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(CrypticFoes.location("screamer"), "main");
 	private final ModelPart root;
@@ -29,13 +29,12 @@ public class ScreamerModel extends Model implements IHierarchicalModel<ScreamerB
 		this.root = root.getChild("root");
 	}
 
-	public static LayerDefinition createBodyLayer() {
+	public static LayerDefinition createBodyLayer()
+	{
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
 
-		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create().texOffs(36, 38).addBox(-5.0F, 0.0F, -5.0F, 10.0F, 4.0F, 10.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 0).addBox(-8.0F, 4.0F, -8.0F, 16.0F, 4.0F, 16.0F, new CubeDeformation(0.0F))
-		.texOffs(0, 38).addBox(-4.5F, -4.5F, -4.5F, 9.0F, 9.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 16.0F, 0.0F));
+		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create().texOffs(36, 38).addBox(-5.0F, 0.0F, -5.0F, 10.0F, 4.0F, 10.0F, new CubeDeformation(0.0F)).texOffs(0, 0).addBox(-8.0F, 4.0F, -8.0F, 16.0F, 4.0F, 16.0F, new CubeDeformation(0.0F)).texOffs(0, 38).addBox(-4.5F, -4.5F, -4.5F, 9.0F, 9.0F, 9.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 16.0F, 0.0F));
 
 		PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 20).addBox(-5.0F, -5.0F, -5.0F, 10.0F, 8.0F, 10.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
@@ -59,12 +58,12 @@ public class ScreamerModel extends Model implements IHierarchicalModel<ScreamerB
 	}
 
 	@Override
-	public void setupAnim(ScreamerBlockEntity blockEntity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) 
+	public void setupAnim(ScreamerBlockEntity blockEntity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
 		this.animate(blockEntity.screamAnimationState, ScreamerAnimation.SCREAM, ageInTicks);
 	}
-	
+
 	@Override
 	public ModelPart root()
 	{
