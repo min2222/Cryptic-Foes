@@ -3,7 +3,6 @@ package com.min01.crypticfoes.event;
 import java.util.concurrent.CompletableFuture;
 
 import com.min01.crypticfoes.CrypticFoes;
-import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.data.CrypticBlockTagsProvider;
 import com.min01.crypticfoes.data.CrypticEntityTypeTagsProvider;
@@ -37,17 +36,10 @@ import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class EventHandler 
 {
-	@SubscribeEvent
-	public static void onFMLCommonSetup(FMLCommonSetupEvent event)
-	{
-		CrypticCriteriaTriggers.init();
-	}
-	
     @SubscribeEvent
     public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) 
     {
