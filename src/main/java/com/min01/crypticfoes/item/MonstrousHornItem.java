@@ -1,11 +1,9 @@
 package com.min01.crypticfoes.item;
 
-import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
 import com.min01.crypticfoes.sound.CrypticSounds;
 import com.min01.crypticfoes.util.Screamer;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
@@ -77,10 +75,6 @@ public class MonstrousHornItem extends Item
 					{
 						pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
 					}
-				}
-				if(getStunCount(pStack) >= 10 && pEntity instanceof ServerPlayer serverPlayer)
-				{
-					CrypticCriteriaTriggers.STUNNING_SPEECH.trigger(serverPlayer);
 				}
 			}
 		}

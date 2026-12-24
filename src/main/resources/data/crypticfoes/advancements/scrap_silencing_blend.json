@@ -1,5 +1,5 @@
 {
-	"parent": "crypticfoes:use_silenced_blending",
+	"parent": "crypticfoes:use_silencing_blend",
 	"criteria": {
 		"scrap_silencing_blend": {
 			"trigger": "crypticfoes:item_used_on_silenced_block",
@@ -13,14 +13,7 @@
 					{
 						"condition": "minecraft:match_tool",
 						"predicate": {
-							"items": [
-								"minecraft:wooden_axe",
-								"minecraft:golden_axe",
-								"minecraft:stone_axe",
-								"minecraft:iron_axe",
-								"minecraft:diamond_axe",
-								"minecraft:netherite_axe"
-							]
+							"tag": "minecraft:axes"
 						}
 					}
 				]
@@ -30,7 +23,7 @@
 	"display": {
 		"announce_to_chat": true,
 		"description": {
-			"translate": "advancements.crypticfoes.scrap_silenced_blending.desc"
+			"translate": "advancements.crypticfoes.scrap_silencing_blend.desc"
 		},
 		"frame": "task",
 		"hidden": false,
@@ -39,7 +32,7 @@
 		},
 		"show_toast": true,
 		"title": {
-			"translate": "advancements.crypticfoes.scrap_silenced_blending.title"
+			"translate": "advancements.crypticfoes.scrap_silencing_blend.title"
 		}
 	},
 	"requirements": [
