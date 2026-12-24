@@ -48,6 +48,7 @@ public class EventHandlerForge
 			SoundEvent sound = holder.get();
 			if(sound == SoundEvents.BELL_BLOCK)
 			{
+				//this might be not good for performance;
 				float size = 40.0F;
 				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(pos, size, size, size), t -> t.isAnimationPlaying(3) && CommonUtil.distanceTo(t, pos) <= 40.0F);
 				for(HowlerEntity howler : list)
@@ -71,6 +72,7 @@ public class EventHandlerForge
 			String name = sound.getLocation().toString();
 			if(name.contains("goat_horn"))
 			{
+				//this might be not good for performance;
 				float size = 40.0F;
 				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(entity.position(), size, size, size), t -> t.isAnimationPlaying(3) && t.distanceTo(entity) <= 40.0F);
 				for(HowlerEntity howler : list)
@@ -89,10 +91,6 @@ public class EventHandlerForge
 		Level level = event.getLevel();
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
-		if(player.hasEffect(CrypticMobEffects.STUNNED.get()))
-		{
-			event.setCanceled(true);
-		}
 	}
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -103,6 +101,7 @@ public class EventHandlerForge
 		Entity entity = source.getEntity();
 		if(entity instanceof ServerPlayer player && living instanceof AbstractAnimatableMonster)
 		{
+			//force award since vanilla advancements are hardcoded;
 			CommonUtil.awardAdvancement(player, "minecraft:adventure/kill_a_mob");
 		}
 	}

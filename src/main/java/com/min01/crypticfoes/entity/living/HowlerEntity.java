@@ -5,6 +5,8 @@ import java.util.List;
 import com.min01.crypticfoes.api.ai.goal.LookAtTargetGoal;
 import com.min01.crypticfoes.api.ai.goal.MoveToTargetGoal;
 import com.min01.crypticfoes.api.animation.AdvancedAnimationState;
+import com.min01.crypticfoes.api.client.IModelPartPos;
+import com.min01.crypticfoes.api.client.ModelPartPos;
 import com.min01.crypticfoes.api.entity.CameraShakeEntity;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
@@ -53,7 +55,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.fluids.FluidType;
 
-public class HowlerEntity extends AbstractAnimatableMonster
+public class HowlerEntity extends AbstractAnimatableMonster implements IModelPartPos
 {
 	private static final EntityDataAccessor<BlockPos> SLEEP_POS = SynchedEntityData.defineId(HowlerEntity.class, EntityDataSerializers.BLOCK_POS);
 
@@ -70,6 +72,8 @@ public class HowlerEntity extends AbstractAnimatableMonster
 	public final AdvancedAnimationState flyEndAnimationState = new AdvancedAnimationState(this);
 	public final AnimationState blinkAnimationState = new AnimationState();
 
+	protected final ModelPartPos modelPartPos = new ModelPartPos();
+	
 	//transient data;
 	private int ambientTick;
 	private int targetTick;
@@ -176,8 +180,7 @@ public class HowlerEntity extends AbstractAnimatableMonster
 		//target is invalid;
 		if(this.getTarget() == null || !this.getTarget().isAlive())
 		{
-			//200;
-    		if(this.targetTick++ >= 10)
+    		if(this.targetTick++ >= 200)
     		{
     			this.targetTick = 0;
     			if(!this.level.canSeeSky(this.blockPosition()) && this.onGround() && !this.isAnimationPlaying())
@@ -215,16 +218,9 @@ public class HowlerEntity extends AbstractAnimatableMonster
 		this.flyAnimationState.animateWhen(this.isAnimationPlaying(8), this.tickCount);
 		this.flyEndAnimationState.animateWhen(this.isAnimationPlaying(9), this.tickCount);
 
-		if(this.isAlive())
+		if(this.ambientTick-- <= 0)
 		{
-			//same logic with ambient sound playing;
-			if(this.random.nextInt(1000) < this.ambientTick++)
-			{
-				this.ambientTick = -this.getAmbientSoundInterval();
-				//stop before start;
-	    		this.blinkAnimationState.stop();
-				this.blinkAnimationState.startIfStopped(this.tickCount);
-			}
+    		this.blinkAnimationState.stop();
 		}
     }
     
@@ -317,6 +313,17 @@ public class HowlerEntity extends AbstractAnimatableMonster
     	return super.isPushedByFluid(type);
     }
     
+    @Override
+    public void playAmbientSound()
+    {
+    	super.playAmbientSound();
+    	if(this.ambientTick <= 0)
+    	{
+    		this.ambientTick = 10;
+			this.blinkAnimationState.startIfStopped(this.tickCount);
+    	}
+    }
+    
     //no fall damage;
     @Override
     protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos)
@@ -400,6 +407,12 @@ public class HowlerEntity extends AbstractAnimatableMonster
     {
     	super.readAdditionalSaveData(pCompound);
     	this.setSleepPos(NbtUtils.readBlockPos(pCompound.getCompound("SleepPos")));
+    }
+    
+    @Override
+    public ModelPartPos getModelPartPos()
+    {
+    	return this.modelPartPos;
     }
     
     public void awake()

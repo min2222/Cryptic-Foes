@@ -10,6 +10,7 @@
 		"MixinMobEffectInstance"
 	],
 	"client": [
+		"LivingEntityRendererInvoker"
 	],
 	"server": [
 	],

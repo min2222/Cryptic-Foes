@@ -3,6 +3,7 @@ package com.min01.crypticfoes.entity.ai.goal;
 import java.util.EnumSet;
 
 import com.min01.crypticfoes.api.ai.goal.AbstractAnimationGoal;
+import com.min01.crypticfoes.api.client.ModelPartPos;
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
@@ -32,9 +33,10 @@ public class HowlerRoarGoal extends AbstractAnimationGoal<HowlerEntity>
 		super.tick();
 		if(this.getPassedTick() >= this.getDelay() && this.mob.getAnimationTick() >= 23) 
     	{
+			ModelPartPos modelPartPos = this.mob.getModelPartPos();
 			HowlerScreamEntity scream = new HowlerScreamEntity(CrypticEntities.HOWLER_SCREAM.get(), this.mob.level);
 			scream.setOwner(this.mob);
-			scream.setPos(this.mob.getEyePosition());
+			scream.setPos(modelPartPos.getPos("head"));
 			scream.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYHeadRot(), 0.0F, 0.8F, 1.0F);
 			scream.setNoGravity(true);
 			this.mob.level.addFreshEntity(scream);

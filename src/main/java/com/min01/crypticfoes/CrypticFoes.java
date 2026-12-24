@@ -10,6 +10,7 @@ import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.misc.CrypticCreativeModeTabs;
 import com.min01.crypticfoes.misc.CrypticEntityDataSerializers;
 import com.min01.crypticfoes.misc.CrypticPaintingVariants;
+import com.min01.crypticfoes.network.CrypticNetwork;
 import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
 
@@ -40,6 +41,7 @@ public class CrypticFoes
 		CrypticPaintingVariants.PAINTING_VARIANTS.register(bus);
 		CrypticEnchantments.ENCHANTMENTS.register(bus);
 		
+		CrypticNetwork.registerMessages();
 		ctx.registerConfig(Type.COMMON, CrypticConfig.CONFIG_SPEC, "crypticfoes.toml");
 	}
 	
