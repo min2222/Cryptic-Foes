@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class SilencingBlendItem extends Item
 {
@@ -21,7 +22,8 @@ public class SilencingBlendItem extends Item
 		Level level = pContext.getLevel();
 		Player player = pContext.getPlayer();
 		ItemStack stack = pContext.getItemInHand();
-		BlockPos pos = pContext.getClickedPos();
+		BlockPos blockPos = pContext.getClickedPos();
+		BlockState blockState = level.getBlockState(blockPos);
 		//TODO silencing block;
 		return super.useOn(pContext);
 	}

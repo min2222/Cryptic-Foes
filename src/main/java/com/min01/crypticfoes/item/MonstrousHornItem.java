@@ -53,10 +53,10 @@ public class MonstrousHornItem extends Item
 		int charge = getHornCharge(pStack);
 		if(isScreaming(pStack))
 		{
-			int screamTick = getScreamTick(pStack);
-			if(!pIsSelected || screamTick >= charge * 6)
+			int screamingTick = getScreamingTick(pStack);
+			if(!pIsSelected || screamingTick >= charge * 6)
 			{
-				setScreamTick(pStack, 0);
+				setScreamingTick(pStack, 0);
 				setHornCharge(pStack, 0);
 				setStunCount(pStack, 0);
 				setScreaming(pStack, false);
@@ -67,8 +67,8 @@ public class MonstrousHornItem extends Item
 			}
 			else
 			{
-				setScreamTick(pStack, screamTick + 1);
-				if(screamTick % 2 == 0)
+				setScreamingTick(pStack, screamingTick + 1);
+				if(screamingTick % 2 == 0)
 				{
 					Screamer.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
 					if(pLevel.random.nextFloat() <= 0.5F)
@@ -132,16 +132,16 @@ public class MonstrousHornItem extends Item
         tag.putInt("StunCount", tick);
     }
     
-    public static int getScreamTick(ItemStack stack)
+    public static int getScreamingTick(ItemStack stack)
     {
         CompoundTag tag = stack.getOrCreateTag();
-        return tag.getInt("ScreamTick");
+        return tag.getInt("ScreamingTick");
     }
 
-    public static void setScreamTick(ItemStack stack, int tick)
+    public static void setScreamingTick(ItemStack stack, int tick)
     {
         CompoundTag tag = stack.getOrCreateTag();
-        tag.putInt("ScreamTick", tick);
+        tag.putInt("ScreamingTick", tick);
     }
 	
     public static int getHornCharge(ItemStack stack)
