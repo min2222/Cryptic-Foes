@@ -58,10 +58,10 @@ public class ScreamerModel extends Model implements IAnimatableModel<ScreamerBlo
 	}
 
 	@Override
-	public void setupAnim(ScreamerBlockEntity blockEntity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch)
+	public void setupAnim(ScreamerBlockEntity blockEntity, float pAgeInTicks)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(blockEntity.screamAnimationState, ScreamerAnimation.SCREAM, ageInTicks);
+		this.animate(blockEntity.screamAnimationState, ScreamerAnimation.SCREAM, pAgeInTicks);
 	}
 
 	@Override

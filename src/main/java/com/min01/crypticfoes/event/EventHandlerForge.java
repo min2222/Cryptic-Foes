@@ -1,9 +1,12 @@
 package com.min01.crypticfoes.event;
 
+import java.util.List;
+
 import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
+import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.tags.CrypticItemTags;
 import com.min01.crypticfoes.util.Screamer;
 
@@ -11,12 +14,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.PlayLevelSoundEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
@@ -29,24 +35,53 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandlerForge 
 {
+	//TODO silencing blend
 	@SubscribeEvent
 	public static void onPlayLevelSoundAtPosition(PlayLevelSoundEvent.AtPosition event)
 	{
-		Holder<SoundEvent> sound = event.getSound();
 		Level level = event.getLevel();
-		BlockPos blockPos = BlockPos.containing(event.getPosition());
-		//TODO silencing blend and howler awake;
+		Holder<SoundEvent> holder = event.getSound();
+		Vec3 pos = event.getPosition();
+		
+		if(holder != null);
+		{
+			SoundEvent sound = holder.get();
+			if(sound == SoundEvents.BELL_BLOCK)
+			{
+				float size = 40.0F;
+				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(pos, size, size, size), t -> t.isAnimationPlaying(3) && CommonUtil.distanceTo(t, pos) <= 40.0F);
+				for(HowlerEntity howler : list)
+				{
+					howler.awake();
+				}
+			}
+		}
 	}
 	
 	@SubscribeEvent
 	public static void onPlayLevelSoundAtEntity(PlayLevelSoundEvent.AtEntity event)
 	{
-		Holder<SoundEvent> sound = event.getSound();
 		Level level = event.getLevel();
-		BlockPos blockPos = event.getEntity().blockPosition();
-		//TODO howler awake;
+		Holder<SoundEvent> holder = event.getSound();
+		Entity entity = event.getEntity();
+		
+		if(holder != null);
+		{
+			SoundEvent sound = holder.get();
+			String name = sound.getLocation().toString();
+			if(name.contains("goat_horn"))
+			{
+				float size = 40.0F;
+				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(entity.position(), size, size, size), t -> t.isAnimationPlaying(3) && t.distanceTo(entity) <= 40.0F);
+				for(HowlerEntity howler : list)
+				{
+					howler.awake();
+				}
+			}
+		}
 	}
-	
+
+	//TODO silencing blend scrapping with axe;
 	@SubscribeEvent
 	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
 	{
@@ -58,7 +93,6 @@ public class EventHandlerForge
 		{
 			event.setCanceled(true);
 		}
-		//TODO silencing blend scrapping with axe;
 	}
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST)

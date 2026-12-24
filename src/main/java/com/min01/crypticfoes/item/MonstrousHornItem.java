@@ -61,6 +61,7 @@ public class MonstrousHornItem extends Item
 				setScreamTick(pStack, 0);
 				setHornCharge(pStack, 0);
 				setStunCount(pStack, 0);
+				setScreaming(pStack, false);
 				if(pEntity instanceof Player player)
 				{
 					player.getCooldowns().addCooldown(this, 140);
@@ -122,7 +123,7 @@ public class MonstrousHornItem extends Item
     public static void setScreaming(ItemStack stack, boolean value)
     {
         CompoundTag tag = stack.getOrCreateTag();
-        tag.putBoolean("isScream", value);
+        tag.putBoolean("isScreaming", value);
     }
     
     public static int getStunCount(ItemStack stack)

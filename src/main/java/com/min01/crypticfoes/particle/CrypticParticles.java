@@ -1,6 +1,7 @@
 package com.min01.crypticfoes.particle;
 
 import com.min01.crypticfoes.CrypticFoes;
+import com.min01.crypticfoes.api.particle.OverrideParticleOption;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.particles.BlockParticleOption;
@@ -14,12 +15,17 @@ public class CrypticParticles
 {
 	public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, CrypticFoes.MOD_ID);
 	
-	public static final RegistryObject<SimpleParticleType> BRANCHER_EXPLOSION = PARTICLES.register("brancher_explosion", () -> new SimpleParticleType(false));
-	public static final RegistryObject<SimpleParticleType> BRANCHER_EXPLOSION_SEED = PARTICLES.register("brancher_explosion_seed", () -> new SimpleParticleType(false));
 	public static final RegistryObject<SimpleParticleType> SILENCING = PARTICLES.register("silencing", () -> new SimpleParticleType(false));
-	public static final RegistryObject<SimpleParticleType> HOWLER_SHOCKWAVE = PARTICLES.register("howler_shockwave", () -> new SimpleParticleType(false));
 	public static final RegistryObject<SimpleParticleType> STUNNED = PARTICLES.register("stunned", () -> new SimpleParticleType(false));
-	
+
+	public static final RegistryObject<ParticleType<OverrideParticleOption>> HOWLER_SHOCKWAVE = PARTICLES.register("howler_shockwave", () -> new ParticleType<OverrideParticleOption>(false, OverrideParticleOption.DESERIALIZER) 
+	{
+        @Override
+        public Codec<OverrideParticleOption> codec()
+        {
+            return OverrideParticleOption.codec(HOWLER_SHOCKWAVE.get());
+        }
+    });
 	public static final RegistryObject<ParticleType<BlockParticleOption>> DUST_PILLAR = PARTICLES.register("dust_pillar", () -> new ParticleType<BlockParticleOption>(false, BlockParticleOption.DESERIALIZER) 
 	{
         @Override

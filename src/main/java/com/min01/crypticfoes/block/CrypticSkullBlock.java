@@ -42,7 +42,7 @@ public class CrypticSkullBlock extends SkullBlock
 	{
 		if(pLevel.isClientSide && pState.is(CrypticBlocks.HOWLER_HEAD.get())) 
 		{
-			return createTickerHelper(pBlockEntityType, CrypticBlockEntities.CRYPTIC_SKULL.get(), CrypticSkullBlockEntity::update);
+			return createTickerHelper(pBlockEntityType, CrypticBlockEntities.CRYPTIC_SKULL.get(), CrypticSkullBlockEntity::tick);
 		}
 		return null;
 	}

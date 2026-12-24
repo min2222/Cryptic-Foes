@@ -38,7 +38,7 @@ public class ScreamerRenderer implements BlockEntityRenderer<ScreamerBlockEntity
 		this.rotate(blockState.getValue(BlockStateProperties.HORIZONTAL_FACING), pPoseStack);
 		pPoseStack.scale(-1.0F, -1.0F, 1.0F);
 		pPoseStack.translate(0.0F, -1.0F, 0.0F);
-		this.model.setupAnim(pBlockEntity, 0, 0, pPartialTick + pBlockEntity.tickCount, 0, 0);
+		this.model.setupAnim(pBlockEntity, pPartialTick + pBlockEntity.tickCount);
 		if(blockState.getValue(ScreamerBlock.CHARGED))
 		{
 			this.model.renderToBuffer(pPoseStack, pBuffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE_CHARGED)), pPackedLight, pPackedOverlay, 1.0F, 1.0F, 1.0F, 1.0F);

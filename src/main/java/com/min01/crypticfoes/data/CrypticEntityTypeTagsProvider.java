@@ -11,6 +11,7 @@ import com.min01.crypticfoes.tags.CrypticEntityTypeTags;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 
 public class CrypticEntityTypeTagsProvider extends EntityTypeTagsProvider
@@ -25,5 +26,8 @@ public class CrypticEntityTypeTagsProvider extends EntityTypeTagsProvider
 	{
 		//cryptic foes;
 		this.tag(CrypticEntityTypeTags.RESIST_TO_STUN).add(CrypticEntities.HOWLER.get());
+		
+		//vanilla;
+		this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).add(CrypticEntities.HOWLER.get());
 	}
 }

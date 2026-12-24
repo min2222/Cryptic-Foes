@@ -12,21 +12,18 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CrypticSkullBlockEntity extends SkullBlockEntity
 {
-	public int tickCount;
 	public final AnimationState blinkAnimationState = new AnimationState();
+	public int tickCount;
 	
 	public CrypticSkullBlockEntity(BlockPos pPos, BlockState pBlockState)
 	{
 		super(pPos, pBlockState);
 	}
 
-	public static void update(Level level, BlockPos pos, BlockState state, CrypticSkullBlockEntity block)
+	public static void tick(Level level, BlockPos pos, BlockState state, CrypticSkullBlockEntity block)
 	{
-		if(level.isClientSide)
-		{
-			block.tickCount++;
-			block.blinkAnimationState.animateWhen(level.hasNeighborSignal(pos), block.tickCount);
-		}
+		block.tickCount++;
+		block.blinkAnimationState.animateWhen(level.hasNeighborSignal(pos), block.tickCount);
 	}
 	
 	@Override

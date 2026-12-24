@@ -46,7 +46,7 @@ public class CrypticWallSkullBlock extends WallSkullBlock
 	{
 		if(pLevel.isClientSide && pState.is(CrypticBlocks.HOWLER_WALL_HEAD.get())) 
 		{
-			return createTickerHelper(pBlockEntityType, CrypticBlockEntities.CRYPTIC_SKULL.get(), CrypticSkullBlockEntity::update);
+			return createTickerHelper(pBlockEntityType, CrypticBlockEntities.CRYPTIC_SKULL.get(), CrypticSkullBlockEntity::tick);
 		}
 		return null;
 	}

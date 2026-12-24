@@ -3,6 +3,7 @@ package com.min01.crypticfoes.particle;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import com.min01.crypticfoes.api.particle.OverrideParticleOption;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
@@ -13,7 +14,6 @@ import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.client.particle.TextureSheetParticle;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -96,7 +96,7 @@ public class HowlerShockwaveParticle extends TextureSheetParticle
 	}
 	
 	@OnlyIn(Dist.CLIENT)
-	public static class Provider implements ParticleProvider<SimpleParticleType>
+	public static class Provider implements ParticleProvider<OverrideParticleOption>
 	{
 		private final SpriteSet sprites;
 
@@ -106,9 +106,9 @@ public class HowlerShockwaveParticle extends TextureSheetParticle
 		}
 		
 		@Override
-		public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed)
+		public Particle createParticle(OverrideParticleOption pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed)
 		{
-			return new HowlerShockwaveParticle(pLevel, pX, pY, pZ, (int) pXSpeed, this.sprites);
+			return new HowlerShockwaveParticle(pLevel, pX, pY, pZ, pType.getLifeTime(), this.sprites);
 		}
 	}
 }

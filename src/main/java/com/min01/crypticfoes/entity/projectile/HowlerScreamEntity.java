@@ -64,8 +64,10 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 		List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(this.getScreamScale()), this::canHit);
 		list.forEach(t -> 
 		{
-			this.addStunCount();
-			t.addEffect(new MobEffectInstance(CrypticMobEffects.STUNNED.get(), this.getStunDuration()));
+			if(t.addEffect(new MobEffectInstance(CrypticMobEffects.STUNNED.get(), this.getStunDuration())))
+			{
+				this.addStunCount();
+			}
 		});
 	}
 	

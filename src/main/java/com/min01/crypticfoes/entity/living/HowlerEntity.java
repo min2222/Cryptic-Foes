@@ -1,24 +1,31 @@
 package com.min01.crypticfoes.entity.living;
 
+import java.util.List;
+
 import com.min01.crypticfoes.api.ai.goal.LookAtTargetGoal;
 import com.min01.crypticfoes.api.ai.goal.MoveToTargetGoal;
 import com.min01.crypticfoes.api.animation.AdvancedAnimationState;
+import com.min01.crypticfoes.api.entity.CameraShakeEntity;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
+import com.min01.crypticfoes.api.particle.OverrideParticleOption;
 import com.min01.crypticfoes.api.util.AnimalUtil;
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerRoarGoal;
 import com.min01.crypticfoes.item.CrypticItems;
+import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
@@ -27,9 +34,12 @@ import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
+import net.minecraft.world.entity.ai.control.LookControl;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -41,6 +51,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.fluids.FluidType;
 
 public class HowlerEntity extends AbstractAnimatableMonster
 {
@@ -66,6 +77,7 @@ public class HowlerEntity extends AbstractAnimatableMonster
 	public HowlerEntity(EntityType<? extends Monster> pEntityType, Level pLevel) 
 	{
 		super(pEntityType, pLevel);
+		this.lookControl = new HowlerLookControl(this);
 	}
 	
     public static AttributeSupplier.Builder createAttributes()
@@ -98,19 +110,79 @@ public class HowlerEntity extends AbstractAnimatableMonster
     	super.defineSynchedData();
     	this.entityData.define(SLEEP_POS, BlockPos.ZERO);
     }
+    
+    @Override
+    public void tick()
+    {
+    	super.tick();
 
+    	//roar, sleeping;
+    	if(this.isAnimationPlaying(2))
+    	{
+    		CommonUtil.syncBodyToHead(this);
+    	}
+    	
+		//fly start;
+		if(this.isAnimationPlaying(7))
+		{
+			//prevent moving;
+			this.getNavigation().stop();
+		}
+		
+		//flying;
+		if(this.isAnimationPlaying(8))
+		{
+			//prevent moving;
+			this.getNavigation().stop();
+			
+			this.addDeltaMovement(new Vec3(0.0F, 0.05F, 0.0F));
+			if(this.tickCount % 20 == 0)
+			{
+        		this.playSound(CrypticSounds.HOWLER_FLY.get());
+			}
+
+			//collision above;
+			if(this.verticalCollision && !this.verticalCollisionBelow)
+			{
+    			//fly end;
+				this.setAnimationState(9);
+				this.setAnimationTick(CommonUtil.convertToTick(1.75F));
+			}
+		}
+		
+		//falling;
+		if(this.isAnimationPlaying(5))
+		{
+			if(this.onGround())
+			{
+				//land;
+	    		this.land();
+			}
+		}
+		
+		//debug;
+		/*if(this.isAnimationPlaying(3))
+		{
+			double size = 15.0D / 2.0D;
+			BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
+			AABB aabb = new AABB(this.getX() - size, groundPos.getY(), this.getZ() - size, this.getX() + size, this.getSleepPos().getY(), this.getZ() + size);
+			CommonUtil.spawnDebugParticle(this.level, aabb);
+		}*/
+    }
+    
     @Override
     protected void customServerAiStep()
     {
 		//target is invalid;
 		if(this.getTarget() == null || !this.getTarget().isAlive())
 		{
+			//200;
     		if(this.targetTick++ >= 10)
     		{
     			this.targetTick = 0;
     			if(!this.level.canSeeSky(this.blockPosition()) && this.onGround() && !this.isAnimationPlaying())
     			{
-    	   			BlockPos ceilingPos = GroundPos.getCeilingPos(this.level, this.getX(), this.getY(), this.getZ()).below();
+    	   			BlockPos ceilingPos = GroundPos.getCeilingPos(this.level, this.position()).above();
         			if(!this.level.canSeeSky(ceilingPos) && CommonUtil.verticalDistanceTo(this.getY(), ceilingPos.getY()) >= 8.0F)
         			{
             			this.setSleepPos(ceilingPos);
@@ -124,41 +196,13 @@ public class HowlerEntity extends AbstractAnimatableMonster
         			}
     			}
     		}
-    		
-    		//flying;
-    		if(this.isAnimationPlaying(8))
-    		{
-    			this.addDeltaMovement(new Vec3(0.0F, 0.05F, 0.0F));
-    			if(this.tickCount % 20 == 0)
-    			{
-            		this.playSound(CrypticSounds.HOWLER_FLY.get());
-    			}
-
-    			//collision above;
-    			if(this.verticalCollision && !this.verticalCollisionBelow)
-    			{
-        			//fly end;
-    				this.setAnimationState(9);
-    				this.setAnimationTick(CommonUtil.convertToTick(1.75F));
-    			}
-    		}
-		}
-		//falling;
-		else if(this.isAnimationPlaying(5))
-		{
-			if(this.onGround())
-			{
-				//land;
-				this.setAnimationState(6);
-				this.setAnimationTick(CommonUtil.convertToTick(2.125F));
-			}
 		}
     }
     
     @Override
     public void onAnimationTick()
     {
-    	float threshold = 1.0E-1F;
+    	double threshold = 2.5000003E-5D;
 		this.idleAnimationState.animateWhen(!this.isAnimationPlaying() && !CommonUtil.isMoving(this, threshold), this.tickCount);
 		this.walkAnimationState.animateWhen(!this.isAnimationPlaying() && CommonUtil.isMoving(this, threshold), this.tickCount);
 		this.punchAnimationState.animateWhen(this.isAnimationPlaying(1), this.tickCount);
@@ -173,9 +217,10 @@ public class HowlerEntity extends AbstractAnimatableMonster
 
 		if(this.isAlive())
 		{
+			//same logic with ambient sound playing;
 			if(this.random.nextInt(1000) < this.ambientTick++)
 			{
-				this.ambientTick = this.getAmbientSoundInterval();
+				this.ambientTick = -this.getAmbientSoundInterval();
 				//stop before start;
 	    		this.blinkAnimationState.stop();
 				this.blinkAnimationState.startIfStopped(this.tickCount);
@@ -231,8 +276,6 @@ public class HowlerEntity extends AbstractAnimatableMonster
     	//sleeping, awake, flying, fly end;
     	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(4) || this.isAnimationPlaying(8) || this.isAnimationPlaying(9))
     	{
-    		//prevent moving in horizontal;
-    		pTravelVector = new Vec3(0.0F, pTravelVector.y, 0.0F);
     		AnimalUtil.travel(this, pTravelVector, 0.1F);
     		return;
     	}
@@ -243,11 +286,35 @@ public class HowlerEntity extends AbstractAnimatableMonster
     public boolean hurt(DamageSource pSource, float pAmount) 
     {
     	//punch, roar, land;
-    	if(this.isAnimationPlaying(1) || this.isAnimationPlaying(3) || this.isAnimationPlaying(6))
+    	if(this.isAnimationPlaying(1) || this.isAnimationPlaying(2) || this.isAnimationPlaying(6))
     	{
     		pAmount *= 0.5F;
     	}
     	return super.hurt(pSource, pAmount);
+    }
+    
+    //prevent being pushed;
+    @Override
+    public void push(double pX, double pY, double pZ)
+    {
+    	//sleeping, awake, fly start, flying, fly end;
+    	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(4) || this.isAnimationPlaying(7) || this.isAnimationPlaying(8) || this.isAnimationPlaying(9))
+    	{
+    		return;
+    	}
+    	super.push(pX, pY, pZ);
+    }
+
+    //prevent being pushed by fluid;
+    @Override
+    public boolean isPushedByFluid(FluidType type)
+    {
+    	//sleeping, awake, fly start, flying, fly end;
+    	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(4) || this.isAnimationPlaying(7) || this.isAnimationPlaying(8) || this.isAnimationPlaying(9))
+    	{
+    		return false;
+    	}
+    	return super.isPushedByFluid(type);
     }
     
     //no fall damage;
@@ -283,23 +350,7 @@ public class HowlerEntity extends AbstractAnimatableMonster
     @Override
     public boolean canMoveToTarget()
     {
-    	//sleeping, falling, flying;
-    	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(5) || this.isAnimationPlaying(8))
-    	{
-    		return false;
-    	}
-    	return super.canMoveToTarget();
-    }
-    
-    @Override
-    public boolean canUse()
-    {
-    	//sleeping, falling, flying;
-    	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(5) || this.isAnimationPlaying(8))
-    	{
-    		return false;
-    	}
-    	return super.canUse();
+    	return !this.isAnimationPlaying();
     }
     
     @Override
@@ -332,6 +383,12 @@ public class HowlerEntity extends AbstractAnimatableMonster
     }
     
     @Override
+    protected BodyRotationControl createBodyControl()
+    {
+    	return new HowlerBodyRotationControl(this);
+    }
+    
+    @Override
     public void addAdditionalSaveData(CompoundTag pCompound) 
     {
     	super.addAdditionalSaveData(pCompound);
@@ -343,6 +400,42 @@ public class HowlerEntity extends AbstractAnimatableMonster
     {
     	super.readAdditionalSaveData(pCompound);
     	this.setSleepPos(NbtUtils.readBlockPos(pCompound.getCompound("SleepPos")));
+    }
+    
+    public void awake()
+    {
+    	this.targetTick = 0;
+    	
+		//sleeping;
+		if(this.isAnimationPlaying(3))
+		{
+			//awake;
+			this.setAnimationState(4);
+			this.setAnimationTick(CommonUtil.convertToTick(3.3333F));
+		}
+    }
+    
+    public void land()
+    {
+		//land;
+		this.setAnimationState(6);
+		this.setAnimationTick(CommonUtil.convertToTick(2.125F));
+		
+		//shockwave;
+    	CameraShakeEntity.cameraShake(this.level, this.position(), 15.0F, 0.25F, 0, 20);
+    	this.playSound(CrypticSounds.HOWLER_LAND.get(), 4.0F, 1.0F);
+    	List<LivingEntity> list = this.level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(3.0F), t -> !(t instanceof HowlerEntity));
+    	list.forEach(t -> 
+    	{
+    		Vec3 motion = CommonUtil.getVectorToward(this.position(), t.position().add(0.0F, 1.0F, 0.0F), 1.0F);
+    		t.push(motion.x, motion.y, motion.z);
+    		t.hurtMarked = true;
+    	});
+    	if(this.level instanceof ServerLevel serverLevel)
+    	{
+    		serverLevel.sendParticles(new BlockParticleOption(CrypticParticles.DUST_PILLAR.get(), this.getBlockStateOn()), this.getX(), this.getY(), this.getZ(), 50, 1.0F, 0.0F, 1.0F, 0.0F);
+    		serverLevel.sendParticles(new OverrideParticleOption(CrypticParticles.HOWLER_SHOCKWAVE.get(), 20), this.getX(), this.getY() + 0.01F, this.getZ(), 1, 0.0F, 0.0F, 0.0F, 0.0F);
+    	}
     }
     
     public void setSleepPos(BlockPos value)
@@ -360,5 +453,41 @@ public class HowlerEntity extends AbstractAnimatableMonster
     	BlockPos ceilingPos = GroundPos.getCeilingPos(pLevel, pPos.getX(), pPos.getY(), pPos.getZ());
     	float dist = CommonUtil.verticalDistanceTo(pPos.getY(), ceilingPos.getY());
     	return !pLevel.getBiome(pPos).is(Biomes.DEEP_DARK) && pPos.getY() < 0 && dist >= 8.0F && !pLevel.canSeeSky(ceilingPos) && !pLevel.canSeeSky(pPos) && pLevel.getDifficulty() != Difficulty.PEACEFUL && isDarkEnoughToSpawn(pLevel, pPos, pRandom) && checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom);
+    }
+    
+    public class HowlerBodyRotationControl extends BodyRotationControl
+    {
+		public HowlerBodyRotationControl(Mob pMob)
+		{
+			super(pMob);
+		}
+    	
+		@Override
+		public void clientTick()
+		{
+			//sleeping, fly start, flying;
+			if(!HowlerEntity.this.isAnimationPlaying(3) && !HowlerEntity.this.isAnimationPlaying(7) && !HowlerEntity.this.isAnimationPlaying(8))
+			{
+				super.clientTick();
+			}
+		}
+    }
+    
+    public class HowlerLookControl extends LookControl
+    {
+		public HowlerLookControl(Mob pMob)
+		{
+			super(pMob);
+		}
+    	
+		@Override
+		public void tick()
+		{
+			//sleeping, fly start, flying;
+			if(!HowlerEntity.this.isAnimationPlaying(3) && !HowlerEntity.this.isAnimationPlaying(7) && !HowlerEntity.this.isAnimationPlaying(8))
+			{
+				super.tick();
+			}
+		}
     }
 }
