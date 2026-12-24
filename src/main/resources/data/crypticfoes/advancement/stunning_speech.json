@@ -14,10 +14,10 @@
 								"predicate": {
 									"equipment": {
 										"mainhand": {
-											"items": [
-												"crypticfoes:monstrous_horn"
-											],
-											"nbt": "{StunCount:10}"
+											"items": "crypticfoes:monstrous_horn",
+											"predicates": {
+												"crypticfoes:stun_count": 10
+											}
 										}
 									}
 								}
@@ -28,10 +28,10 @@
 								"predicate": {
 									"equipment": {
 										"offhand": {
-											"items": [
-												"crypticfoes:monstrous_horn"
-											],
-											"nbt": "{StunCount:10}"
+											"items": "crypticfoes:monstrous_horn",
+											"predicates": {
+												"crypticfoes:stun_count": 10
+											}
 										}
 									}
 								}
@@ -50,7 +50,7 @@
 		"frame": "challenge",
 		"hidden": false,
 		"icon": {
-			"item": "crypticfoes:monstrous_horn"
+			"id": "crypticfoes:monstrous_horn"
 		},
 		"show_toast": true,
 		"title": {

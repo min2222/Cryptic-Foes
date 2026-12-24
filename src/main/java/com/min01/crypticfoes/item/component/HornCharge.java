@@ -14,10 +14,10 @@ public record HornCharge(boolean isScreaming, int screamingTick, int hornCharge,
 	public static final HornCharge DEFAULT = new HornCharge(false, 0, 0, 0);
 	
 	public static final Codec<HornCharge> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			Codec.BOOL.fieldOf("isScreaming").forGetter(HornCharge::isScreaming), 
-			Codec.INT.fieldOf("screamingTick").forGetter(HornCharge::screamingTick), 
-			Codec.INT.fieldOf("hornCharge").forGetter(HornCharge::hornCharge), 
-			Codec.INT.fieldOf("stunCount").forGetter(HornCharge::stunCount)).apply(instance, HornCharge::new));
+			Codec.BOOL.fieldOf("is_screaming").forGetter(HornCharge::isScreaming), 
+			Codec.INT.fieldOf("screaming_tick").forGetter(HornCharge::screamingTick), 
+			Codec.INT.fieldOf("horn_charge").forGetter(HornCharge::hornCharge), 
+			Codec.INT.fieldOf("stun_count").forGetter(HornCharge::stunCount)).apply(instance, HornCharge::new));
 	
 	public static final StreamCodec<ByteBuf, HornCharge> STREAM_CODEC = StreamCodec.composite(
 			ByteBufCodecs.BOOL, HornCharge::isScreaming, 

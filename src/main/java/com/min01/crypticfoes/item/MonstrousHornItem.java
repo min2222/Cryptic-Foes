@@ -44,7 +44,7 @@ public class MonstrousHornItem extends Item
 			int charge = hornCharge.hornCharge();
 			if(charge < 6)
 			{
-				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setHornCharge(charge + 1));
+				stack.set(CrypticDataComponentTypes.HORN_CHARGE, hornCharge.setHornCharge(charge + 1));
 				livingEntity.playSound(CrypticSounds.MONSTROUS_HORN_INHALE.get(), 1.0F, charge / 2.0F);
 			}
 		}
@@ -60,7 +60,7 @@ public class MonstrousHornItem extends Item
 			int screamingTick = hornCharge.screamingTick();
 			if(!pIsSelected || screamingTick >= charge * 6)
 			{
-				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> new HornCharge(false, 0, 0, 0));
+				stack.set(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT);
 				if(pEntity instanceof Player player)
 				{
 					player.getCooldowns().addCooldown(this, 140);
@@ -68,7 +68,7 @@ public class MonstrousHornItem extends Item
 			}
 			else
 			{
-				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setScreamingTick(screamingTick + 1));
+				stack.set(CrypticDataComponentTypes.HORN_CHARGE, hornCharge.setScreamingTick(screamingTick + 1));
 				if(screamingTick % 2 == 0)
 				{
 					Screamer.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
@@ -87,7 +87,7 @@ public class MonstrousHornItem extends Item
 		HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
 		if(hornCharge.hornCharge() > 0)
 		{
-			stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setScreaming(true));
+			stack.set(CrypticDataComponentTypes.HORN_CHARGE, hornCharge.setScreaming(true));
 		}
 	}
 	

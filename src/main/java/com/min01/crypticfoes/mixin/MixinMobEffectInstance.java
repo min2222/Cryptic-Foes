@@ -20,7 +20,7 @@ public class MixinMobEffectInstance
 	private Holder<MobEffect> effect;
 	
 	@ModifyReturnValue(method = "isVisible", at = @At("RETURN"))
-	private boolean isVisible(boolean original)
+	private boolean crypticfoes$isVisible(boolean original)
 	{
 		//for custom particle;
 		if(this.effect == CrypticMobEffects.STUNNED)

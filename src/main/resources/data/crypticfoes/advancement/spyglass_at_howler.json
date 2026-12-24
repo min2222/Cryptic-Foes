@@ -5,9 +5,7 @@
 			"trigger": "minecraft:using_item",
 			"conditions": {
 				"item": {
-					"items": [
-						"minecraft:spyglass"
-					]
+					"items": "minecraft:spyglass"
 				},
 				"player": [
 					{
@@ -34,7 +32,7 @@
 		"frame": "task",
 		"hidden": false,
 		"icon": {
-			"item": "minecraft:spyglass"
+			"id": "minecraft:spyglass"
 		},
 		"show_toast": true,
 		"title": {

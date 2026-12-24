@@ -87,7 +87,7 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 			{
 				HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
 				int stunCount = hornCharge.stunCount();
-				stack.update(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT, t -> t.setStunCount(stunCount + 1));
+				stack.set(CrypticDataComponentTypes.HORN_CHARGE, hornCharge.setStunCount(stunCount + 1));
 			}
 		}
 	}

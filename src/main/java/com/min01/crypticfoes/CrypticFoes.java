@@ -1,5 +1,6 @@
 package com.min01.crypticfoes;
 
+import com.min01.crypticfoes.advancements.CrypticItemSubPredicateTypes;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
 import com.min01.crypticfoes.config.CrypticConfig;
@@ -35,6 +36,7 @@ public class CrypticFoes
 		CrypticParticles.PARTICLES.register(bus);
 		CrypticSounds.SOUNDS.register(bus);
 		CrypticDataComponentTypes.DATA_COMPONENT_TYPES.register(bus);
+		CrypticItemSubPredicateTypes.ITEM_SUB_PREDICATE_TYPES.register(bus);
 		
 		container.registerConfig(Type.COMMON, CrypticConfig.CONFIG_SPEC, "crypticfoes.toml");
 	}
