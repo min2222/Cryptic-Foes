@@ -64,7 +64,7 @@ public class HowlerShockwaveParticle extends TextureSheetParticle
 	@Override
 	public void render(VertexConsumer buffer, Camera renderInfo, float partialTicks)
 	{
-		Quaternionf quaternionf = Axis.XP.rotationDegrees(90.0F);
+		Quaternionf quaternionf = Axis.XN.rotationDegrees(90.0F);
 		this.renderRotatedQuad(buffer, renderInfo, quaternionf, partialTicks);
 	}
 
