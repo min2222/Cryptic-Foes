@@ -72,10 +72,10 @@ public class HowlerHeadModel extends CrypticSkullModelBase
 	}
 	
 	@Override
-	public void setupAnim(CrypticSkullBlockEntity blockEntity, float pAgeInTicks)
+	public void setupAnim(CrypticSkullBlockEntity blockEntity, float partialTick)
 	{
 		this.root().getAllParts().forEach(ModelPart::resetPose);
-		this.animate(blockEntity.blinkAnimationState, HowlerAnimation.BLINK, pAgeInTicks);
+		this.animate(blockEntity.blinkAnimationState, HowlerAnimation.BLINK, partialTick);
 	}
 	
 	@Override
