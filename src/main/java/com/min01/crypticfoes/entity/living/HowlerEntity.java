@@ -12,7 +12,6 @@ import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
 import com.min01.crypticfoes.api.particle.OverrideParticleOption;
 import com.min01.crypticfoes.api.util.CommonUtil;
-import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerRoarGoal;
