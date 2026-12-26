@@ -169,7 +169,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
 		{
 			double size = 15.0D / 2.0D;
 			BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
-			AABB aabb = new AABB(this.getX() - size, groundPos.getY(), this.getZ() - size, this.getX() + size, this.getSleepPos().getY(), this.getZ() + size);
+			AABB aabb = new AABB(this.getX() - size, groundPos.above().getY(), this.getZ() - size, this.getX() + size, this.getSleepPos().getY(), this.getZ() + size);
 			CommonUtil.spawnDebugParticle(this.level, aabb);
 		}*/
     }
@@ -185,7 +185,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     			this.targetTick = 0;
     			if(!this.level.canSeeSky(this.blockPosition()) && this.onGround() && !this.isAnimationPlaying())
     			{
-    	   			BlockPos ceilingPos = GroundPos.getCeilingPos(this.level, this.position()).above();
+    	   			BlockPos ceilingPos = GroundPos.getCeilingPos(this.level, this.position());
         			if(!this.level.canSeeSky(ceilingPos) && CommonUtil.verticalDistanceTo(this.getY(), ceilingPos.getY()) >= 8.0F)
         			{
             			this.setSleepPos(ceilingPos);

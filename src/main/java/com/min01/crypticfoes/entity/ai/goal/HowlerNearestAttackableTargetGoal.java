@@ -43,7 +43,7 @@ public class HowlerNearestAttackableTargetGoal<T extends LivingEntity> extends N
 		{
 			double size = 15.0D / 2.0D;
 			BlockPos groundPos = GroundPos.getGroundPos(this.howler.level, this.howler.position());
-			AABB aabb = new AABB(this.howler.getX() - size, groundPos.getY(), this.howler.getZ() - size, this.howler.getX() + size, this.howler.getSleepPos().getY(), this.howler.getZ() + size);
+			AABB aabb = new AABB(this.howler.getX() - size, groundPos.above().getY(), this.howler.getZ() - size, this.howler.getX() + size, this.howler.getSleepPos().getY(), this.howler.getZ() + size);
 			return aabb;
 		}
 		return super.getTargetSearchArea(pTargetDistance);
