@@ -11,7 +11,7 @@ import com.min01.crypticfoes.api.entity.CameraShakeEntity;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
 import com.min01.crypticfoes.api.particle.OverrideParticleOption;
-import com.min01.crypticfoes.api.util.AnimalUtil;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
@@ -272,7 +272,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	//sleeping, awake, flying, fly end;
     	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(4) || this.isAnimationPlaying(8) || this.isAnimationPlaying(9))
     	{
-    		AnimalUtil.travel(this, pTravelVector, 0.1F);
+    		CommonUtil.travel(this, pTravelVector, 0.1F);
     		return;
     	}
     	super.travel(pTravelVector);

@@ -8,7 +8,6 @@ import com.min01.crypticfoes.enchantment.CrypticEnchantments;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.misc.CrypticCreativeModeTabs;
-import com.min01.crypticfoes.misc.CrypticEntityDataSerializers;
 import com.min01.crypticfoes.misc.CrypticPaintingVariants;
 import com.min01.crypticfoes.network.CrypticNetwork;
 import com.min01.crypticfoes.particle.CrypticParticles;
@@ -28,18 +27,17 @@ public class CrypticFoes
 	public CrypticFoes(FMLJavaModLoadingContext ctx) 
 	{
 		IEventBus bus = ctx.getModEventBus();
-		
-		CrypticEntities.ENTITY_TYPES.register(bus);
+
 		CrypticItems.ITEMS.register(bus);
-		CrypticEntityDataSerializers.ENTITY_DATA_SERIALIZERS.register(bus);
-		CrypticMobEffects.MOB_EFFECTS.register(bus);
 		CrypticBlocks.BLOCKS.register(bus);
 		CrypticBlockEntities.BLOCK_ENTITY_TYPES.register(bus);
+		CrypticEntities.ENTITY_TYPES.register(bus);
 		CrypticCreativeModeTabs.CREATIVE_MODE_TABS.register(bus);
-		CrypticParticles.PARTICLES.register(bus);
 		CrypticSounds.SOUNDS.register(bus);
-		CrypticPaintingVariants.PAINTING_VARIANTS.register(bus);
 		CrypticEnchantments.ENCHANTMENTS.register(bus);
+		CrypticMobEffects.MOB_EFFECTS.register(bus);
+		CrypticParticles.PARTICLES.register(bus);
+		CrypticPaintingVariants.PAINTING_VARIANTS.register(bus);
 		
 		CrypticNetwork.registerMessages();
 		ctx.registerConfig(Type.COMMON, CrypticConfig.CONFIG_SPEC, "crypticfoes.toml");
