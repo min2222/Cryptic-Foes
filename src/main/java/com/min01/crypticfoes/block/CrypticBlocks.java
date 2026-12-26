@@ -6,6 +6,7 @@ import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.misc.CrypticSkullTypes;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -35,7 +36,7 @@ public class CrypticBlocks
 	public static <T extends Block> RegistryObject<T> registerBlockItem(String name, Supplier<T> block, Item.Properties properties)
 	{
 		RegistryObject<T> object = BLOCKS.register(name, block);
-		CrypticItems.registerBlockItem(name, object, properties);
+		CrypticItems.ITEMS.register(name, () -> new BlockItem(object.get(), properties));
 		return object;
 	}
 }

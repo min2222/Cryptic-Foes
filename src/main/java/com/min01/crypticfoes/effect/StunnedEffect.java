@@ -3,13 +3,14 @@ package com.min01.crypticfoes.effect;
 import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.tags.CrypticEntityTypeTags;
 
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 
-public class StunnedEffect extends BaseMobEffect
+public class StunnedEffect extends MobEffect
 {
 	public StunnedEffect()
 	{
@@ -43,5 +44,11 @@ public class StunnedEffect extends BaseMobEffect
 		{
 			pLivingEntity.level.addParticle(CrypticParticles.STUNNED.get(), pLivingEntity.getRandomX(1.0F), pLivingEntity.getEyeY(), pLivingEntity.getRandomZ(1.0F), 0.0F, 0.0F, 0.0F);
 		}
+	}
+	
+	@Override
+	public boolean isDurationEffectTick(int pDuration, int pAmplifier)
+	{
+		return true;
 	}
 }
