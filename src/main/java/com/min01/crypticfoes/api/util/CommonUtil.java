@@ -72,10 +72,10 @@ public class CommonUtil
 	public static void handlePacket(Supplier<NetworkEvent.Context> supplier, LogicalSide side, Consumer<NetworkEvent.Context> consumer)
 	{
 		NetworkEvent.Context ctx = supplier.get();
+		NetworkDirection direction = ctx.getDirection();
+		LogicalSide receptionSide = direction.getReceptionSide();
 		ctx.enqueueWork(() ->
 		{
-			NetworkDirection direction = ctx.getDirection();
-			LogicalSide receptionSide = direction.getReceptionSide();
 			if(side.isClient() && !receptionSide.isClient())
 			{
 				return;
@@ -223,9 +223,9 @@ public class CommonUtil
 		return manager.getAdvancement(ResourceLocation.parse(name));
 	}
 	
-	public static boolean isArmorFullset(Player player, Predicate<ArmorItem> predicate)
+	public static boolean isArmorFullset(Entity entity, Predicate<ArmorItem> predicate)
 	{
-		Iterator<ItemStack> iterator = player.getArmorSlots().iterator();
+		Iterator<ItemStack> iterator = entity.getArmorSlots().iterator();
 		int i = 0;
 		while(iterator.hasNext())
 		{
