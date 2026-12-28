@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -99,16 +100,16 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 	@Override
 	public boolean canHit(Entity entity)
 	{
+		if(entity.getType().is(CrypticEntityTypeTags.RESIST_TO_STUN))
+		{
+			return false;
+		}
 		//don't refresh duration;
 		if(entity instanceof LivingEntity living && living.hasEffect(CrypticMobEffects.STUNNED.get()))
 		{
 			return false;
 		}
-		if(entity.getType().is(CrypticEntityTypeTags.RESIST_TO_STUN))
-		{
-			return false;
-		}
-		return super.canHit(entity);
+		return super.canHit(entity) && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity);
 	}
 	
 	@Override
