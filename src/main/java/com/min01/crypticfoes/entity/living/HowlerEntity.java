@@ -12,6 +12,7 @@ import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
 import com.min01.crypticfoes.api.particle.OverrideParticleOption;
 import com.min01.crypticfoes.api.util.CommonUtil;
+import com.min01.crypticfoes.config.CrypticConfig;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
@@ -121,6 +122,12 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     public void tick()
     {
     	super.tick();
+    	
+    	if(CrypticConfig.debugHowlerRange.get())
+    	{
+    		//debug;
+    		CommonUtil.spawnDebugParticle(this.level, this.getTargetSearchArea());
+    	}
 
     	//roar;
     	if(this.isAnimationPlaying(2))
@@ -158,9 +165,6 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     			//skip awake and immediately falling;
         		this.setAnimationState(5);
     		}
-
-    		//debug;
-			CommonUtil.spawnDebugParticle(this.level, this.getTargetSearchArea());
     	}
     	
 		//fly start;

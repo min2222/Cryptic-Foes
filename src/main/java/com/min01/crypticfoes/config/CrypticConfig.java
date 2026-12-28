@@ -6,7 +6,11 @@ public class CrypticConfig
 {
 	public static final ForgeConfigSpec CONFIG_SPEC = build();
 	
+	//client;
 	public static ForgeConfigSpec.BooleanValue cameraShakes;
+	public static ForgeConfigSpec.BooleanValue debugHowlerRange;
+	
+	//common;
 	public static ForgeConfigSpec.BooleanValue enableFarmersDelightCompat;
 	
     public static ForgeConfigSpec build() 
@@ -15,6 +19,7 @@ public class CrypticConfig
     	
     	config.push("Client");
     	cameraShakes = config.comment("whether camera shaking effects should be enabled in various situations.").define("cameraShakes", true);
+    	debugHowlerRange = config.comment("whether display debug particles for detection range of howler.").define("debugHowlerRange", false);
         config.pop();
         
         config.push("Common");
