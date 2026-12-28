@@ -1,7 +1,6 @@
 package com.min01.crypticfoes;
 
 import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
-import com.min01.crypticfoes.advancements.CrypticItemSubPredicateTypes;
 import com.min01.crypticfoes.attachments.CrypticAttachmentTypes;
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
@@ -37,7 +36,6 @@ public class CrypticFoes
 		CrypticParticles.PARTICLES.register(bus);
 		CrypticDataComponentTypes.DATA_COMPONENT_TYPES.register(bus);
 		CrypticCriteriaTriggers.TRIGGER_TYPES.register(bus);
-		CrypticItemSubPredicateTypes.ITEM_SUB_PREDICATE_TYPES.register(bus);
 		CrypticAttachmentTypes.ATTACHMENT_TYPES.register(bus);
 		
 		container.registerConfig(Type.COMMON, CrypticConfig.CONFIG_SPEC, "crypticfoes.toml");
