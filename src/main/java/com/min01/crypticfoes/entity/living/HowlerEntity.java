@@ -12,9 +12,14 @@ import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
 import com.min01.crypticfoes.api.particle.OverrideParticleOption;
 import com.min01.crypticfoes.api.util.CommonUtil;
+import com.min01.crypticfoes.config.CrypticConfig;
+import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
+import com.min01.crypticfoes.entity.ai.goal.HowlerRandomLookAroundGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerRoarGoal;
+import com.min01.crypticfoes.entity.ai.goal.HowlerWaterAvoidingRandomStrollGoal;
+import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
@@ -41,8 +46,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.control.LookControl;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
@@ -98,8 +101,8 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     @Override
     protected void registerGoals() 
     {
-    	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
-    	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 0.5F));
+    	this.goalSelector.addGoal(10, new HowlerRandomLookAroundGoal(this));
+    	this.goalSelector.addGoal(10, new HowlerWaterAvoidingRandomStrollGoal(this, 0.5F));
         this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
         this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
         this.goalSelector.addGoal(0, new HowlerPunchGoal(this));
@@ -119,11 +122,49 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     public void tick()
     {
     	super.tick();
+    	
+    	if(CrypticConfig.debugHowlerRange.get())
+    	{
+    		//debug;
+    		CommonUtil.spawnDebugParticle(this.level, this.getTargetSearchArea());
+    	}
 
     	//roar, sleeping;
-    	if(this.isAnimationPlaying(2) || this.isAnimationPlaying(3))
+    	if(this.isAnimationPlaying(2))
     	{
     		CommonUtil.syncBodyToHead(this);
+    		int passedTick = this.getPassedTick(CommonUtil.convertToTick(4.625F));
+    		int delay = CommonUtil.convertToTick(2.25F);
+    		
+    		if(passedTick == delay)
+    		{
+    			this.playSound(CrypticSounds.HOWLER_SCREAM.get(), 4.0F, 1.0F);
+    		}
+    		
+    		if(passedTick >= delay && this.getAnimationTick() >= 23) 
+        	{
+    			ModelPartPos modelPartPos = this.getModelPartPos();
+    			HowlerScreamEntity scream = new HowlerScreamEntity(CrypticEntities.HOWLER_SCREAM.get(), this.level);
+    			scream.setOwner(this);
+    			scream.setPos(modelPartPos.getPos("head"));
+    			scream.shootFromRotation(this, this.getXRot(), this.getYHeadRot(), 0.0F, 0.8F, 1.0F);
+    			scream.setNoGravity(true);
+    			this.level.addFreshEntity(scream);
+        	}
+    	}
+    	
+    	//sleeping;
+    	if(this.isAnimationPlaying(3))
+    	{
+    		//reset xRot;
+    		this.setXRot(0.0F);
+    		BlockPos sleepPos = this.getSleepPos();
+    		//if sleeping pos is not valid block;
+    		if(!this.level.getBlockState(sleepPos).isCollisionShapeFullBlock(this.level, sleepPos))
+    		{
+    			//skip awake and immediately falling;
+        		this.setAnimationState(5);
+    		}
     	}
     	
 		//fly start;
@@ -163,15 +204,6 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
 	    		this.land();
 			}
 		}
-		
-		//debug;
-		/*if(this.isAnimationPlaying(3))
-		{
-			double size = 15.0D / 2.0D;
-			BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
-			AABB aabb = new AABB(this.getX() - size, groundPos.above().getY(), this.getZ() - size, this.getX() + size, this.getSleepPos().getY(), this.getZ() + size);
-			CommonUtil.spawnDebugParticle(this.level, aabb);
-		}*/
     }
     
     @Override
@@ -285,6 +317,10 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	if(this.isAnimationPlaying(1) || this.isAnimationPlaying(2) || this.isAnimationPlaying(6))
     	{
     		pAmount *= 0.5F;
+    	}
+    	if(pSource.getDirectEntity() != null)
+    	{
+    		this.awake();
     	}
     	return super.hurt(pSource, pAmount);
     }
@@ -411,6 +447,14 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     public ModelPartPos getModelPartPos()
     {
     	return this.modelPartPos;
+    }
+    
+    public AABB getTargetSearchArea()
+    {
+		double size = 15.0D / 2.0D;
+		BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
+		double y = groundPos.above().getY();
+		return new AABB(this.getX() - size, y, this.getZ() - size, this.getX() + size, y + (size * 2), this.getZ() + size);
     }
     
     public void awake()

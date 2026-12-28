@@ -171,7 +171,7 @@ public class EventHandler
 			{
 				//this might be not good for performance;
 				float size = 40.0F;
-				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(pos, size, size, size), t -> t.isAnimationPlaying(3) && CommonUtil.distanceTo(t, pos) <= 40.0F);
+				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(pos, size, size, size), t -> t.isAnimationPlaying(3) && CommonUtil.distanceTo(t, pos) <= size);
 				for(HowlerEntity howler : list)
 				{
 					howler.awake();
@@ -195,7 +195,7 @@ public class EventHandler
 			{
 				//this might be not good for performance;
 				float size = 40.0F;
-				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(entity.position(), size, size, size), t -> t.isAnimationPlaying(3) && t.distanceTo(entity) <= 40.0F);
+				List<HowlerEntity> list = level.getEntitiesOfClass(HowlerEntity.class, AABB.ofSize(entity.position(), size, size, size), t -> t.isAnimationPlaying(3) && t.distanceTo(entity) <= size);
 				for(HowlerEntity howler : list)
 				{
 					howler.awake();

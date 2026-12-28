@@ -5,8 +5,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class CrypticConfig 
 {
 	public static final ModConfigSpec CONFIG_SPEC = build();
+
+	//client;
+	public static ModConfigSpec.BooleanValue cameraShakes;;
+	public static ModConfigSpec.BooleanValue debugHowlerRange;
 	
-	public static ModConfigSpec.BooleanValue cameraShakes;
+	//common;
 	public static ModConfigSpec.BooleanValue enableFarmersDelightCompat;
 	
     public static ModConfigSpec build() 
@@ -15,6 +19,7 @@ public class CrypticConfig
     	
     	config.push("Client");
     	cameraShakes = config.comment("whether camera shaking effects should be enabled in various situations.").define("cameraShakes", true);
+    	debugHowlerRange = config.comment("whether display debug particles for detection range of howler.").define("debugHowlerRange", false);
         config.pop();
         
         config.push("Common");

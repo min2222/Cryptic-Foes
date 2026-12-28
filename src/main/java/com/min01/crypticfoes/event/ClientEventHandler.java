@@ -28,7 +28,6 @@ import net.minecraft.client.player.Input;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -53,12 +52,12 @@ public class ClientEventHandler
 	        ItemProperties.register(CrypticItems.MONSTROUS_HORN.get(), ResourceLocation.parse("charge"), (stack, level, entity, seed) ->
 	        {
 	    		HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
-	    		int charge = Mth.floor(hornCharge.hornCharge() / 2);
 	        	if(entity != null && entity.isUsingItem())
 	        	{
-	        		charge += 0.5F;
+	        		int charge = (int) Math.floor(hornCharge.hornCharge() / 2);
+	        		return Math.max(charge, 1.0F);
 	        	}
-	        	return charge;
+	        	return 0.0F;
 	        });
 	        SkullBlockRenderer.SKIN_BY_TYPE.put(CrypticSkullTypes.HOWLER, CrypticFoes.location("textures/entity/howler.png"));
 		});
