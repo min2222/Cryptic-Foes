@@ -399,18 +399,18 @@ public class CommonUtil
 	}
     
     //copied from Mob;
-    public static float rotlerp(float pAngle, float pTargetAngle, float pMaxIncrease) 
+    public static float rotlerp(float angle, float targetAngle, float maxIncrease) 
     {
-        float f = Mth.wrapDegrees(pTargetAngle - pAngle);
-        if(f > pMaxIncrease)
+        float f = Mth.wrapDegrees(targetAngle - angle);
+        if(f > maxIncrease)
         {
-        	f = pMaxIncrease;
+        	f = maxIncrease;
         }
-        if(f < -pMaxIncrease) 
+        if(f < -maxIncrease) 
         {
-        	f = -pMaxIncrease;
+        	f = -maxIncrease;
         }
-        return pAngle + f;
+        return angle + f;
     }
     
     public static float horizontalDistanceTo(Entity entity, Entity target)

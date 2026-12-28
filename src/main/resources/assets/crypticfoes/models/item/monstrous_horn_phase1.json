@@ -1,6 +1,0 @@
-{
-	"parent": "minecraft:item/generated",
-	"textures": {
-		"layer0": "crypticfoes:item/monstrous_horn_phase_1"
-	}
-}

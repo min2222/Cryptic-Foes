@@ -23,7 +23,6 @@ import com.min01.crypticfoes.particle.StunnedParticle;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterEntitySpectatorShadersEvent;
@@ -44,9 +43,10 @@ public class ClientEventHandler
 	        {
 	        	if(pEntity != null && pEntity.isUsingItem())
 	        	{
-	        		return Mth.floor(MonstrousHornItem.getHornCharge(pStack) / 2) + 0.5F;
+	        		int charge = (int) Math.floor(MonstrousHornItem.getHornCharge(pStack) / 2);
+	        		return Math.max(charge, 1.0F);
 	        	}
-	        	return Mth.floor(MonstrousHornItem.getHornCharge(pStack) / 2);
+	        	return 0.0F;
 	        });
 	        SkullBlockRenderer.SKIN_BY_TYPE.put(CrypticSkullTypes.HOWLER, CrypticFoes.location("textures/entity/howler.png"));
 		});

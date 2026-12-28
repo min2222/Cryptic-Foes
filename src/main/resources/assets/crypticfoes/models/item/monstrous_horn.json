@@ -28,43 +28,19 @@
 	"overrides": [
 		{
 			"predicate": {
-				"charge": 1
+				"charge":  1
 			},
-			"model": "crypticfoes:item/monstrous_horn_phase1"
+			"model": "crypticfoes:item/monstrous_horn_tooting1"
 		},
 		{
 			"predicate": {
 				"charge": 2
 			},
-			"model": "crypticfoes:item/monstrous_horn_phase2"
-		},
-		{
-			"predicate": {
-				"charge": 3
-			},
-			"model": "crypticfoes:item/monstrous_horn_phase3"
-		},
-		{
-			"predicate": {
-				"charge":  0.5
-			},
-			"model": "crypticfoes:item/monstrous_horn_tooting1"
-		},
-		{
-			"predicate": {
-				"charge":  1.5
-			},
-			"model": "crypticfoes:item/monstrous_horn_tooting1"
-		},
-		{
-			"predicate": {
-				"charge": 2.5
-			},
 			"model": "crypticfoes:item/monstrous_horn_tooting2"
 		},
 		{
 			"predicate": {
-				"charge": 3.5
+				"charge": 3
 			},
 			"model": "crypticfoes:item/monstrous_horn_tooting3"
 		}

@@ -16,7 +16,9 @@ import com.min01.crypticfoes.config.CrypticConfig;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
+import com.min01.crypticfoes.entity.ai.goal.HowlerRandomLookAroundGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerRoarGoal;
+import com.min01.crypticfoes.entity.ai.goal.HowlerWaterAvoidingRandomStrollGoal;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.particle.CrypticParticles;
@@ -44,8 +46,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.control.LookControl;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
@@ -101,8 +101,8 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     @Override
     protected void registerGoals() 
     {
-    	this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
-    	this.goalSelector.addGoal(10, new WaterAvoidingRandomStrollGoal(this, 0.5F));
+    	this.goalSelector.addGoal(10, new HowlerRandomLookAroundGoal(this));
+    	this.goalSelector.addGoal(10, new HowlerWaterAvoidingRandomStrollGoal(this, 0.5F));
         this.goalSelector.addGoal(1, new MoveToTargetGoal<>(this));
         this.goalSelector.addGoal(1, new LookAtTargetGoal<>(this));
         this.goalSelector.addGoal(0, new HowlerPunchGoal(this));
