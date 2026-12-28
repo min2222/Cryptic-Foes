@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.item;
 
 import com.min01.crypticfoes.sound.CrypticSounds;
-import com.min01.crypticfoes.util.Screamer;
+import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
@@ -70,7 +70,7 @@ public class MonstrousHornItem extends Item
 				setScreamingTick(pStack, screamingTick + 1);
 				if(screamingTick % 2 == 0)
 				{
-					Screamer.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
+					CrypticUtil.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
 					if(pLevel.random.nextFloat() <= 0.5F)
 					{
 						pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());

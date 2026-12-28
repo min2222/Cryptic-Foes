@@ -3,12 +3,15 @@ package com.min01.crypticfoes.event;
 import java.util.List;
 
 import com.min01.crypticfoes.CrypticFoes;
+import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.util.CommonUtil;
+import com.min01.crypticfoes.capabilities.CrypticCapabilities;
+import com.min01.crypticfoes.capabilities.ISilencingBlendCapability;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.tags.CrypticItemTags;
-import com.min01.crypticfoes.util.Screamer;
+import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -21,9 +24,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.PlayLevelSoundEvent;
+import net.minecraftforge.event.TickEvent.LevelTickEvent;
+import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -35,14 +42,20 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = CrypticFoes.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class EventHandlerForge 
 {
-	//TODO silencing blend
 	@SubscribeEvent
 	public static void onPlayLevelSoundAtPosition(PlayLevelSoundEvent.AtPosition event)
 	{
 		Level level = event.getLevel();
 		Holder<SoundEvent> holder = event.getSound();
 		Vec3 pos = event.getPosition();
+		BlockPos blockPos = BlockPos.containing(pos);
+		BlockState blockState = level.getBlockState(blockPos);
 		
+		if(CrypticUtil.isSilenced(level, blockState.getBlock(), blockPos))
+		{
+			event.setCanceled(true);
+			return;
+		}
 		if(holder != null);
 		{
 			SoundEvent sound = holder.get();
@@ -82,8 +95,17 @@ public class EventHandlerForge
 			}
 		}
 	}
+	
+	@SubscribeEvent
+	public static void onLevelTick(LevelTickEvent event)
+	{
+		Level level = event.level;
+		if(event.phase == Phase.END)
+		{
+			level.getCapability(CrypticCapabilities.SILENCING_BLEND).ifPresent(ISilencingBlendCapability::tick);
+		}
+	}
 
-	//TODO silencing blend scrapping with axe;
 	@SubscribeEvent
 	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
 	{
@@ -91,6 +113,17 @@ public class EventHandlerForge
 		Level level = event.getLevel();
 		BlockPos pos = event.getPos();
 		ItemStack stack = event.getItemStack();
+		
+		BlockState state = level.getBlockState(pos);
+		Block block = state.getBlock();
+		
+		if(CrypticUtil.isSilenced(level, block, pos))
+		{
+			if(player instanceof ServerPlayer serverPlayer)
+			{
+				CrypticCriteriaTriggers.ITEM_USED_ON_SILENCED_BLOCK.trigger(serverPlayer, pos, stack);
+			}
+		}
 	}
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST)
@@ -113,7 +146,7 @@ public class EventHandlerForge
 		ItemStack stack = event.getItem();
 		if(stack.isEdible() && stack.is(CrypticItemTags.BURP_FOODS))
 		{
-			Screamer.scream(entity);
+			CrypticUtil.scream(entity);
 		}
 	}
 	

@@ -58,7 +58,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
 {
 	private static final EntityDataAccessor<BlockPos> SLEEP_POS = SynchedEntityData.defineId(HowlerEntity.class, EntityDataSerializers.BLOCK_POS);
 
-	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this).idle();
+	public final AdvancedAnimationState idleAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState walkAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState punchAnimationState = new AdvancedAnimationState(this);
 	public final AdvancedAnimationState roarAnimationState = new AdvancedAnimationState(this);
@@ -120,7 +120,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	super.tick();
 
     	//roar, sleeping;
-    	if(this.isAnimationPlaying(2))
+    	if(this.isAnimationPlaying(2) || this.isAnimationPlaying(3))
     	{
     		CommonUtil.syncBodyToHead(this);
     	}

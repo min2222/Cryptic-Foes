@@ -2,6 +2,7 @@ package com.min01.crypticfoes;
 
 import com.min01.crypticfoes.block.CrypticBlocks;
 import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
+import com.min01.crypticfoes.capabilities.CrypticCapabilities;
 import com.min01.crypticfoes.config.CrypticConfig;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.enchantment.CrypticEnchantments;
@@ -14,6 +15,8 @@ import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.sound.CrypticSounds;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig.Type;
@@ -40,6 +43,7 @@ public class CrypticFoes
 		CrypticPaintingVariants.PAINTING_VARIANTS.register(bus);
 		
 		CrypticNetwork.registerMessages();
+		MinecraftForge.EVENT_BUS.addGenericListener(Level.class, CrypticCapabilities::onAttachLevelCapabilities);
 		ctx.registerConfig(Type.COMMON, CrypticConfig.CONFIG_SPEC, "crypticfoes.toml");
 	}
 	

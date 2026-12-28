@@ -18,6 +18,7 @@ public class CrypticNetwork
 	{
 		int id = 0;
 		CHANNEL.registerMessage(id++, UpdateModelPartPosPacket.class, UpdateModelPartPosPacket::write, UpdateModelPartPosPacket::read, UpdateModelPartPosPacket::handle);
+		CHANNEL.registerMessage(id++, UpdateSilencingBlendPacket.class, UpdateSilencingBlendPacket::write, UpdateSilencingBlendPacket::read, UpdateSilencingBlendPacket::handle);
 	}
 	
     public static <MSG> void sendToServer(MSG message) 
