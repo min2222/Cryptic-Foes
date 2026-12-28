@@ -4,7 +4,7 @@ import java.util.function.Supplier;
 
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.capabilities.CrypticCapabilities;
-import com.min01.crypticfoes.capabilities.SilencingBlendCapabilityImpl.SilencingBlendData;
+import com.min01.crypticfoes.capabilities.SilencingBlendCapability.SilencingBlendData;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;

@@ -15,17 +15,17 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 
 public class CrypticCapabilities
 {
-	public static final Capability<ISilencingBlendCapability> SILENCING_BLEND = CapabilityManager.get(new CapabilityToken<>() {});
+	public static final Capability<SilencingBlendCapability> SILENCING_BLEND = CapabilityManager.get(new CapabilityToken<>() {});
 
 	public static void onAttachLevelCapabilities(AttachCapabilitiesEvent<Level> event)
 	{
-		event.addCapability(SilencingBlendCapabilityImpl.ID, new ICapabilitySerializable<CompoundTag>()
+		event.addCapability(SilencingBlendCapability.ID, new ICapabilitySerializable<CompoundTag>()
 		{
-			private final LazyOptional<ISilencingBlendCapability> inst = LazyOptional.of(() ->
+			private final LazyOptional<SilencingBlendCapability> inst = LazyOptional.of(() ->
 			{
-				SilencingBlendCapabilityImpl impl = new SilencingBlendCapabilityImpl();
-				impl.setLevel(event.getObject());
-				return impl;
+				SilencingBlendCapability cap = new SilencingBlendCapability();
+				cap.setLevel(event.getObject());
+				return cap;
 			});
 
 			@NotNull

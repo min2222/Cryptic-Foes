@@ -8,7 +8,6 @@ import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.gameevent.vibrations.VibrationSystem;
@@ -20,21 +19,16 @@ public class MixinVibrationSystemListener
 	@WrapMethod(method = "handleGameEvent")
 	private boolean crypticfoes$handleGameEvent(ServerLevel pLevel, GameEvent pGameEvent, GameEvent.Context pContext, Vec3 pPos, Operation<Boolean> original)
 	{
-		BlockPos pos = BlockPos.containing(pPos);
-		BlockState state = pLevel.getBlockState(pos);
-		if(pContext.sourceEntity() != null)
-		{
-			Entity entity = pContext.sourceEntity();
-			pos = entity.getOnPos();
-		}
+		BlockPos blockPos = BlockPos.containing(pPos);
+		BlockState state = pLevel.getBlockState(blockPos);
 		if(pContext.affectedState() != null)
 		{
 			state = pContext.affectedState();
 		}
-    	if(CrypticUtil.isSilenced(pLevel, state.getBlock(), pos))
-    	{
+		if(CrypticUtil.isSilenced(pLevel, state.getBlock(), blockPos))
+		{
     		return false;
-    	}
+		}
 		return original.call(pLevel, pGameEvent, pContext, pPos);
 	}
 }

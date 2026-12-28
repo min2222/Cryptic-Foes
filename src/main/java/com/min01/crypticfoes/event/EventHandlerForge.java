@@ -7,7 +7,7 @@ import com.min01.crypticfoes.advancements.CrypticCriteriaTriggers;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.capabilities.CrypticCapabilities;
-import com.min01.crypticfoes.capabilities.ISilencingBlendCapability;
+import com.min01.crypticfoes.capabilities.SilencingBlendCapability;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.tags.CrypticItemTags;
@@ -15,6 +15,7 @@ import com.min01.crypticfoes.util.CrypticUtil;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -35,6 +36,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.level.ChunkWatchEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -56,6 +58,7 @@ public class EventHandlerForge
 			event.setCanceled(true);
 			return;
 		}
+		
 		if(holder != null);
 		{
 			SoundEvent sound = holder.get();
@@ -102,9 +105,16 @@ public class EventHandlerForge
 		Level level = event.level;
 		if(event.phase == Phase.END)
 		{
-			level.getCapability(CrypticCapabilities.SILENCING_BLEND).ifPresent(ISilencingBlendCapability::tick);
+			level.getCapability(CrypticCapabilities.SILENCING_BLEND).ifPresent(SilencingBlendCapability::tick);
 		}
 	}
+	
+    @SubscribeEvent
+    public static void onChunkWatch(ChunkWatchEvent.Watch event)
+    {
+    	ServerLevel level = event.getLevel();
+		level.getCapability(CrypticCapabilities.SILENCING_BLEND).ifPresent(SilencingBlendCapability::sync);
+    }
 
 	@SubscribeEvent
 	public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event)
@@ -117,12 +127,9 @@ public class EventHandlerForge
 		BlockState state = level.getBlockState(pos);
 		Block block = state.getBlock();
 		
-		if(CrypticUtil.isSilenced(level, block, pos))
+		if(CrypticUtil.isSilenced(level, block, pos) && player instanceof ServerPlayer serverPlayer)
 		{
-			if(player instanceof ServerPlayer serverPlayer)
-			{
-				CrypticCriteriaTriggers.ITEM_USED_ON_SILENCED_BLOCK.trigger(serverPlayer, pos, stack);
-			}
+			CrypticCriteriaTriggers.ITEM_USED_ON_SILENCED_BLOCK.trigger(serverPlayer, pos, stack);
 		}
 	}
 	

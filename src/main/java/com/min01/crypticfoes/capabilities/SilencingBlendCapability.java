@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.network.CrypticNetwork;
 import com.min01.crypticfoes.network.UpdateSilencingBlendPacket;
 
@@ -17,19 +18,18 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.AutoRegisterCapability;
+import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.ForgeRegistries;
 
-public class SilencingBlendCapabilityImpl implements ISilencingBlendCapability
+@AutoRegisterCapability
+public class SilencingBlendCapability implements INBTSerializable<CompoundTag>
 {
+	public static final ResourceLocation ID = CrypticFoes.location("silencing_blend");
+	
 	private final Set<SilencingBlendData> data = new HashSet<>();
 	private Level level;
-	
-	@Override
-	public void setLevel(Level level)
-	{
-		this.level = level;
-	}
 
 	@Override
 	public CompoundTag serializeNBT()
@@ -55,13 +55,16 @@ public class SilencingBlendCapabilityImpl implements ISilencingBlendCapability
 		}
 	}
 	
-	@Override
+	public void setLevel(Level level)
+	{
+		this.level = level;
+	}
+	
 	public void tick()
 	{
 		this.data.removeIf(t -> t.remove(this.level));
 	}
 	
-	@Override
 	public void addSilencingBlend(SilencingBlendData data)
 	{
 		if(this.data.add(data))
@@ -70,7 +73,6 @@ public class SilencingBlendCapabilityImpl implements ISilencingBlendCapability
 		}
 	}
 	
-	@Override
 	public void removeSilencingBlend(SilencingBlendData data)
 	{
 		if(this.data.removeIf(t -> t.equals(data)))
@@ -79,7 +81,6 @@ public class SilencingBlendCapabilityImpl implements ISilencingBlendCapability
 		}
 	}
 	
-	@Override
 	public boolean hasSilencingBlend(Block block, BlockPos blockPos)
 	{
 		for(SilencingBlendData data : this.data)
@@ -92,10 +93,17 @@ public class SilencingBlendCapabilityImpl implements ISilencingBlendCapability
 		return false;
 	}
 	
-	@Override
 	public Set<SilencingBlendData> getData()
 	{
 		return this.data;
+	}
+	
+	public void sync()
+	{
+		for(SilencingBlendData data : this.data)
+		{
+			this.sendUpdatePacket(data, false);
+		}
 	}
 	
 	private void sendUpdatePacket(SilencingBlendData data, boolean remove)

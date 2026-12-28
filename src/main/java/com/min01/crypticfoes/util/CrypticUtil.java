@@ -1,7 +1,7 @@
 package com.min01.crypticfoes.util;
 
 import com.min01.crypticfoes.capabilities.CrypticCapabilities;
-import com.min01.crypticfoes.capabilities.SilencingBlendCapabilityImpl.SilencingBlendData;
+import com.min01.crypticfoes.capabilities.SilencingBlendCapability.SilencingBlendData;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.entity.projectile.HowlerScreamEntity;
 
