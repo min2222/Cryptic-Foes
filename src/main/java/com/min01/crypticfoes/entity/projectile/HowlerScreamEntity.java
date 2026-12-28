@@ -3,6 +3,7 @@ package com.min01.crypticfoes.entity.projectile;
 import java.util.List;
 
 import com.min01.crypticfoes.api.entity.ownable.AbstractThrowableProjectile;
+import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.item.component.CrypticDataComponentTypes;
@@ -15,6 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -88,6 +90,10 @@ public class HowlerScreamEntity extends AbstractThrowableProjectile
 				HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
 				int stunCount = hornCharge.stunCount();
 				stack.set(CrypticDataComponentTypes.HORN_CHARGE, hornCharge.setStunCount(stunCount + 1));
+				if(stunCount >= 10 && player instanceof ServerPlayer serverPlayer)
+				{
+		            CommonUtil.awardAdvancement(serverPlayer, "crypticfoes:stunning_speech");
+				}
 			}
 		}
 	}

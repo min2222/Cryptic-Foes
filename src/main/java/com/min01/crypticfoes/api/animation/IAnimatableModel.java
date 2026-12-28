@@ -2,7 +2,6 @@ package com.min01.crypticfoes.api.animation;
 
 import java.util.Optional;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.AnimationState;
@@ -12,7 +11,7 @@ public interface IAnimatableModel<T>
 {
 	ModelPart root();
 	
-	default void setupAnim(T object, float partialTick)
+	default void setupAnim(T object, float ageInTicks)
 	{
 		
 	}
@@ -39,14 +38,12 @@ public interface IAnimatableModel<T>
 		state.updateTime(ageInTicks, 1.0F);
 		state.ifStarted(t ->
 		{
-	        AdvancedKeyframeAnimations.animate(name -> this.getAnyDescendantWithName(name), definition, false, t.getAccumulatedTime(), 1.0F, AdvancedKeyframeAnimations.ANIMATION_VECTOR_CACHE);
+	        AdvancedKeyframeAnimations.animate(this::getAnyDescendantWithName, definition, false, t.getAccumulatedTime(), 1.0F, AdvancedKeyframeAnimations.ANIMATION_VECTOR_CACHE);
 		});
     }
     
-    //use with BlockEntityWithoutLevelRenderer;
-    default void animate(AdvancedAnimationState state, AnimationDefinition definition, float partialTick)
+    default void animate(AdvancedAnimationState state, AnimationDefinition definition, float ageInTicks)
     {
-        Minecraft minecraft = Minecraft.getInstance();
-        AdvancedKeyframeAnimations.animate(t -> this.getAnyDescendantWithName(t), state, definition, minecraft.player.tickCount + partialTick);
+        AdvancedKeyframeAnimations.animate(this::getAnyDescendantWithName, state, definition, ageInTicks);
     }
 }

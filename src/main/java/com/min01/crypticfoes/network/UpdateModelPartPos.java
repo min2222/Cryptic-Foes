@@ -6,7 +6,6 @@ import com.min01.crypticfoes.CrypticFoes;
 import com.min01.crypticfoes.api.client.IModelPartPos;
 import com.min01.crypticfoes.api.client.ModelPartPos;
 import com.min01.crypticfoes.api.util.CommonUtil;
-import com.min01.crypticfoes.misc.CrypticEntityDataSerializers;
 
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.UUIDUtil;
@@ -20,8 +19,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record UpdateModelPartPos(UUID entityUUID, String name, Vec3 pos) implements CustomPacketPayload
 {
+	public static final StreamCodec<ByteBuf, Vec3> VEC3_CODEC = StreamCodec.of(CommonUtil::writeVec3, CommonUtil::readVec3);
+	
 	public static final CustomPacketPayload.Type<UpdateModelPartPos> TYPE = new CustomPacketPayload.Type<>(CrypticFoes.location("update_model_part_pos"));
-	public static final StreamCodec<ByteBuf, UpdateModelPartPos> STREAM_CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, UpdateModelPartPos::entityUUID, ByteBufCodecs.STRING_UTF8, UpdateModelPartPos::name, CrypticEntityDataSerializers.VEC3_CODEC, UpdateModelPartPos::pos, UpdateModelPartPos::new);
+	public static final StreamCodec<ByteBuf, UpdateModelPartPos> STREAM_CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, UpdateModelPartPos::entityUUID, ByteBufCodecs.STRING_UTF8, UpdateModelPartPos::name, VEC3_CODEC, UpdateModelPartPos::pos, UpdateModelPartPos::new);
 
 	public static void handle(UpdateModelPartPos message, IPayloadContext context)
 	{

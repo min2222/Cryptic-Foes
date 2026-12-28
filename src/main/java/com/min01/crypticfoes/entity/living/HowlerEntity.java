@@ -11,7 +11,6 @@ import com.min01.crypticfoes.api.entity.CameraShakeEntity;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
 import com.min01.crypticfoes.api.particle.OverrideParticleOption;
-import com.min01.crypticfoes.api.util.AnimalUtil;
 import com.min01.crypticfoes.api.util.CommonUtil;
 import com.min01.crypticfoes.entity.ai.goal.HowlerNearestAttackableTargetGoal;
 import com.min01.crypticfoes.entity.ai.goal.HowlerPunchGoal;
@@ -52,6 +51,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidType;
 
@@ -121,7 +121,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	super.tick();
 
     	//roar, sleeping;
-    	if(this.isAnimationPlaying(2))
+    	if(this.isAnimationPlaying(2) || this.isAnimationPlaying(3))
     	{
     		CommonUtil.syncBodyToHead(this);
     	}
@@ -272,7 +272,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	//sleeping, awake, flying, fly end;
     	if(this.isAnimationPlaying(3) || this.isAnimationPlaying(4) || this.isAnimationPlaying(8) || this.isAnimationPlaying(9))
     	{
-    		AnimalUtil.travel(this, pTravelVector, 0.1F);
+    		CommonUtil.travel(this, pTravelVector, 0.1F);
     		return;
     	}
     	super.travel(pTravelVector);
@@ -329,6 +329,14 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos)
     {
     	
+    }
+    
+    @Override
+    protected AABB getAttackBoundingBox()
+    {
+    	//originally (in 1.20.1) 2.0F -> 5.0F;
+    	//increased 3.0 and inflate scale box by both direction so divided by 2;
+    	return super.getAttackBoundingBox().inflate(1.5F);
     }
     
     //copied from Creeper;

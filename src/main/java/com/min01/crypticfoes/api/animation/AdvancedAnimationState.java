@@ -10,15 +10,11 @@ import net.neoforged.api.distmarker.OnlyIn;
 //modified version of AnimationState
 public class AdvancedAnimationState extends AnimationState
 {
-	//dark magic, prevent server crash while preserve logic;
-	@OnlyIn(Dist.CLIENT)
-	protected AnimationDefinition definition;
-	
 	//lerp speed in second;
 	public float lerpSpeed = 0.2F;
 	//toggle lerp angle;
 	public boolean lerpAngle = true;
-	//in case rotation value is too large (over 1000 degrees);
+	//fix large rotation in keyframe (over 1000 degrees);
 	public boolean normalizeAngle;
 	
 	//stop() doesn't care it was actually started or not;
@@ -32,6 +28,10 @@ public class AdvancedAnimationState extends AnimationState
 	protected final AnimationStateHolder stateHolder;
 	protected IAnimatable animatable;
 
+	//dark magic, prevent server crash while preserve logic;
+	@OnlyIn(Dist.CLIENT)
+	protected AnimationDefinition definition;
+	
 	public AdvancedAnimationState(IAnimatable animatable)
 	{
 		this(animatable.getStateHolder());
@@ -68,8 +68,8 @@ public class AdvancedAnimationState extends AnimationState
 		if(!this.started)
 		{
 			this.stateHolder.setCurrentState(this);
-			//init;
-			if(this.stateHolder.prevState() == null)
+			//set prev state too, if it was null;
+			if(this.stateHolder.prevState == null)
 			{
 				this.stateHolder.setPrevState(this);
 			}
@@ -88,8 +88,7 @@ public class AdvancedAnimationState extends AnimationState
 		}
 	}
 	
-	//start animations before rendering;
-	public void onAnimationStart()
+	public void onAnimationTick()
 	{
 		if(this.animatable != null)
 		{
@@ -119,6 +118,11 @@ public class AdvancedAnimationState extends AnimationState
 	{
 		return this.limbSwingAmount;
 	}
+	
+	public AnimationStateHolder stateHolder()
+	{
+		return this.stateHolder;
+	}
 
 	//dark magic, prevent server crash while preserve logic;
 	@OnlyIn(Dist.CLIENT)
@@ -132,10 +136,5 @@ public class AdvancedAnimationState extends AnimationState
 	public AnimationDefinition definition()
 	{
 		return this.definition;
-	}
-	
-	public AnimationStateHolder stateHolder()
-	{
-		return this.stateHolder;
 	}
 }
