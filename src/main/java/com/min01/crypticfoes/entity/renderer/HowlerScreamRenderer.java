@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 
 public class HowlerScreamRenderer extends EntityRenderer<HowlerScreamEntity>
 {
@@ -28,12 +27,8 @@ public class HowlerScreamRenderer extends EntityRenderer<HowlerScreamEntity>
 		float scale = pEntity.getScreamScale();
 		float xRot = Mth.lerp(pPartialTicks, pEntity.xRotO, pEntity.getXRot());
 		float yRot = Mth.rotLerp(pPartialTicks, pEntity.yRotO, pEntity.getYRot());
-		if(pEntity.getOwner() instanceof Player)
-		{
-			xRot = -xRot;
-		}
 		pPoseStack.mulPose(Axis.YP.rotationDegrees(yRot));
-		pPoseStack.mulPose(Axis.XP.rotationDegrees(xRot));
+		pPoseStack.mulPose(Axis.XP.rotationDegrees(-xRot));
 		pPoseStack.scale(scale, scale, scale);
 		pPoseStack.translate(0.0F, 0.5F, 0.0F);
 		ClientUtil.drawQuad(pPoseStack, pBuffer.getBuffer(RenderType.entityTranslucent(this.getTextureLocation(pEntity))), 1.0F, 1.0F, 1.0F, 1.0F, 1.0F, pEntity.alpha, pPackedLight);
