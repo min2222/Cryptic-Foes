@@ -395,7 +395,7 @@ public class CommonUtil
 	//helper method for convert animation length;
 	public static int convertToTick(float seconds)
 	{
-    	return (int) Math.ceil(seconds * 20);
+    	return (int) Math.floor(seconds * 20);
 	}
     
     //copied from Mob;
