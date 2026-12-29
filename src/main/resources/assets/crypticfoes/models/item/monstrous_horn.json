@@ -28,7 +28,7 @@
 	"overrides": [
 		{
 			"predicate": {
-				"charge":  1
+				"charge": 1
 			},
 			"model": "crypticfoes:item/monstrous_horn_tooting1"
 		},
