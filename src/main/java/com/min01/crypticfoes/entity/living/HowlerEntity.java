@@ -349,17 +349,6 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	return super.isPushedByFluid(type);
     }
     
-    @Override
-    public void playAmbientSound()
-    {
-    	super.playAmbientSound();
-    	if(this.ambientTick <= 0)
-    	{
-    		this.ambientTick = 10;
-			this.blinkAnimationState.startIfStopped(this.tickCount);
-    	}
-    }
-    
     //no fall damage;
     @Override
     protected void checkFallDamage(double pY, boolean pOnGround, BlockState pState, BlockPos pPos)
@@ -392,6 +381,26 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     public boolean canMoveToTarget()
     {
     	return !this.isAnimationPlaying();
+    }
+    
+    @Override
+    public void playAmbientSound()
+    {
+    	//sleeping;
+    	if(this.isAnimationPlaying(3))
+    	{
+    		//higher volume (range);
+            this.playSound(this.getAmbientSound(), 5.0F, this.getVoicePitch());
+    	}
+    	else
+    	{
+        	super.playAmbientSound();
+        	if(this.ambientTick <= 0)
+        	{
+        		this.ambientTick = 10;
+    			this.blinkAnimationState.startIfStopped(this.tickCount);
+        	}
+    	}
     }
     
     @Override
@@ -454,6 +463,10 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
 		double size = 15.0D / 2.0D;
 		BlockPos groundPos = GroundPos.getGroundPos(this.level, this.position());
 		double y = groundPos.above().getY();
+		if(CrypticConfig.useFullHowlerRange.get()) 
+		{
+			return new AABB(this.getX() - size, groundPos.above().getY(), this.getZ() - size, this.getX() + size, this.getSleepPos().getY(), this.getZ() + size);
+		}
 		return new AABB(this.getX() - size, y, this.getZ() - size, this.getX() + size, y + (size * 2), this.getZ() + size);
     }
     

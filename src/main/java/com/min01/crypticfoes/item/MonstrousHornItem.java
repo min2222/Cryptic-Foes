@@ -55,13 +55,13 @@ public class MonstrousHornItem extends Item
 	{
 		HornCharge hornCharge = stack.get(CrypticDataComponentTypes.HORN_CHARGE);
 		int charge = hornCharge.hornCharge();
-		if(hornCharge.isScreaming())
+		if(pEntity instanceof LivingEntity living && hornCharge.isScreaming())
 		{
 			int screamingTick = hornCharge.screamingTick();
-			if(!pIsSelected || screamingTick >= charge * 6)
+			if(!living.isHolding(this) || screamingTick >= charge * 6)
 			{
 				stack.set(CrypticDataComponentTypes.HORN_CHARGE, HornCharge.DEFAULT);
-				if(pEntity instanceof Player player)
+				if(living instanceof Player player)
 				{
 					player.getCooldowns().addCooldown(this, 140);
 				}
@@ -71,10 +71,10 @@ public class MonstrousHornItem extends Item
 				stack.set(CrypticDataComponentTypes.HORN_CHARGE, hornCharge.setScreamingTick(screamingTick + 1));
 				if(screamingTick % 2 == 0)
 				{
-					CrypticUtil.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
+					CrypticUtil.scream(living, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
 					if(level.random.nextFloat() <= 0.5F)
 					{
-						pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
+						living.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
 					}
 				}
 			}

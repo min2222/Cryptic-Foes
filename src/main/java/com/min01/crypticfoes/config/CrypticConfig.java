@@ -7,11 +7,12 @@ public class CrypticConfig
 	public static final ModConfigSpec CONFIG_SPEC = build();
 
 	//client;
-	public static ModConfigSpec.BooleanValue cameraShakes;;
+	public static ModConfigSpec.BooleanValue cameraShakes;
 	public static ModConfigSpec.BooleanValue debugHowlerRange;
 	
 	//common;
 	public static ModConfigSpec.BooleanValue enableFarmersDelightCompat;
+	public static ModConfigSpec.BooleanValue useFullHowlerRange;
 	
     public static ModConfigSpec build() 
     {
@@ -23,6 +24,7 @@ public class CrypticConfig
         config.pop();
         
         config.push("Common");
+    	useFullHowlerRange = config.comment("whether to use full bounding box for detection range of howler.").define("useFullHowlerRange", false);
         enableFarmersDelightCompat = config.comment("whether enable farmer's delight compat for some foods.").define("enableFarmersDelightCompat", true);
         config.pop();
         

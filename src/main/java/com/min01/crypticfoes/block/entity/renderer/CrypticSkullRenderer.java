@@ -82,7 +82,7 @@ public class CrypticSkullRenderer extends SkullBlockRenderer
 		}
 		pPoseStack.scale(-1.0F, -1.0F, 1.0F);
 		VertexConsumer consumer = pBufferSource.getBuffer(pRenderType);
-		pModel.setupAnim(blockEntity, partialTicks + blockEntity.tickCount);
+		pModel.setupAnim(blockEntity, blockEntity.tickCount + partialTicks);
 		pModel.setupAnim(pMouthAnimation, pYRot, 0.0F);
 		pModel.renderToBuffer(pPoseStack, consumer, pPackedLight, OverlayTexture.NO_OVERLAY);
 		pPoseStack.popPose();

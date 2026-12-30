@@ -15,6 +15,7 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.commands.arguments.EntityAnchorArgument.Anchor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -30,6 +31,8 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -116,6 +119,17 @@ public class CommonUtil
 				serverLevel.sendParticles(particle, aabb.maxX, aabb.maxY, z, 1, 0.0, 0.0, 0.0, 0.0);
 			}
 		}
+	}
+	
+	public static void inflictMobEffect(LivingEntity entity, Holder<MobEffect> effect, int durationInTicks, int maxAmplifier)
+	{
+		int amplifier = 0;
+		if(entity.hasEffect(effect))
+		{
+			MobEffectInstance instance = entity.getEffect(effect);
+			amplifier = instance.getAmplifier() + 1;
+		}
+		entity.addEffect(new MobEffectInstance(effect, durationInTicks, Math.min(amplifier, maxAmplifier)));
 	}
 	
 	public static Vec3 getRandomPosition(RandomSource random, Vec3 start, double range)
