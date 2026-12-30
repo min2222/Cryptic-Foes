@@ -5,7 +5,6 @@ import com.min01.crypticfoes.block.entity.CrypticBlockEntities;
 import com.min01.crypticfoes.capabilities.CrypticCapabilities;
 import com.min01.crypticfoes.config.CrypticConfig;
 import com.min01.crypticfoes.effect.CrypticMobEffects;
-import com.min01.crypticfoes.enchantment.CrypticEnchantments;
 import com.min01.crypticfoes.entity.CrypticEntities;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.misc.CrypticCreativeModeTabs;
@@ -37,7 +36,6 @@ public class CrypticFoes
 		CrypticEntities.ENTITY_TYPES.register(bus);
 		CrypticCreativeModeTabs.CREATIVE_MODE_TABS.register(bus);
 		CrypticSounds.SOUNDS.register(bus);
-		CrypticEnchantments.ENCHANTMENTS.register(bus);
 		CrypticMobEffects.MOB_EFFECTS.register(bus);
 		CrypticParticles.PARTICLES.register(bus);
 		CrypticPaintingVariants.PAINTING_VARIANTS.register(bus);
