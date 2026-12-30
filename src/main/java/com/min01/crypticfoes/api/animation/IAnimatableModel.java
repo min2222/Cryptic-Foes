@@ -17,11 +17,6 @@ public interface IAnimatableModel<T>
 		
 	}
 	
-	default void setupAnim(T object)
-	{
-		
-	}
-	
 	default float getAgeInTicks(T object)
 	{
 		Minecraft minecraft = Minecraft.getInstance();
