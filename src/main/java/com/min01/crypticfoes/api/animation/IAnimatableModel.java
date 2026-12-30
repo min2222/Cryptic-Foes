@@ -2,6 +2,7 @@ package com.min01.crypticfoes.api.animation;
 
 import java.util.Optional;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.AnimationState;
@@ -14,6 +15,17 @@ public interface IAnimatableModel<T>
 	default void setupAnim(T object, float ageInTicks)
 	{
 		
+	}
+	
+	default void setupAnim(T object)
+	{
+		
+	}
+	
+	default float getAgeInTicks(T object)
+	{
+		Minecraft minecraft = Minecraft.getInstance();
+		return minecraft.player.tickCount + minecraft.getPartialTick();
 	}
 	
 	//vanilla copy, doesn't receive patch from Embeddium but it's probably be fine;

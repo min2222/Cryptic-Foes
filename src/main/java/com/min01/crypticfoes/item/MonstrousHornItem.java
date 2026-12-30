@@ -51,16 +51,16 @@ public class MonstrousHornItem extends Item
 	public void inventoryTick(ItemStack pStack, Level pLevel, Entity pEntity, int pSlotId, boolean pIsSelected) 
 	{
 		int charge = getHornCharge(pStack);
-		if(isScreaming(pStack))
+		if(pEntity instanceof LivingEntity living && isScreaming(pStack))
 		{
 			int screamingTick = getScreamingTick(pStack);
-			if(!pIsSelected || screamingTick >= charge * 6)
+			if(!living.isHolding(this) || screamingTick >= charge * 6)
 			{
 				setScreamingTick(pStack, 0);
 				setHornCharge(pStack, 0);
 				setStunCount(pStack, 0);
 				setScreaming(pStack, false);
-				if(pEntity instanceof Player player)
+				if(living instanceof Player player)
 				{
 					player.getCooldowns().addCooldown(this, 140);
 				}
@@ -70,10 +70,10 @@ public class MonstrousHornItem extends Item
 				setScreamingTick(pStack, screamingTick + 1);
 				if(screamingTick % 2 == 0)
 				{
-					CrypticUtil.scream(pEntity, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
+					CrypticUtil.scream(living, charge * 20, charge * 0.0005F, 0.5F + (charge * 0.25F));
 					if(pLevel.random.nextFloat() <= 0.5F)
 					{
-						pEntity.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
+						living.playSound(CrypticSounds.MONSTROUS_HORN_SCREAM.get());
 					}
 				}
 			}

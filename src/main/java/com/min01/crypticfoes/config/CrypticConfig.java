@@ -12,6 +12,7 @@ public class CrypticConfig
 	
 	//common;
 	public static ForgeConfigSpec.BooleanValue enableFarmersDelightCompat;
+	public static ForgeConfigSpec.BooleanValue useFullHowlerRange;
 	
     public static ForgeConfigSpec build() 
     {
@@ -23,6 +24,7 @@ public class CrypticConfig
         config.pop();
         
         config.push("Common");
+    	useFullHowlerRange = config.comment("whether to use full bounding box for detection range of howler.").define("useFullHowlerRange", false);
         enableFarmersDelightCompat = config.comment("whether enable farmer's delight compat for some foods.").define("enableFarmersDelightCompat", true);
         config.pop();
         
