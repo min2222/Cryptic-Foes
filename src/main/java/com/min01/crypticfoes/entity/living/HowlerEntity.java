@@ -129,7 +129,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     		CommonUtil.spawnDebugParticle(this.level, this.getTargetSearchArea());
     	}
 
-    	//roar, sleeping;
+    	//roar;
     	if(this.isAnimationPlaying(2))
     	{
     		CommonUtil.syncBodyToHead(this);
