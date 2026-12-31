@@ -21,6 +21,7 @@ import com.min01.crypticfoes.entity.living.HowlerEntity;
 import com.min01.crypticfoes.item.CrypticItems;
 import com.min01.crypticfoes.network.UpdateModelPartPos;
 import com.min01.crypticfoes.network.UpdateSilencingBlendPacket;
+import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.tags.CrypticItemTags;
 import com.min01.crypticfoes.util.CrypticUtil;
 
@@ -36,6 +37,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnPlacementTypes;
@@ -63,6 +66,7 @@ import net.neoforged.neoforge.event.PlayLevelSoundEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation;
+import net.neoforged.neoforge.event.entity.living.EffectParticleModificationEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -203,6 +207,17 @@ public class EventHandler
 			}
 		}
 	}
+    
+    @SubscribeEvent
+    public static void onEffectParticleModification(EffectParticleModificationEvent event)
+    {
+    	MobEffectInstance instance = event.getEffect();
+    	Holder<MobEffect> effect = instance.getEffect();
+    	if(effect.is(CrypticMobEffects.STUNNED.getKey()))
+    	{
+    		event.setParticleOptions(CrypticParticles.STUNNED.get());
+    	}
+    }
 	
 	@SubscribeEvent
 	public static void onLevelTickPost(LevelTickEvent.Post event)

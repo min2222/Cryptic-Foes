@@ -1,6 +1,5 @@
 package com.min01.crypticfoes.effect;
 
-import com.min01.crypticfoes.particle.CrypticParticles;
 import com.min01.crypticfoes.tags.CrypticEntityTypeTags;
 
 import net.minecraft.world.effect.MobEffectCategory;
@@ -39,10 +38,6 @@ public class StunnedEffect extends BaseMobEffect
         pLivingEntity.xxa = 0.0F;
         pLivingEntity.yya = 0.0F;
         pLivingEntity.zza = 0.0F;
-		if(pLivingEntity.tickCount % 5 == 0)
-		{
-			pLivingEntity.level.addParticle(CrypticParticles.STUNNED.get(), pLivingEntity.getRandomX(1.0F), pLivingEntity.getEyeY(), pLivingEntity.getRandomZ(1.0F), 0.0F, 0.0F, 0.0F);
-		}
 		return true;
 	}
 }
