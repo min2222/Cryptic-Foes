@@ -110,12 +110,14 @@ public class ScreamerBlock extends BaseEntityBlock
 				if(isCharged)
 				{
 					MobEffectInstance instance = new MobEffectInstance(CrypticMobEffects.STUNNED.get(), 100);
-					t.addEffect(instance);
-			    	for(ServerPlayer player : pLevel.players()) 
-			    	{
-						//manual send for sync with client;
-				    	player.connection.send(new ClientboundUpdateMobEffectPacket(t.getId(), instance));
-			    	}
+					if(t.addEffect(instance))
+					{
+				    	for(ServerPlayer player : pLevel.players()) 
+				    	{
+							//manual send for sync with client;
+					    	player.connection.send(new ClientboundUpdateMobEffectPacket(t.getId(), instance));
+				    	}	
+					}
 				}
 	    	});
 			pLevel.scheduleTick(pPos, this, 11);
