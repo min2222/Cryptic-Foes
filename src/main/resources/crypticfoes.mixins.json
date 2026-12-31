@@ -9,7 +9,8 @@
 		"MixinVibrationSystemListener",
 		"MixinMobEffectInstance",
 		"MixinAxeItem",
-		"MixinEntity"
+		"MixinEntity",
+		"MixinPlayer"
 	],
 	"client": [
 		"LivingEntityRendererInvoker"

@@ -3,8 +3,8 @@ package com.min01.crypticfoes.network;
 import java.util.UUID;
 import java.util.function.Supplier;
 
-import com.min01.crypticfoes.api.client.IModelPartPos;
 import com.min01.crypticfoes.api.client.ModelPartPos;
+import com.min01.crypticfoes.api.client.ModelPartPos.IModelPartPos;
 import com.min01.crypticfoes.api.util.CommonUtil;
 
 import net.minecraft.network.FriendlyByteBuf;
