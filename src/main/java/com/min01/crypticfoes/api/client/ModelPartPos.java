@@ -78,4 +78,9 @@ public class ModelPartPos
         Vector4f vector4f = new Vector4f(offsetX, offsetY, offsetZ, 1.0F).mul(matrix4f);
         return new Vec3(vector4f.x, vector4f.y, vector4f.z);
     }
+	
+	public static interface IModelPartPos
+	{
+		ModelPartPos getModelPartPos();
+	}
 }

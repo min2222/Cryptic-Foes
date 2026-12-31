@@ -5,8 +5,8 @@ import java.util.List;
 import com.min01.crypticfoes.api.ai.goal.LookAtTargetGoal;
 import com.min01.crypticfoes.api.ai.goal.MoveToTargetGoal;
 import com.min01.crypticfoes.api.animation.AdvancedAnimationState;
-import com.min01.crypticfoes.api.client.IModelPartPos;
 import com.min01.crypticfoes.api.client.ModelPartPos;
+import com.min01.crypticfoes.api.client.ModelPartPos.IModelPartPos;
 import com.min01.crypticfoes.api.entity.CameraShakeEntity;
 import com.min01.crypticfoes.api.entity.animatable.AbstractAnimatableMonster;
 import com.min01.crypticfoes.api.misc.GroundPos;
@@ -390,7 +390,7 @@ public class HowlerEntity extends AbstractAnimatableMonster implements IModelPar
     	if(this.isAnimationPlaying(3))
     	{
     		//higher volume (range);
-            this.playSound(this.getAmbientSound(), 5.0F, this.getVoicePitch());
+            this.playSound(this.getAmbientSound(), 3.0F, this.getVoicePitch());
     	}
     	else
     	{
